@@ -52,6 +52,8 @@ form.room input{flex:1 1 280px;min-height:52px;border-radius:14px;border:1.5px s
     <p>Pick the occasion and the music. Thumka builds the set from songs people actually dance to, starts each one at the hook, and brings the next one in on the beat. Change the occasion any time and the songs still to come update straight away.</p>
     <h2 class="lbl" id="evLbl">What's the occasion?</h2>
     <div class="events" id="events" role="group" aria-labelledby="evLbl"></div>
+    <h2 class="lbl" id="plLbl">Or play a ready-made playlist</h2>
+    <div class="events" id="playlists" role="group" aria-labelledby="plLbl"></div>
     <h2 class="lbl" id="langLbl">Which music?</h2>
     <div class="chips" id="langs" role="group" aria-labelledby="langLbl"></div>
     <form class="room" id="roomForm">
@@ -384,6 +386,14 @@ const FALLBACK=[
 ["Perfect", "Ed Sheeran", "eng", 2, "10s", "couple romantic reception anniversary"],
 ["Thinking Out Loud", "Ed Sheeran", "eng", 2, "10s", "couple romantic reception anniversary"]
 ];
+let PLAYLISTS=[];   // from playlists.txt: {id,n,d,songs:[titles]}
+function parsePlaylists(txt){
+  const out=[];let cur=null;
+  txt.split(/\r?\n/).forEach(line=>{line=line.trim();if(!line||(line[0]==="#"&&!line.startsWith("##")))return;
+    if(line.startsWith("##")){const [n,d]=line.slice(2).split("|").map(x=>(x||"").trim());cur={id:"pl-"+n.toLowerCase().replace(/[^a-z0-9]+/g,"-"),n,d:d||"",songs:[]};out.push(cur);return}
+    if(cur)cur.songs.push(line)});
+  return out.filter(p=>p.songs.length);
+}
 let LIB=FALLBACK.map(([t,a,lang,e,era,tags])=>({t,a,lang,e,era,v:tags.split(" "),yt:"",hook:null,bpm:null,grid:null}));
 
 const store={get(k,d){try{const s=localStorage.getItem(k);return s?JSON.parse(s):d}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
@@ -412,6 +422,7 @@ function parseCatalogue(txt){
 }
 async function loadLibrary(){
   try{const r=await fetch("catalogue.txt",{cache:"no-store"});if(r.ok){const c=parseCatalogue(await r.text());if(c.length)LIB=c}}catch(_){}
+  try{const r=await fetch("playlists.txt",{cache:"no-store"});if(r.ok)PLAYLISTS=parsePlaylists(await r.text())}catch(_){}
   let analysed=0;
   try{const r=await fetch("library.json",{cache:"no-store"});if(r.ok){const byT={};(await r.json()).forEach(x=>{if(x&&x.title)byT[x.title]=x});
     LIB.forEach(s=>{const x=byT[s.t];if(!x)return;
@@ -430,7 +441,7 @@ const bind=(id,k,lab,after)=>{const el=$(id);el.value=cfg[k];if(lab)$(lab).textC
 bind("segLen","seg","segV");bind("blend","blend");bind("nudge","nudge","nudgeV");bind("setLen","len","setV",()=>refresh());bind("apiKey","key");
 
 // ---------- Choices: occasion + languages + optional words ----------
-const prefs=Object.assign({ev:"wedding",langs:[]},store.get("thumka.prefs",{}));
+const prefs=Object.assign({ev:"wedding",langs:[],pl:""},store.get("thumka.prefs",{}));
 const savePrefs=()=>store.set("thumka.prefs",prefs);
 const WORDS={retro:/retro|old|90s|80s|2000s|classic|nostalgi|throwback|aunties|uncles|parents/,club:/club|hard|banger|lit|crazy|dance floor|edm/,
  couple:/couple|romantic|slow|first dance/,bhangra:/bhangra|dhol|jatt/,folk:/folk|traditional|desi/,kids:/kids|children/};
@@ -438,16 +449,21 @@ function getRoom(){
   const ev=EVENTS.find(x=>x.id===prefs.ev)||EVENTS[0],w={...ev.w},t=$("room").value.toLowerCase();
   Object.keys(WORDS).forEach(k=>{if(WORDS[k].test(t))w[k]=(w[k]||0)+2});
   let e=ev.e;if(/go hard|max|crazy|full power/.test(t))e=5;if(/chill|slow|easy|mellow/.test(t))e=Math.max(2.5,e-1);
-  return{ev,w,e,langs:new Set(prefs.langs),l:ev.l||{},strict:!!ev.strict,clean:["kids","ganpati","garba","anniversary","holi","lohri","mehendi","haldi"].includes(ev.id)};
+  const pl=PLAYLISTS.find(p=>p.id===prefs.pl)||null;
+  return{ev,pl,w,e,langs:new Set(prefs.langs),l:ev.l||{},strict:!!ev.strict,clean:["kids","ganpati","garba","anniversary","holi","lohri","mehendi","haldi"].includes(ev.id)};
 }
 function renderPickers(){
-  $("events").innerHTML=EVENTS.map(x=>`<button type="button" class="ghost" data-ev="${x.id}" aria-pressed="${x.id===prefs.ev}">${esc(x.n)}<small>${esc(x.d)}</small></button>`).join("");
+  const plOn=PLAYLISTS.some(p=>p.id===prefs.pl);
+  $("events").innerHTML=EVENTS.map(x=>`<button type="button" class="ghost" data-ev="${x.id}" aria-pressed="${!plOn&&x.id===prefs.ev}">${esc(x.n)}<small>${esc(x.d)}</small></button>`).join("");
+  $("plLbl").hidden=$("playlists").hidden=!PLAYLISTS.length;
+  $("playlists").innerHTML=PLAYLISTS.map(p=>`<button type="button" class="ghost" data-pl="${esc(p.id)}" aria-pressed="${p.id===prefs.pl}">${esc(p.n)}<small>${esc(p.songs.length)} songs${p.d?" · "+esc(p.d):""}</small></button>`).join("");
   const counts={};LIB.forEach(s=>counts[s.lang]=(counts[s.lang]||0)+1);
   const langs=Object.keys(LANG).filter(k=>counts[k]);
   $("langs").innerHTML=`<button type="button" class="ghost" data-lang="" aria-pressed="${!prefs.langs.length}">All<span>${LIB.length}</span></button>`+
     langs.map(k=>`<button type="button" class="ghost" data-lang="${k}" aria-pressed="${prefs.langs.includes(k)}">${LANG[k]}<span>${counts[k]}</span></button>`).join("");
 }
-$("events").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;prefs.ev=b.dataset.ev;savePrefs();renderPickers();refresh()});
+$("events").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;prefs.ev=b.dataset.ev;prefs.pl="";savePrefs();renderPickers();refresh()});
+$("playlists").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;prefs.pl=prefs.pl===b.dataset.pl?"":b.dataset.pl;savePrefs();renderPickers();refresh()});
 $("langs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.lang;
   if(!k)prefs.langs=[];else prefs.langs=prefs.langs.includes(k)?prefs.langs.filter(x=>x!==k):[...prefs.langs,k];
   savePrefs();renderPickers();refresh()});
@@ -469,6 +485,10 @@ function plan(s){
 // ---------- Building a set for the occasion ----------
 function fit(s,room){let f=0;s.v.forEach(t=>f+=room.w[t]||0);return f>0?f+(room.l[s.lang]||0):0}
 function buildSet(room,n,skip=new Set()){
+  if(room.pl){                                   // ready-made playlist: exact order, all languages
+    const byT=new Map(LIB.map(s=>[s.t.toLowerCase(),s]));
+    return room.pl.songs.map(t=>byT.get(t.toLowerCase())).filter(s=>s&&!skip.has(s.t));
+  }
   const pool=LIB.filter(s=>(!room.langs.size||room.langs.has(s.lang))&&!skip.has(s.t)&&!(room.clean&&s.v.includes("drinks"))).map(s=>{
     const f=fit(s,room);let sc=f+Math.random()*1.5-Math.abs(s.e-room.e)*.7;
     if(synced(s))sc+=1;if(s.yt)sc+=.4;return{s,f,sc}});
@@ -480,7 +500,7 @@ function buildSet(room,n,skip=new Set()){
   const tempo=blk=>[...blk].sort((a,b)=>(normB(a.bpm)??999)-(normB(b.bpm)??999));
   return[...tempo(byE.slice(0,k1)),...tempo(byE.slice(k1,k2)),...tempo(byE.slice(k2))];
 }
-function describe(room){const L=room.langs.size?[...room.langs].map(k=>LANG[k]).join(", "):"all languages";return`${room.ev.n} · ${L}`}
+function describe(room){if(room.pl)return`Playlist: ${room.pl.n}`;const L=room.langs.size?[...room.langs].map(k=>LANG[k]).join(", "):"all languages";return`${room.ev.n} · ${L}`}
 
 // ---------- Optional auto-find via YouTube Data API ----------
 async function resolve(s){

@@ -208,3 +208,107 @@ eng | Birthday | Katy Perry | 4 | 10s | birthday
 eng | Shape of You | Ed Sheeran | 3 | 10s | cocktail
 eng | Perfect | Ed Sheeran | 2 | 10s | couple romantic reception anniversary
 eng | Thinking Out Loud | Ed Sheeran | 2 | 10s | couple romantic reception anniversary
+
+# ---- Added from playlist posters (Dec 2026). Artist "?" = not sure; the analyser searches by title only.
+# Haldi & Mehendi
+hi | Haldi Lagao Re | ? | 4 | 20s | haldi folk
+hi | Bala Waali | ? | 3 | 20s | haldi
+hi | Ranjha | B Praak, Jasleen Royal | 2 | 20s | haldi mehendi couple romantic
+hi | Genda Phool | Badshah, Payal Dev | 4 | 20s | haldi mehendi sangeet holi
+hi | Tujh Mein Rab Dikhta Hai | Roop Kumar Rathod | 2 | 00s | haldi couple romantic
+hi | Apna Time Aayega | Ranveer Singh, DIVINE | 4 | 10s | haldi club
+hi | Phir Bhi Tumko Chaahunga | Arijit Singh | 2 | 10s | haldi couple romantic
+hi | Teri Galliyan | Ankit Tiwari | 2 | 10s | mehendi romantic
+hi | Channa Mereya | Arijit Singh | 2 | 10s | mehendi romantic
+hi | Ve Kamleya | Arijit Singh, Shreya Ghoshal | 3 | 20s | mehendi couple romantic
+hi | Raanjhanaa | A. R. Rahman, Jaswinder Singh | 3 | 10s | mehendi romantic
+hi | Mast Magan | Arijit Singh, Chinmayi | 2 | 10s | mehendi romantic couple
+hi | Aaj Phir Tum Pe | Arijit Singh, Samira Koppikar | 2 | 10s | mehendi romantic
+hi | Kabira (Encore) | Arijit Singh, Harshdeep Kaur | 2 | 10s | mehendi romantic
+hi | Tere Bina | A. R. Rahman, Chinmayi | 2 | 00s | mehendi romantic
+hi | Banno Re Banno | ? | 4 | folk | sangeet mehendi bride folk
+# Guru Randhawa
+pa | Made In India | Guru Randhawa | 4 | 10s | club cocktail
+pa | Ishare Tere | Guru Randhawa, Dhvani Bhanushali | 3 | 10s | club couple
+pa | Ban Ja Rani | Guru Randhawa | 3 | 10s | couple engagement
+pa | Naach Meri Rani | Guru Randhawa, Nikhita Gandhi | 4 | 20s | club sangeet
+pa | Outfit | Guru Randhawa | 4 | 10s | club
+pa | Dance Meri Rani | Guru Randhawa, Zahrah S Khan | 4 | 20s | club sangeet
+pa | Slowly Slowly | Guru Randhawa, Pitbull | 4 | 10s | club cocktail
+pa | Baby Girl | Guru Randhawa, Dhvani Bhanushali | 4 | 20s | club
+pa | Gallan Battan | Guru Randhawa | 3 | 20s | club
+pa | Mehendi Wale Haath | Guru Randhawa | 3 | 20s | mehendi bride
+pa | Raat Kamal Hai | Guru Randhawa, Khushali Kumar | 4 | 20s | club
+pa | Tere Te | Guru Randhawa | 3 | 10s | club couple
+pa | Taare | Guru Randhawa | 3 | 20s | club
+pa | Crazy Habibi | Guru Randhawa | 4 | 20s | club
+pa | Qatal | Guru Randhawa | 4 | 20s | club
+pa | Vibe | Guru Randhawa | 4 | 20s | club
+# Yo Yo Honey Singh
+hi | Payal | Yo Yo Honey Singh, Paradox | 5 | 20s | club birthday cocktail
+pa | Kuley Kuley | Yo Yo Honey Singh | 4 | 20s | club
+pa | Accounts | Yo Yo Honey Singh | 4 | 20s | club
+hi | Millionaire | Yo Yo Honey Singh | 5 | 20s | club cocktail birthday
+pa | Kalaastar | Yo Yo Honey Singh, Sonakshi Sinha | 4 | 20s | club
+pa | Bonita | Yo Yo Honey Singh | 4 | 20s | club
+hi | Desi Kalakaar | Yo Yo Honey Singh | 4 | 10s | club sangeet
+pa | Love Dose | Yo Yo Honey Singh | 4 | 10s | club cocktail
+pa | Blue Eyes | Yo Yo Honey Singh | 4 | 10s | club cocktail
+pa | Brown Rang | Yo Yo Honey Singh | 4 | 10s | club cocktail
+pa | High Heels | Jaz Dhami, Yo Yo Honey Singh | 4 | 10s | club sangeet cocktail
+pa | Angreji Beat | Gippy Grewal, Yo Yo Honey Singh | 5 | 10s | club baraat
+hi | Dheere Dheere | Yo Yo Honey Singh | 4 | 10s | club couple
+pa | Breakup Party | Leo, Yo Yo Honey Singh | 4 | 10s | club cocktail drinks
+hi | Makhna | Yo Yo Honey Singh, Neha Kakkar | 4 | 10s | club sangeet
+pa | Soneya | Yo Yo Honey Singh | 4 | 10s | club
+pa | Dope Shope | Yo Yo Honey Singh, Deep Money | 4 | 10s | club cocktail
+pa | Chaska | Yo Yo Honey Singh | 4 | 10s | club
+hi | Dil Chori | Yo Yo Honey Singh, Simar Kaur, Ishers | 4 | 10s | club sangeet baraat
+hi | Shor Machega | Yo Yo Honey Singh, Hommie Dilliwala | 4 | 20s | club
+hi | Yai Re | Yo Yo Honey Singh | 4 | 20s | club retro
+# Club Bangers 2026 / Bollywood DJ Mashup
+hi | Casa Tupka Anthemo | ? | 5 | 20s | club
+hi | Banger | ? | 5 | 20s | club
+hi | Boom Shaka | ? | 5 | 20s | club
+hi | Shararat | Madhubanti Bagchi, Jasmine Sandlas | 5 | 20s | club sangeet cocktail
+hi | Naal Nachna | ? | 5 | 20s | club sangeet
+hi | Lutt Le Gaya | ? | 5 | 20s | club
+hi | Do Numbari | ? | 4 | 20s | club
+hi | Sheesha | ? | 4 | 20s | club
+pa | Kath Lagda | ? | 4 | 20s | club
+hi | Taras | Jasmine Sandlas, Sachin-Jigar | 4 | 20s | club cocktail
+hi | Aayi Nai | Pawan Singh, Simran Choudhary | 5 | 20s | club baraat
+hi | Bijuria | Sonu Nigam, Asees Kaur | 4 | 20s | club sangeet
+hi | Laal Pari | Yo Yo Honey Singh | 5 | 20s | club cocktail
+pa | Winning Speech | Karan Aujla | 4 | 20s | club cocktail
+pa | Ashke | ? | 4 | 20s | club
+pa | Boyfriend | Karan Aujla | 4 | 20s | club cocktail
+pa | Cobra | ? | 4 | 20s | club
+pa | 7.7 Magnitude | Karan Aujla | 4 | 20s | club
+hi | FA9LA | Flipperachi | 5 | 20s | club cocktail
+hi | Dhurandhar Title Track | ? | 5 | 20s | club
+hi | Mashooqa | ? | 4 | 20s | club
+hi | Dilbar Ki Aankhon Ka | ? | 4 | 20s | club
+hi | Manali Trance | Yo Yo Honey Singh, Neha Kakkar | 5 | 10s | club
+hi | Aari Aari | ? | 5 | 20s | club sangeet
+hi | Thumkeshwari | Rashmeet Kaur, Sachin-Jigar | 4 | 20s | club sangeet
+hi | Laila Main Laila | Pawni Pandey | 4 | 10s | club cocktail
+hi | Bang Bang | Benny Dayal, Neeti Mohan | 4 | 10s | club
+hi | Chaleya | Arijit Singh, Shilpa Rao | 3 | 20s | couple sangeet reception
+# Sangeet / Crazy Cousins / Full On Masti
+hi | Tenu Leke | Sonu Nigam, Mahalakshmi Iyer | 4 | 00s | sangeet couple
+hi | Cutiepie | Pardeep Singh Sran, Nakash Aziz | 4 | 10s | sangeet club
+hi | Sweety Tera Drama | Dev Negi, Pawni Pandey | 4 | 10s | sangeet baraat
+hi | Aaj Hai Sagai | ? | 3 | 90s | sangeet engagement retro
+pa | Laung Da Lashkara | Jassi Sidhu, Mika Singh | 4 | 10s | sangeet bhangra
+hi | Naina Da Kya Kasoor | Amit Trivedi | 4 | 10s | sangeet
+pa | Pasoori | Ali Sethi, Shae Gill | 3 | 20s | sangeet cocktail
+pa | Bijlee Bijlee | Hardy Sandhu | 4 | 20s | sangeet club
+hi | Veere Di Wedding | ? | 4 | 10s | sangeet baraat
+hi | Lutt Putt Gaya | Arijit Singh | 4 | 20s | sangeet club
+hi | Nashe Si Chadh Gayi | Arijit Singh | 4 | 10s | club sangeet
+hi | Tere Vaaste | Varun Jain, Sachin-Jigar | 3 | 20s | sangeet couple
+hi | Hulchul | ? | 4 | 10s | club
+hi | Sawan Mein Lag Gayi Aag | Mika Singh, Neha Kakkar, Badshah | 5 | 10s | club sangeet
+hi | Dheeme Dheeme | Tony Kakkar, Neha Kakkar | 4 | 10s | club sangeet
+hi | Punjabi Wedding Song | Sunidhi Chauhan, Benny Dayal | 4 | 10s | sangeet baraat wedding

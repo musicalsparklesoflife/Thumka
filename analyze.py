@@ -78,7 +78,8 @@ def find_video(song):
     """Return (video_id, title) of the first embeddable, song-length match.
     If YouTube blocks video pages (common on cloud servers), fall back to the best search hit."""
     import yt_dlp
-    q = f"ytsearch8:{song['title']} {song['artist']} official video"
+    who = song["artist"] if song.get("artist") not in (None, "", "?", "-") else ""
+    q = f"ytsearch8:{song['title']} {who} {'official video' if who else 'song official video'}"
     with yt_dlp.YoutubeDL(_ydl_opts({"extract_flat": True, "skip_download": True})) as ydl:
         hits = ydl.extract_info(q, download=False).get("entries", []) or []
     bad = ("lyric", "lyrical", "8d", "slowed", "reverb", "remix", "cover", "karaoke", "instrumental", "reaction", "dance cover", "status", "#shorts")

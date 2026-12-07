@@ -21,6 +21,10 @@ Each occasion on the site gives weights to those tags. Baraat, for example, scor
 - Songs tagged `drinks` are never played at Kids' Birthday, devotional or family occasions.
 - The optional text box adjusts the mix. Words like "90s", "aunties", "go hard", "chill" or "couple" push the set that way.
 
+## Ready-made playlists
+`playlists.txt` holds curated sets that play in exact order, whatever the language filter: Haldi, Mehendi, Guru Randhawa DJ Party Hits, Yo Yo Honey Singh Party Hits, Club Bangers 2026, Bollywood DJ Mashup, Sangeet Ceremony, The Crazy Cousins Mix and Full On Masti Vibes.
+To add a playlist, start a line with `## Name | short description`, then write one song title per line, spelled exactly as in `catalogue.txt`. If a song isn't in the catalogue yet, add it there first so it gets a YouTube link.
+
 ## Files
 - `index.html`: the website
 - `catalogue.txt`: the song list. Each line is `language | title | artist | energy 1–5 | era | tags`. **This is the only file you ever edit.** It starts with 191 songs.

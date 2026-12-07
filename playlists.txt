@@ -1,0 +1,219 @@
+# Thumka playlists — curated sets that play in this exact order.
+# "## Name | short description" starts a playlist; each line below is a song title exactly as in catalogue.txt.
+
+## Haldi | Turmeric, twirls & togetherness
+Haldi Lagao Re
+Kesariya
+Bala Waali
+Morni Banke
+London Thumakda
+Ranjha
+Nachde Ne Saare
+Mehndi Hai Rachne Wali
+Genda Phool
+Udi Udi Jaye
+Din Shagna Da
+Tujh Mein Rab Dikhta Hai
+Apna Time Aayega
+Laung Gawacha
+Phir Bhi Tumko Chaahunga
+
+## Mehendi | Henna, hasaas & happily ever after
+Mehndi Hai Rachne Wali
+Laung Gawacha
+Teri Galliyan
+London Thumakda
+Nachde Ne Saare
+Channa Mereya
+Ve Kamleya
+Suit Suit
+Morni Banke
+Raanjhanaa
+Mast Magan
+Aaj Phir Tum Pe
+Kabira (Encore)
+Tere Bina
+Banno Re Banno
+
+## Guru Randhawa DJ Party Hits | Top 20
+High Rated Gabru
+Lagdi Lahore Di
+Made In India
+Suit Suit
+Patola
+Ishare Tere
+Ban Ja Rani
+Naach Meri Rani
+Outfit
+Dance Meri Rani
+Slowly Slowly
+Baby Girl
+Gallan Battan
+Mehendi Wale Haath
+Raat Kamal Hai
+Tere Te
+Taare
+Crazy Habibi
+Qatal
+Vibe
+
+## Yo Yo Honey Singh Party Hits | Top 25
+Payal
+Kuley Kuley
+Accounts
+Millionaire
+Kalaastar
+Bonita
+Desi Kalakaar
+Love Dose
+Blue Eyes
+Brown Rang
+High Heels
+Party All Night
+Angreji Beat
+Lungi Dance
+Chaar Botal Vodka
+Dheere Dheere
+Breakup Party
+Makhna
+Soneya
+Dope Shope
+Chaska
+Dil Chori
+Shor Machega
+Gud Naal Ishq Mitha
+Yai Re
+
+## Club Bangers 2026 | Non-stop DJ mix
+Casa Tupka Anthemo
+Banger
+Boom Shaka
+Shararat
+Naal Nachna
+Lutt Le Gaya
+Do Numbari
+Sheesha
+Kath Lagda
+Desi Kalakaar
+G.O.A.T.
+Aaj Ki Raat
+Taras
+Aayi Nai
+Bijuria
+Laal Pari
+Tauba Tauba
+Winning Speech
+Softly
+Ashke
+Boyfriend
+Cobra
+7.7 Magnitude
+FA9LA
+Dhurandhar Title Track
+Mashooqa
+Dilbar Ki Aankhon Ka
+Ranjha
+Manali Trance
+Kala Chashma
+
+## Bollywood DJ Mashup | Non-stop party mix
+Aari Aari
+Shararat
+What Jhumka
+Tauba Tauba
+Aaj Ki Raat
+Kala Chashma
+Badtameez Dil
+Ghungroo
+Sauda Khara Khara
+Laal Pari
+Taras
+Thumkeshwari
+Gallan Goodiyaan
+Nachde Ne Saare
+Jhoome Jo Pathaan
+Dilbar
+Laila Main Laila
+Bang Bang
+Kar Gayi Chull
+London Thumakda
+FA9LA
+Naal Nachna
+Chaleya
+Balam Pichkari
+
+## Sangeet Ceremony | Performances + dance floor
+Nachde Ne Saare
+Gallan Goodiyaan
+Morni Banke
+Kala Chashma
+Banno Re Banno
+Sajan Ji Ghar Aaye
+London Thumakda
+Tenu Leke
+Aankh Marey
+Cutiepie
+Sweety Tera Drama
+Din Shagna Da
+Mehndi Hai Rachne Wali
+Aaj Hai Sagai
+Laung Da Lashkara
+Naina Da Kya Kasoor
+Tareefan
+Dil Chori
+High Heels
+Pasoori
+Bijlee Bijlee
+Shubhaarambh
+Genda Phool
+Veere Di Wedding
+Sauda Khara Khara
+
+## The Crazy Cousins Mix | The ultimate cousins dance collection
+Gallan Goodiyaan
+London Thumakda
+Kajra Re
+Nachde Ne Saare
+Badtameez Dil
+Saturday Saturday
+Morni Banke
+Chogada
+Sweety Tera Drama
+Kala Chashma
+Dil Chori
+Aankh Marey
+Bom Diggy Diggy
+Veere Di Wedding
+Cutiepie
+Proper Patola
+Kar Gayi Chull
+Lutt Putt Gaya
+What Jhumka
+Jhoome Jo Pathaan
+
+## Full On Masti Vibes | Bollywood party playlist
+Aankh Marey
+Kala Chashma
+Bom Diggy Diggy
+London Thumakda
+Gallan Goodiyaan
+Nashe Si Chadh Gayi
+Sauda Khara Khara
+Tere Vaaste
+What Jhumka
+Badtameez Dil
+Kar Gayi Chull
+High Heels
+Lamberghini
+Abhi Toh Party Shuru Hui Hai
+Hulchul
+Sawan Mein Lag Gayi Aag
+Dheeme Dheeme
+Bijlee Bijlee
+Dil Chori
+Coca Cola Tu
+Punjabi Wedding Song
+Makhna
+Morni Banke
+Jhoome Jo Pathaan
+Bhangra Ta Sajda
