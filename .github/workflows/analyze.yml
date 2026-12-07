@@ -4,7 +4,7 @@ on:
   push:
     paths: [catalogue.txt, analyze.py]
   schedule:
-    - cron: "17 3 * * 1"
+    - cron: "17 */6 * * *"   # every 6 hours: finishes the first big batch, then just checks for new songs
   workflow_dispatch:
     inputs:
       force:
@@ -15,10 +15,15 @@ on:
 permissions:
   contents: write
 
+# one run at a time; a newer run replaces an older one
+concurrency:
+  group: analyse
+  cancel-in-progress: true
+
 jobs:
   analyse:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,7 +32,7 @@ jobs:
           cache: pip
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install -r requirements.txt
-      - run: python analyze.py ${{ inputs.force && '--force' || '' }}
+      - run: python analyze.py --max-minutes 100 ${{ inputs.force && '--force' || '' }}
       - name: Save library.json
         run: |
           git config user.name "thumka-bot"

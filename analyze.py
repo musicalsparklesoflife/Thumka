@@ -182,6 +182,7 @@ def main():
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only")
     ap.add_argument("--audio", help="analyse a local audio file and print the result")
+    ap.add_argument("--max-minutes", type=float, default=0, help="stop cleanly after this long (the next run continues)")
     a = ap.parse_args()
 
     if a.audio:
@@ -189,8 +190,11 @@ def main():
 
     songs = load_catalogue()
     lib = {s["title"]: s for s in json.load(open(LIBRARY, encoding="utf-8"))} if os.path.exists(LIBRARY) else {}
-    failures = 0
+    failures, t0, stopped = 0, time.time(), False
     for song in songs:
+        if a.max_minutes and time.time() - t0 > a.max_minutes * 60 and not lib.get(song["title"], {}).get("analysedAt"):
+            stopped = True
+            lib.setdefault(song["title"], {**song}); continue
         t = song["title"]
         if a.only and t.lower() != a.only.lower():
             continue
@@ -224,7 +228,9 @@ def main():
         lib[t] = entry
         json.dump([lib[s["title"]] for s in songs if s["title"] in lib], open(LIBRARY, "w", encoding="utf-8"),
                   ensure_ascii=False, indent=1)
-    print(f"done · {len(lib)} songs in library · {failures} failed")
+    json.dump([lib[s["title"]] for s in songs if s["title"] in lib], open(LIBRARY, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    left = sum(1 for s in songs if not lib.get(s["title"], {}).get("analysedAt"))
+    print(f"done · {len(songs) - left} analysed · {left} still to do{' (time limit reached, next run continues)' if stopped else ''} · {failures} failed this run")
 
 
 if __name__ == "__main__":
