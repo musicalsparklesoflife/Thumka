@@ -112,6 +112,107 @@ def download_audio(video_id, folder):
     return os.path.join(folder, "a.wav")
 
 
+# ---------------------------------------------------------------- hook from lyrics
+# Uses time-synced lyrics from LRCLIB (free public API). Only the chorus start time is kept;
+# no lyrics are stored or published.
+import re, urllib.parse, urllib.request
+
+UA = {"User-Agent": "Thumka party player (https://github.com/musicalsparklesoflife/thumka)"}
+
+
+def _get_json(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def parse_lrc(txt):
+    out = []
+    for line in (txt or "").splitlines():
+        stamps = re.findall(r"\[(\d+):(\d+(?:\.\d+)?)\]", line)
+        text = re.sub(r"\[[^\]]*\]", "", line).strip()
+        for m, sec in stamps:
+            out.append((int(m) * 60 + float(sec), text))
+    return sorted(out)
+
+
+def _norm(t):
+    t = re.sub(r"[^\w\s]", " ", t.lower())
+    t = re.sub(r"(.)\1+", r"\1", t)                     # "naaachde" ~ "nachde"
+    return " ".join(t.split())
+
+
+def chorus_start(lines):
+    """Start time of the first chorus: the earliest run of lines that repeats most across the song."""
+    words = [(_t, _norm(x)) for _t, x in lines if _norm(x)]
+    if len(words) < 8:
+        return None
+    from collections import Counter
+    cnt = Counter(n for _, n in words if len(n.split()) >= 3)   # skip "oh", "hey ya"
+    rep = [cnt.get(n, 0) >= 2 for _, n in words]
+    best, best_score = None, 0
+    i = 0
+    while i < len(words):
+        if not rep[i]:
+            i += 1; continue
+        j = i
+        while j < len(words) and rep[j]:
+            j += 1
+        block = [words[k][1] for k in range(i, j)]
+        score = sum(cnt[b] for b in block) * min(len(block), 6)
+        if score > best_score * 1.15:                      # later blocks must clearly beat earlier ones
+            best, best_score = i, score
+        i = j
+    return words[best][0] if best is not None else None
+
+
+def yt_duration(song, vid):
+    """Video length from YouTube search results (works even where video pages are blocked)."""
+    import yt_dlp
+    who = song["artist"] if song.get("artist") not in (None, "", "?", "-") else ""
+    for q in (f"ytsearch10:{song['title']} {who}", f"ytsearch10:{vid}"):
+        try:
+            with yt_dlp.YoutubeDL(_ydl_opts({"extract_flat": True, "skip_download": True})) as ydl:
+                for h in ydl.extract_info(q, download=False).get("entries", []) or []:
+                    if h and h.get("id") == vid and h.get("duration"):
+                        return float(h["duration"])
+        except Exception:
+            pass
+    return None
+
+
+def lyrics_hook(song, vid):
+    """Return (hook_seconds_in_video, note) or (None, reason)."""
+    title = re.sub(r"\s*\(.*?\)", "", song["title"]).strip()
+    q = {"track_name": title}
+    first_artist = (song.get("artist") or "").split(",")[0].strip()
+    if first_artist and first_artist not in ("?", "-") and "folk" not in first_artist.lower():
+        q["artist_name"] = first_artist
+    try:
+        res = _get_json("https://lrclib.net/api/search?" + urllib.parse.urlencode(q))
+        if not res and "artist_name" in q:
+            res = _get_json("https://lrclib.net/api/search?" + urllib.parse.urlencode({"track_name": title}))
+    except Exception as e:
+        return None, f"lyrics lookup failed: {e}"
+    res = [r for r in res or [] if r.get("syncedLyrics")]
+    if not res:
+        return None, "no synced lyrics found"
+    vdur = yt_duration(song, vid) if vid else None
+    if vdur:
+        res.sort(key=lambda r: abs((r.get("duration") or 0) - vdur))
+    r = res[0]
+    t = chorus_start(parse_lrc(r["syncedLyrics"]))
+    if t is None:
+        return None, "no repeating chorus in lyrics"
+    off, note = 0.0, "lyrics"
+    if vdur and r.get("duration"):
+        diff = vdur - float(r["duration"])
+        if diff > 4:                       # music videos usually add an intro before the song starts
+            off, note = (diff if diff < 90 else 0.0), "lyrics, shifted for video intro" if diff < 90 else "lyrics, video length differs a lot"
+        elif diff < -4:
+            note = "lyrics, video is shorter than the track"
+    return round(t + off, 1), note
+
+
 # ---------------------------------------------------------------- analysis
 def _z(x):
     x = np.asarray(x, float)
@@ -209,6 +310,7 @@ def main():
     ap.add_argument("--only")
     ap.add_argument("--audio", help="analyse a local audio file and print the result")
     ap.add_argument("--max-minutes", type=float, default=0, help="stop cleanly after this long (the next run continues)")
+    ap.add_argument("--no-lyrics", action="store_true", help="skip finding hooks from lyrics")
     a = ap.parse_args()
 
     if a.audio:
@@ -249,6 +351,8 @@ def main():
                         raise RuntimeError("link saved; YouTube blocked the audio download here, beats pending")
                     raise
                 res = analyse(path)
+            if old.get("hookSource", "").startswith("lyrics") and old.get("hook") is not None:
+                res["hook"] = old["hook"]                  # chorus from lyrics beats the audio guess
             entry.update(res)
             if res.get("confidence", 0) < 0.6:          # tempo wanders: play it, but fade instead of beat-mix
                 entry["bpm"] = entry["grid"] = None
@@ -264,6 +368,25 @@ def main():
         lib[t] = entry
         json.dump([lib[s["title"]] for s in songs if s["title"] in lib], open(LIBRARY, "w", encoding="utf-8"),
                   ensure_ascii=False, indent=1)
+    # Second pass: hooks from time-synced lyrics (needs only the video link, so it works on GitHub too)
+    if not a.no_lyrics:
+        found = 0
+        for song in songs:
+            t = song["title"]
+            e = lib.get(t)
+            if not e or not e.get("yt") or (e.get("lyricsCheckedAt") and not a.force):
+                continue
+            if a.max_minutes and time.time() - t0 > a.max_minutes * 60:
+                break
+            h, note = lyrics_hook(song, e["yt"])
+            if not note.startswith("lyrics lookup failed"):   # network hiccup: try again next run
+                e["lyricsCheckedAt"] = time.strftime("%Y-%m-%d")
+            if h is not None and song.get("hook") is None:   # a hook you set in catalogue.txt always wins
+                e["hook"], e["hookSource"] = h, note; found += 1
+            elif h is None:
+                e["hookNote"] = note
+            print(f"♪ {t}: {('hook ' + str(h) + 's (' + note + ')') if h is not None else note}", flush=True)
+        print(f"lyrics: {found} hooks found this run")
     json.dump([lib[s["title"]] for s in songs if s["title"] in lib], open(LIBRARY, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     left = sum(1 for s in songs if not lib.get(s["title"], {}).get("analysedAt"))
     print(f"done · {len(songs) - left} analysed · {left} still to do{' (time limit reached, next run continues)' if stopped else ''} · {failures} failed this run")
