@@ -1,0 +1,210 @@
+# Thumka song catalogue — one song per line:
+# language | title | artist | energy 1-5 | era | tags
+# Languages: hi Hindi, pa Punjabi, bho Bhojpuri, har Haryanvi, raj Rajasthani, guj Gujarati, mar Marathi,
+#            ben Bengali, odi Odia, tam Tamil, tel Telugu, eng English
+# Tags (events): baraat sangeet mehendi haldi wedding reception engagement cocktail birthday kids anniversary
+#                holi garba ganpati lohri diwali newyear
+# Tags (style):  club retro bhangra folk couple romantic groom bride drinks (drinks = kept out of kids/devotional events)
+
+hi | Kala Chashma | Badshah, Neha Kakkar, Amar Arshi | 5 | 10s | sangeet baraat club birthday wedding diwali
+hi | Badtameez Dil | Benny Dayal | 5 | 10s | sangeet club birthday reception newyear
+hi | London Thumakda | Labh Janjua, Sonu Kakkar, Neha Kakkar | 4 | 10s | sangeet mehendi wedding bride haldi
+hi | Gallan Goodiyaan | Yashita Sharma, Shankar Mahadevan | 4 | 10s | sangeet wedding anniversary reception
+hi | Nachde Ne Saare | Jasleen Royal, Harshdeep Kaur | 4 | 10s | sangeet wedding mehendi
+hi | Kar Gayi Chull | Badshah, Amaal Mallik | 5 | 10s | club birthday cocktail sangeet diwali
+hi | Abhi Toh Party Shuru Hui Hai | Badshah, Aastha Gill | 5 | 10s | club birthday cocktail newyear
+hi | Sooraj Dooba Hain | Arijit Singh, Aditi Singh Sharma | 4 | 10s | club cocktail birthday newyear
+hi | Saturday Saturday | Indeep Bakshi, Badshah | 4 | 10s | club cocktail birthday
+hi | Aankh Marey | Neha Kakkar, Mika Singh, Kumar Sanu | 5 | 10s | club sangeet retro birthday
+hi | Tamma Tamma Again | Badshah, Bappi Lahiri, Anuradha Paudwal | 4 | 10s | retro club sangeet anniversary
+hi | Nagada Sang Dhol | Shreya Ghoshal, Osman Mir | 5 | 10s | garba sangeet wedding diwali
+hi | Balam Pichkari | Vishal Dadlani, Shalmali Kholgade | 4 | 10s | holi haldi
+hi | Ude Dil Befikre | Benny Dayal | 4 | 10s | club cocktail
+hi | Desi Girl | Shankar Mahadevan, Sunidhi Chauhan | 4 | 00s | sangeet retro club diwali
+hi | It's the Time to Disco | Shaan, Vasundhara Das | 4 | 00s | retro club birthday
+hi | Ainvayi Ainvayi | Salim Merchant, Sunidhi Chauhan | 4 | 10s | baraat sangeet wedding
+hi | Kajra Re | Alisha Chinai, Shankar Mahadevan | 3 | 00s | retro sangeet anniversary
+hi | Chaiyya Chaiyya | Sukhwinder Singh, Sapna Awasthi | 4 | 90s | retro anniversary
+hi | Jhoome Jo Pathaan | Arijit Singh, Sukriti Kakar | 4 | 20s | club cocktail birthday reception
+hi | What Jhumka | Arijit Singh, Jonita Gandhi | 4 | 20s | sangeet wedding anniversary bride engagement
+hi | Naacho Naacho | Vishal Mishra, Rahul Sipligunj | 5 | 20s | sangeet club baraat
+hi | Dilbar | Neha Kakkar, Dhvani Bhanushali | 4 | 10s | club cocktail
+hi | Mauja Hi Mauja | Mika Singh | 5 | 00s | baraat retro bhangra sangeet
+hi | Mehendi Laga Ke Rakhna | Lata Mangeshkar, Udit Narayan | 3 | 90s | mehendi sangeet retro
+hi | Mehndi Hai Rachne Wali | Alka Yagnik | 3 | 00s | mehendi retro bride
+hi | Bole Chudiyan | Kavita Krishnamurthy, Sonu Nigam, Alka Yagnik, Udit Narayan | 4 | 00s | sangeet mehendi retro anniversary diwali
+hi | Say Shava Shava | Sunidhi Chauhan, Udit Narayan, Alka Yagnik | 4 | 00s | sangeet retro anniversary diwali
+hi | Mujhse Shaadi Karogi | Sonu Nigam, Sunidhi Chauhan | 4 | 00s | sangeet couple engagement
+hi | Tareefan | Badshah, Qaran | 4 | 10s | cocktail club
+hi | Bhangra Ta Sajda | Neha Kakkar, Romy, Navraj Hans | 4 | 10s | sangeet mehendi
+hi | Dhoom Machale | Sunidhi Chauhan | 4 | 00s | retro birthday club
+hi | Sheila Ki Jawani | Sunidhi Chauhan, Vishal Dadlani | 4 | 10s | club cocktail
+hi | Chikni Chameli | Shreya Ghoshal | 4 | 10s | club baraat
+hi | Munni Badnaam Hui | Mamta Sharma, Aishwarya Nigam | 4 | 10s | baraat club
+hi | Lungi Dance | Yo Yo Honey Singh | 5 | 10s | club birthday
+hi | Party All Night | Yo Yo Honey Singh | 5 | 10s | club newyear birthday
+hi | Chaar Botal Vodka | Yo Yo Honey Singh | 5 | 10s | club cocktail drinks
+hi | Mere Yaar Ki Shaadi Hai | Udit Narayan, Alka Yagnik, Sonu Nigam | 4 | 00s | baraat wedding retro
+hi | Aaj Mere Yaar Ki Shaadi Hai | Mohammed Rafi | 5 | 70s | baraat retro groom
+hi | Yeh Desh Hai Veer Jawanon Ka | Mohammed Rafi, Balbir | 5 | 50s | baraat retro groom
+hi | Mann Dole Mera Tan Dole | Lata Mangeshkar | 4 | 50s | baraat retro
+hi | Swag Se Swagat | Vishal Dadlani, Neha Bhasin | 4 | 10s | baraat groom
+hi | Gal Ban Gayi | Yo Yo Honey Singh, Neha Kakkar, Sukhwinder Singh | 5 | 10s | club sangeet birthday
+hi | Bom Diggy Diggy | Zack Knight, Jasmin Walia | 4 | 10s | cocktail club
+hi | Coca Cola Tu | Tony Kakkar, Neha Kakkar | 4 | 10s | club birthday
+hi | Ghungroo | Arijit Singh, Shilpa Rao | 4 | 10s | club cocktail
+hi | Malhari | Vishal Dadlani | 5 | 10s | baraat groom ganpati
+hi | Kudi Nu Nachne De | Vishal Dadlani, Sachin-Jigar | 4 | 10s | club cocktail sangeet
+hi | Jugnu | Badshah | 4 | 20s | club birthday cocktail
+hi | Aaj Ki Raat | Madhubanti Bagchi, Divya Kumar | 4 | 20s | club cocktail
+hi | Banno Tera Swagger | Brijesh Shandilya, Swati Sharma | 4 | 10s | haldi sangeet mehendi bride
+hi | Sajan Ji Ghar Aaye | Kumar Sanu, Alka Yagnik, Kavita Krishnamurthy | 3 | 90s | wedding bride retro
+hi | Kesariya | Arijit Singh | 2 | 20s | couple romantic engagement reception anniversary
+hi | Raataan Lambiyan | Jubin Nautiyal, Asees Kaur | 3 | 20s | couple romantic engagement reception
+hi | Rangisari | Kavita Seth, Kanishk Seth | 4 | 20s | sangeet couple engagement
+hi | Baar Baar Din Yeh Aaye | Mohammed Rafi | 2 | 60s | birthday retro
+hi | Tujhe Dekha To | Lata Mangeshkar, Kumar Sanu | 2 | 90s | anniversary couple romantic retro
+hi | Mere Sapno Ki Rani | Kishore Kumar | 3 | 70s | anniversary retro
+hi | Ek Do Teen | Alka Yagnik | 4 | 80s | retro anniversary diwali
+hi | Jumma Chumma De De | Sudesh Bhosle, Kavita Krishnamurthy | 4 | 90s | retro anniversary
+hi | I Am a Disco Dancer | Vijay Benedict | 4 | 80s | retro anniversary birthday
+hi | Om Shanti Om | Sukhwinder Singh | 4 | 00s | retro club diwali
+hi | Hawa Hawai | Kavita Krishnamurthy | 4 | 80s | retro anniversary
+hi | Rang Barse | Amitabh Bachchan | 4 | 80s | holi retro
+hi | Holi Ke Din | Kishore Kumar, Lata Mangeshkar | 3 | 70s | holi retro
+hi | Go Pagal | Raftaar, Nindy Kaur | 5 | 10s | holi club
+hi | Do Me a Favour Let's Play Holi | Anu Malik, Sunidhi Chauhan | 4 | 00s | holi
+hi | Chogada | Darshan Raval, Asees Kaur | 4 | 10s | garba sangeet
+hi | Dholida | Janhvi Shrimankar, Kirtidan Gadhvi | 4 | 20s | garba sangeet
+hi | Udi Udi Jaye | Sukhwinder Singh, Bhoomi Trivedi | 4 | 10s | garba
+hi | Shubhaarambh | Shruti Pathak, Divya Kumar | 3 | 10s | garba haldi
+hi | Maine Payal Hai Chhankai | Falguni Pathak | 4 | 90s | garba retro
+hi | Rangtaari | Yo Yo Honey Singh, Neha Kakkar | 4 | 10s | garba club
+hi | Deva Shree Ganesha | Ajay Gogavale | 5 | 10s | ganpati
+hi | Morya Re | Shankar Mahadevan | 4 | 00s | ganpati
+hi | Gajanana | Sukhwinder Singh | 4 | 10s | ganpati
+hi | Deva Ho Deva | Mohammed Rafi | 4 | 70s | ganpati retro
+hi | Bappa | Vishal Dadlani | 5 | 10s | ganpati
+hi | Bum Bum Bole | Shaan | 4 | 00s | kids birthday
+hi | Ta Ra Rum Pum | Shaan, Mahalakshmi Iyer | 3 | 00s | kids birthday
+hi | Lakdi Ki Kaathi | Gauri Bapat, Vanita Mishra | 2 | 80s | kids retro
+
+pa | Tunak Tunak Tun | Daler Mehndi | 5 | 90s | retro bhangra baraat lohri
+pa | Bolo Ta Ra Ra | Daler Mehndi | 5 | 90s | retro bhangra baraat
+pa | Mundian To Bach Ke | Panjabi MC | 5 | 90s | retro bhangra club baraat
+pa | Ishq Tera Tadpave | Sukhbir | 5 | 90s | baraat retro bhangra
+pa | Oh Ho Ho Ho | Sukhbir | 5 | 90s | retro bhangra sangeet
+pa | Gud Naal Ishq Mitha | Malkit Singh | 5 | 90s | retro bhangra baraat lohri
+pa | Jind Mahi | Malkit Singh | 4 | 90s | retro bhangra mehendi
+pa | Lamberghini | The Doorbeen, Ragini Tandan | 4 | 10s | sangeet wedding club
+pa | Proper Patola | Diljit Dosanjh, Badshah | 4 | 10s | club cocktail
+pa | Lehanga | Jass Manak | 4 | 10s | sangeet wedding mehendi
+pa | High Rated Gabru | Guru Randhawa | 4 | 10s | club baraat groom
+pa | Patola | Guru Randhawa, Bohemia | 4 | 10s | club cocktail
+pa | Suit Suit | Guru Randhawa, Arjun | 4 | 10s | sangeet club
+pa | Lagdi Lahore Di | Guru Randhawa | 4 | 10s | sangeet club
+pa | Morni Banke | Guru Randhawa, Neha Kakkar | 4 | 10s | sangeet baraat wedding
+pa | Gal Mitthi Mitthi | Tochi Raina | 4 | 10s | sangeet bhangra mehendi
+pa | Sauda Khara Khara | Diljit Dosanjh, Sukhbir, Dhvani Bhanushali | 5 | 10s | sangeet baraat
+pa | Daru Badnaam | Kamal Kahlon, Param Singh | 4 | 10s | club cocktail baraat drinks
+pa | Kaun Nachdi | Guru Randhawa, Neeti Mohan | 4 | 20s | club sangeet
+pa | Naina | Diljit Dosanjh, Badshah | 4 | 20s | club cocktail
+pa | Born to Shine | Diljit Dosanjh | 4 | 20s | club cocktail groom
+pa | G.O.A.T. | Diljit Dosanjh | 4 | 20s | club cocktail groom
+pa | Laembadgini | Diljit Dosanjh | 4 | 10s | club sangeet
+pa | Lover | Diljit Dosanjh | 3 | 20s | cocktail couple engagement
+pa | Hass Hass | Diljit Dosanjh, Sia | 3 | 20s | cocktail couple
+pa | Brown Munde | AP Dhillon, Gurinder Gill | 3 | 20s | cocktail club baraat groom
+pa | Excuses | AP Dhillon | 3 | 20s | cocktail couple
+pa | Softly | Karan Aujla | 3 | 20s | cocktail club
+pa | Tauba Tauba | Karan Aujla | 4 | 20s | club cocktail sangeet birthday
+pa | Obsessed | Riar Saab, Abhijay Sharma | 3 | 20s | cocktail couple
+pa | Heeriye | Jasleen Royal, Arijit Singh | 3 | 20s | couple engagement reception
+pa | Laung Laachi | Mannat Noor | 3 | 10s | mehendi couple folk
+pa | Laung Gawacha | Punjabi folk | 3 | folk | mehendi folk lohri
+pa | Kangna | Dr Zeus, Shortie | 4 | 00s | club cocktail
+pa | Coka | Sukh-E | 4 | 10s | club
+pa | Din Shagna Da | Jasleen Royal | 2 | 10s | wedding bride
+pa | Sundar Mundriye | Punjabi folk | 3 | folk | lohri folk
+pa | Nai Jaana | Neha Bhasin | 3 | 10s | sangeet mehendi folk bride
+
+bho | Lollypop Lagelu | Pawan Singh | 5 | 00s | baraat club holi
+bho | Lagawelu Jab Lipistic | Pawan Singh | 5 | 10s | baraat club
+bho | Raate Diya Butake | Pawan Singh | 4 | 10s | baraat club
+bho | Rinkiya Ke Papa | Manoj Tiwari | 4 | 10s | baraat holi
+bho | Thik Hai | Khesari Lal Yadav | 4 | 20s | baraat club
+bho | Le Le Aayi Coca Cola | Khesari Lal Yadav | 5 | 20s | baraat club
+bho | Kamariya Hila Rahi Hai | Pawan Singh, Lauren Gottlieb | 4 | 20s | club baraat
+bho | Tani Sa Jeans Dhila Karu | Pawan Singh | 4 | 10s | baraat
+
+har | 52 Gaj Ka Daman | Renuka Panwar, Pranjal Dahiya | 5 | 20s | baraat sangeet club
+har | Nach Bindani DJ Pe | Masoom Sharma, Renuka Panwar | 5 | 20s | baraat sangeet bride
+har | Teri Aakhya Ka Yo Kajal | Sapna Choudhary | 5 | 10s | baraat sangeet
+har | Solid Body | Sapna Choudhary | 5 | 10s | baraat club
+har | Badli Badli Laage | Sapna Choudhary | 4 | 10s | baraat
+har | Matak Chalungi | Sapna Choudhary | 4 | 10s | baraat sangeet
+har | Chatak Matak | Renuka Panwar, Sapna Choudhary | 4 | 20s | baraat sangeet
+har | Bahu Kale Ki | Ajay Hooda | 4 | 10s | baraat
+har | Tu Cheez Lajawab | Raju Punjabi | 4 | 20s | baraat sangeet
+har | Gajban Pani Ne Chali | Vishvajeet Choudhary | 4 | 10s | baraat
+
+raj | Ghoomar | Shreya Ghoshal, Swaroop Khan | 3 | 10s | sangeet mehendi bride folk
+raj | Nimbooda Nimbooda | Kavita Krishnamurthy | 4 | 90s | mehendi sangeet retro folk
+raj | Morni Baga Ma Bole | Lata Mangeshkar | 3 | 90s | sangeet mehendi retro folk
+raj | Kesariya Balam | Rajasthani folk | 2 | folk | wedding folk
+raj | Gorbandh | Rajasthani folk | 4 | folk | sangeet mehendi folk
+raj | Banna Re Baga Mein Jhula Ghalya | Rajasthani folk | 4 | folk | sangeet mehendi folk groom
+raj | Kaalyo Kood Padyo Mela Mein | Rajasthani folk | 5 | folk | baraat folk
+
+guj | Vaagyo Re Dhol | Bhoomi Trivedi | 5 | 10s | garba sangeet
+guj | Moti Veraana | Amit Trivedi, Osman Mir | 4 | 10s | garba
+guj | Gori Radha Ne Kalo Kaan | Kirtidan Gadhvi | 4 | 10s | garba
+guj | Char Char Bangdi Vadi Gadi | Kinjal Dave | 5 | 10s | garba baraat sangeet
+guj | Pankhida | Falguni Pathak | 4 | 90s | garba retro
+
+mar | Zingaat | Ajay-Atul | 5 | 10s | baraat ganpati haldi club
+mar | Aika Dajiba | Vaishali Samant | 4 | 00s | haldi sangeet
+mar | Kombdi Palali | Anand Shinde, Vaishali Samant | 5 | 00s | baraat haldi ganpati
+mar | Apsara Aali | Bela Shende | 3 | 10s | sangeet
+mar | Navrai Majhi | Sunidhi Chauhan, Swanand Kirkire | 4 | 10s | haldi sangeet bride
+mar | Wajle Ki Bara | Bela Shende | 3 | 10s | sangeet
+mar | Chandra | Shreya Ghoshal | 3 | 20s | sangeet
+mar | Oli Halad | Sonali Sonawane | 3 | 20s | haldi
+mar | Ganraj Rangi Nachato | Lata Mangeshkar | 3 | 70s | ganpati retro
+mar | Sukhkarta Dukhharta | Lata Mangeshkar | 2 | 70s | ganpati
+
+ben | Lal Paharir Deshe Ja | Bengali folk | 4 | folk | folk sangeet
+
+odi | Rangabati | Jitendra Haripal, Krishna Patel | 5 | 70s | folk sangeet retro
+
+tam | Arabic Kuthu | Anirudh Ravichander, Jonita Gandhi | 5 | 20s | club cocktail
+tam | Vaathi Coming | Anirudh Ravichander | 5 | 20s | club baraat
+tam | Rowdy Baby | Dhanush, Dhee | 4 | 10s | club sangeet
+tam | Aaluma Doluma | Anirudh Ravichander, Badshah | 5 | 10s | club
+tam | Kaavaalaa | Shilpa Rao, Anirudh Ravichander | 4 | 20s | club cocktail
+tam | Appadi Podu | KK, Anuradha Sriram | 5 | 00s | club retro
+tam | Why This Kolaveri Di | Dhanush | 3 | 10s | club birthday
+
+tel | Naatu Naatu | Rahul Sipligunj, Kaala Bhairava | 5 | 20s | sangeet club baraat
+tel | Oo Antava | Indravathi Chauhan | 4 | 20s | club cocktail baraat
+tel | Butta Bomma | Armaan Malik | 3 | 20s | couple sangeet
+tel | Ramuloo Ramulaa | Anurag Kulkarni, Mangli | 5 | 20s | baraat sangeet
+tel | Saami Saami | Mounika Yadav | 4 | 20s | sangeet
+tel | Srivalli | Sid Sriram | 3 | 20s | couple
+tel | Ringa Ringa | Priya Hemesh, Devi Sri Prasad | 5 | 00s | club
+tel | Kurchi Madathapetti | Sahithi Chaganti, Sri Krishna | 5 | 20s | club baraat
+
+eng | Uptown Funk | Mark Ronson, Bruno Mars | 5 | 10s | club birthday cocktail newyear
+eng | Party Rock Anthem | LMFAO | 5 | 10s | club newyear birthday
+eng | Gangnam Style | PSY | 5 | 10s | club birthday kids
+eng | Despacito | Luis Fonsi, Daddy Yankee | 4 | 10s | club cocktail
+eng | Taki Taki | DJ Snake, Selena Gomez, Ozuna, Cardi B | 5 | 10s | club cocktail
+eng | Lean On | Major Lazer, DJ Snake, MØ | 4 | 10s | club cocktail
+eng | Levitating | Dua Lipa | 4 | 20s | club cocktail birthday
+eng | Calm Down | Rema, Selena Gomez | 3 | 20s | cocktail
+eng | Happy | Pharrell Williams | 4 | 10s | birthday kids
+eng | Can't Stop the Feeling! | Justin Timberlake | 4 | 10s | birthday kids
+eng | Birthday | Katy Perry | 4 | 10s | birthday
+eng | Shape of You | Ed Sheeran | 3 | 10s | cocktail
+eng | Perfect | Ed Sheeran | 2 | 10s | couple romantic reception anniversary
+eng | Thinking Out Loud | Ed Sheeran | 2 | 10s | couple romantic reception anniversary

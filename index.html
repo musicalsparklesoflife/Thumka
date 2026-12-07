@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Thumka · Party on autopilot</title>
+<meta name="description" content="Pick the occasion and the languages. Thumka plays the songs people actually dance to at Indian events, mixed on the beat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Hind:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, warm, wedding-night. IDEA: a sangeet stage lit with marigold strings, run by a DJ deck.
+   PICTURE: occasion picker, then the live deck — video, beat pulse, set list. COLOUR: deep maroon, marigold, rani pink.
+   TYPE: Yatra One for display, Hind for body. LAYOUT: one column, choices first, deck right under. */
+:root{--bg:#2a0716;--panel:#3d0d22;--ink:#fff4e0;--dim:#e6c9b0;--gold:#ffb21a;--pink:#ff3d8b;--line:#5c1a38}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Yatra One",serif;font-weight:400;line-height:1.05;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;border-radius:999px;border:0;padding:0 20px;cursor:pointer;background:var(--gold);color:#2a0716;font-weight:600}
+button.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+.muted{color:var(--dim);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(180deg,#4a0b26,var(--bg));padding:28px 0 8px;position:relative;overflow:hidden}
+.garland{position:absolute;inset:0 0 auto 0;height:26px;display:flex;justify-content:space-between;padding:0 10px}
+.garland i{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);margin-top:6px}
+.garland i:nth-child(3n){background:var(--pink);box-shadow:0 0 10px var(--pink)}
+.top h1{font-size:clamp(40px,8vw,64px);color:var(--gold);margin-top:14px}
+.top>.wrap>p{margin:4px 0 14px;color:var(--dim);max-width:64ch}
+.lbl{font-size:20px;margin:16px 0 8px}
+.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.events button{border-radius:14px;min-height:56px;text-align:left;padding:8px 14px;line-height:1.2}
+.events small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:38px;font-size:14px;padding:0 14px}
+.chips button span{opacity:.7;font-weight:400;margin-left:4px}
+form.room{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+form.room input{flex:1 1 280px;min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);padding:0 16px;font-size:16px}
+</style>
+<header class="top">
+  <div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <h1>Thumka</h1>
+    <p>Pick the occasion and the music. Thumka builds the set from songs people actually dance to, starts each one at the hook, and brings the next one in on the beat. Change the occasion any time and the songs still to come update straight away.</p>
+    <h2 class="lbl" id="evLbl">What's the occasion?</h2>
+    <div class="events" id="events" role="group" aria-labelledby="evLbl"></div>
+    <h2 class="lbl" id="langLbl">Which music?</h2>
+    <div class="chips" id="langs" role="group" aria-labelledby="langLbl"></div>
+    <form class="room" id="roomForm">
+      <label for="room" style="position:absolute;left:-9999px">Anything else about the crowd</label>
+      <input id="room" autocomplete="off" placeholder="Anything else? e.g. lots of aunties, more 90s, go hard (optional)">
+      <button type="submit" id="startBtn">Start the party</button>
+    </form>
+  </div>
+</header>
+
+<style>
+.deck{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;padding:24px 0}
+@media(max-width:760px){.deck{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--panel);border-radius:20px;padding:14px;border:1px solid var(--line)}
+.screen{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#12020a}
+.screen>div,.screen iframe{position:absolute;inset:0;width:100%;height:100%;transition:opacity .8s}
+.idle{display:grid;place-items:center;text-align:center;color:var(--dim);padding:20px;z-index:2;background:#12020a}
+.now{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.now h2{font-size:clamp(24px,4vw,32px)}
+.now small{color:var(--dim)}
+.pulse{width:56px;height:56px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;font-size:13px;color:var(--dim)}
+.pulse.on{border-color:var(--gold);color:var(--gold)}
+.pulse.one{border-color:var(--pink);color:var(--pink);transform:scale(1.08)}
+.bars{display:flex;gap:3px;margin:12px 0}
+.bars i{flex:1;height:8px;border-radius:2px;background:var(--line)}
+.bars i.p{background:var(--gold)}.bars i.x{background:var(--pink)}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.vibe{font-size:14px;color:var(--gold);margin-top:8px;min-height:1.5em}
+.setlist{background:var(--panel);border-radius:20px;padding:16px;border:1px solid var(--line);max-height:600px;overflow:auto}
+.setlist h2{font-size:22px}
+.setlist .sub{margin:2px 0 8px}
+.setlist ol{margin:0;padding:0;list-style:none}
+.setlist li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;padding:8px 4px;border-bottom:1px solid var(--line);align-items:center}
+.setlist li.on{color:var(--gold)}
+.setlist li.done{opacity:.45}
+.setlist .n{font-size:13px;color:var(--dim)}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-right:4px;color:var(--dim)}
+.bpm{font-size:13px;white-space:nowrap;text-align:right}
+.bpm em{display:block;font-style:normal;color:var(--pink);font-size:12px}
+</style>
+<main class="wrap">
+  <section class="deck">
+    <div class="stage">
+      <div class="screen">
+        <div class="idle" id="idle">Pick the occasion, then press Start.<br>Songs play from YouTube.</div>
+        <iframe id="pA" title="Player A" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" frameborder="0"></iframe>
+        <iframe id="pB" title="Player B" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" frameborder="0"></iframe>
+      </div>
+      <div class="now">
+        <div><h2 id="nowT">Nothing playing</h2><small id="nowA"></small></div>
+        <div class="pulse" id="pulse" aria-hidden="true">–</div>
+      </div>
+      <div class="bars" id="bars" aria-label="Bars left in this song"></div>
+      <div class="ctrl">
+        <button id="playBtn" class="ghost" type="button">Pause</button>
+        <button id="skipBtn" type="button">Mix on next bar</button>
+        <button id="tapBtn" class="ghost" type="button" title="Tap on every beat, starting on a 1">Tap beat (start on the 1)</button>
+        <button id="hookBtn" class="ghost" type="button">Mark hook here</button>
+      </div>
+      <div class="vibe" id="vibe" role="status"></div>
+    </div>
+    <aside class="setlist">
+      <h2>Tonight's set</h2>
+      <p class="muted sub" id="setSub"></p>
+      <ol id="set"></ol>
+    </aside>
+  </section>
+
+<style>
+details.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:4px 16px;margin-bottom:16px}
+details.box summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.row label{min-width:190px}
+input[type=range]{flex:1 1 200px;accent-color:var(--gold)}
+select,.field{min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px}
+.lib{width:100%;border-collapse:collapse;font-size:15px}
+.lib td,.lib th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.lib input{width:100%;min-height:40px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 8px;font-size:16px}
+.lib .sm{width:74px}
+textarea{width:100%;min-height:120px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px}
+footer{padding:24px 0 40px;color:var(--dim);font-size:13px}
+@media(max-width:600px){.lib thead{display:none}.lib tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px 0;border-bottom:1px solid var(--line)}.lib td{border:0}.lib td:first-child,.lib td:nth-child(2){grid-column:1/-1}}
+</style>
+  <details class="box">
+    <summary>Mix settings</summary>
+    <div class="row"><label for="segLen">Time on each song: about <b id="segV">70</b>s</label><input type="range" id="segLen" min="30" max="180" step="5" value="70"></div>
+    <p class="muted" style="margin:0">Rounded to whole 8-bar phrases, so every song ends where a phrase ends.</p>
+    <div class="row"><label for="blend">Blend length</label><select id="blend"><option value="1">1 bar</option><option value="2">2 bars</option><option value="4">4 bars</option><option value="8">8 bars</option></select></div>
+    <div class="row"><label for="nudge">Sync nudge: <b id="nudgeV">0</b> ms</label><input type="range" id="nudge" min="-300" max="300" step="10" value="0"></div>
+    <p class="muted" style="margin:0">If the next song comes in late, move this right. If it comes in early, move it left. Thumka also adjusts its own timing after each transition.</p>
+    <div class="row"><label for="setLen">Songs per set: <b id="setV">20</b></label><input type="range" id="setLen" min="8" max="40" step="1" value="20"></div>
+    <div class="row"><label for="apiKey">YouTube API key (optional)</label><input id="apiKey" class="field" style="flex:1 1 240px" placeholder="With a key, songs without a link are found automatically"></div>
+  </details>
+
+  <details class="box" id="libBox">
+    <summary>Song library (<span id="libCount"></span>)</summary>
+    <p class="muted" id="libNote" role="status"></p>
+    <p class="muted">The song list comes from <b>catalogue.txt</b>. The analyser fills in links, BPM, beat 1 and hooks automatically. Use the fields below only to correct a song in this browser.</p>
+    <div class="chips" id="libTabs" style="margin:8px 0 12px"></div>
+    <table class="lib"><thead><tr><th>Song</th><th>YouTube link</th><th>BPM</th><th>Beat 1</th><th>Hook</th></tr></thead><tbody id="libBody"></tbody></table>
+    <div class="row">
+      <button type="button" id="copyLib">Copy my corrections</button>
+      <span class="muted" id="copyMsg" role="status"></span>
+    </div>
+    <label for="importBox" class="muted">Paste corrections JSON here to import them</label>
+    <textarea id="importBox"></textarea>
+    <div class="row"><button type="button" class="ghost" id="importBtn">Import</button></div>
+  </details>
+</main>
+<footer class="wrap">Music plays through YouTube's embedded player, and YouTube's terms apply. Thumka doesn't host any audio.</footer>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+{
+// ---------- Categories & occasions ----------
+const LANG={hi:"Hindi",pa:"Punjabi",bho:"Bhojpuri",har:"Haryanvi",raj:"Rajasthani",guj:"Gujarati",mar:"Marathi",ben:"Bengali",odi:"Odia",tam:"Tamil",tel:"Telugu",kan:"Kannada",mal:"Malayalam",eng:"English"};
+// w: how much each song tag counts for this occasion. l: language bonus. e: target energy (1-5).
+const EVENTS=[
+ {id:"wedding",n:"Wedding",d:"All-day shaadi mix",w:{wedding:3,sangeet:2,baraat:1.5,mehendi:1,club:.5,bhangra:1},e:4.5},
+ {id:"baraat",n:"Baraat",d:"Dhol, bhangra, groom swag",w:{baraat:4,bhangra:2,groom:2},e:5,l:{pa:1,har:1,bho:1}},
+ {id:"sangeet",n:"Sangeet",d:"Performances + dance floor",w:{sangeet:4,wedding:1.5,club:1,couple:.5},e:4.5},
+ {id:"mehendi",n:"Mehendi",d:"Folk, ladies, easy grooves",w:{mehendi:4,folk:2,bride:1.5,sangeet:1},e:3.5},
+ {id:"haldi",n:"Haldi",d:"Fun, colour, chaos",w:{haldi:4,folk:1.5,mehendi:1,holi:1.5},e:4},
+ {id:"engagement",n:"Engagement / Roka",d:"Couple songs + party",w:{engagement:4,couple:2,romantic:1.5,sangeet:1},e:3.8},
+ {id:"cocktail",n:"Cocktail Night",d:"Club, Punjabi pop, English",w:{cocktail:4,club:2.5},e:4.5,l:{eng:.5,pa:.5}},
+ {id:"reception",n:"Reception",d:"Couple entry, then dance",w:{reception:4,couple:1.5,club:1.5,wedding:1},e:4},
+ {id:"birthday",n:"Birthday Party",d:"Party hits everyone knows",w:{birthday:4,club:2},e:4.5},
+ {id:"kids",n:"Kids' Birthday",d:"Clean, happy, silly",w:{kids:6,birthday:2},e:4,strict:1},
+ {id:"anniversary",n:"Anniversary",d:"Retro + couple dances",w:{anniversary:4,retro:2,couple:2,romantic:1},e:3.5},
+ {id:"holi",n:"Holi",d:"Rang, bhang, dhol",w:{holi:6,bhangra:1,baraat:.5},e:5,strict:1},
+ {id:"garba",n:"Navratri / Garba",d:"Garba & dandiya",w:{garba:6},e:4.5,l:{guj:2},strict:1},
+ {id:"ganpati",n:"Ganpati",d:"Aagman & visarjan",w:{ganpati:6},e:5,l:{mar:1},strict:1},
+ {id:"lohri",n:"Lohri",d:"Bonfire bhangra",w:{lohri:5,bhangra:3,folk:2},e:4.5,l:{pa:1},strict:1},
+ {id:"diwali",n:"Diwali Party",d:"Festive house party",w:{diwali:4,retro:1.5,sangeet:1,club:1},e:4},
+ {id:"newyear",n:"New Year's Eve",d:"Countdown bangers",w:{newyear:4,club:3},e:5},
+ {id:"house",n:"House Party",d:"Friends, drinks, dance",w:{club:3,cocktail:2,birthday:1},e:4.5}
+];
+
+// Fallback catalogue (the live list is fetched from catalogue.txt): title, artist, lang, energy, era, tags
+const FALLBACK=[
+["Kala Chashma", "Badshah, Neha Kakkar, Amar Arshi", "hi", 5, "10s", "sangeet baraat club birthday wedding diwali"],
+["Badtameez Dil", "Benny Dayal", "hi", 5, "10s", "sangeet club birthday reception newyear"],
+["London Thumakda", "Labh Janjua, Sonu Kakkar, Neha Kakkar", "hi", 4, "10s", "sangeet mehendi wedding bride haldi"],
+["Gallan Goodiyaan", "Yashita Sharma, Shankar Mahadevan", "hi", 4, "10s", "sangeet wedding anniversary reception"],
+["Nachde Ne Saare", "Jasleen Royal, Harshdeep Kaur", "hi", 4, "10s", "sangeet wedding mehendi"],
+["Kar Gayi Chull", "Badshah, Amaal Mallik", "hi", 5, "10s", "club birthday cocktail sangeet diwali"],
+["Abhi Toh Party Shuru Hui Hai", "Badshah, Aastha Gill", "hi", 5, "10s", "club birthday cocktail newyear"],
+["Sooraj Dooba Hain", "Arijit Singh, Aditi Singh Sharma", "hi", 4, "10s", "club cocktail birthday newyear"],
+["Saturday Saturday", "Indeep Bakshi, Badshah", "hi", 4, "10s", "club cocktail birthday"],
+["Aankh Marey", "Neha Kakkar, Mika Singh, Kumar Sanu", "hi", 5, "10s", "club sangeet retro birthday"],
+["Tamma Tamma Again", "Badshah, Bappi Lahiri, Anuradha Paudwal", "hi", 4, "10s", "retro club sangeet anniversary"],
+["Nagada Sang Dhol", "Shreya Ghoshal, Osman Mir", "hi", 5, "10s", "garba sangeet wedding diwali"],
+["Balam Pichkari", "Vishal Dadlani, Shalmali Kholgade", "hi", 4, "10s", "holi haldi"],
+["Ude Dil Befikre", "Benny Dayal", "hi", 4, "10s", "club cocktail"],
+["Desi Girl", "Shankar Mahadevan, Sunidhi Chauhan", "hi", 4, "00s", "sangeet retro club diwali"],
+["It's the Time to Disco", "Shaan, Vasundhara Das", "hi", 4, "00s", "retro club birthday"],
+["Ainvayi Ainvayi", "Salim Merchant, Sunidhi Chauhan", "hi", 4, "10s", "baraat sangeet wedding"],
+["Kajra Re", "Alisha Chinai, Shankar Mahadevan", "hi", 3, "00s", "retro sangeet anniversary"],
+["Chaiyya Chaiyya", "Sukhwinder Singh, Sapna Awasthi", "hi", 4, "90s", "retro anniversary"],
+["Jhoome Jo Pathaan", "Arijit Singh, Sukriti Kakar", "hi", 4, "20s", "club cocktail birthday reception"],
+["What Jhumka", "Arijit Singh, Jonita Gandhi", "hi", 4, "20s", "sangeet wedding anniversary bride engagement"],
+["Naacho Naacho", "Vishal Mishra, Rahul Sipligunj", "hi", 5, "20s", "sangeet club baraat"],
+["Dilbar", "Neha Kakkar, Dhvani Bhanushali", "hi", 4, "10s", "club cocktail"],
+["Mauja Hi Mauja", "Mika Singh", "hi", 5, "00s", "baraat retro bhangra sangeet"],
+["Mehendi Laga Ke Rakhna", "Lata Mangeshkar, Udit Narayan", "hi", 3, "90s", "mehendi sangeet retro"],
+["Mehndi Hai Rachne Wali", "Alka Yagnik", "hi", 3, "00s", "mehendi retro bride"],
+["Bole Chudiyan", "Kavita Krishnamurthy, Sonu Nigam, Alka Yagnik, Udit Narayan", "hi", 4, "00s", "sangeet mehendi retro anniversary diwali"],
+["Say Shava Shava", "Sunidhi Chauhan, Udit Narayan, Alka Yagnik", "hi", 4, "00s", "sangeet retro anniversary diwali"],
+["Mujhse Shaadi Karogi", "Sonu Nigam, Sunidhi Chauhan", "hi", 4, "00s", "sangeet couple engagement"],
+["Tareefan", "Badshah, Qaran", "hi", 4, "10s", "cocktail club"],
+["Bhangra Ta Sajda", "Neha Kakkar, Romy, Navraj Hans", "hi", 4, "10s", "sangeet mehendi"],
+["Dhoom Machale", "Sunidhi Chauhan", "hi", 4, "00s", "retro birthday club"],
+["Sheila Ki Jawani", "Sunidhi Chauhan, Vishal Dadlani", "hi", 4, "10s", "club cocktail"],
+["Chikni Chameli", "Shreya Ghoshal", "hi", 4, "10s", "club baraat"],
+["Munni Badnaam Hui", "Mamta Sharma, Aishwarya Nigam", "hi", 4, "10s", "baraat club"],
+["Lungi Dance", "Yo Yo Honey Singh", "hi", 5, "10s", "club birthday"],
+["Party All Night", "Yo Yo Honey Singh", "hi", 5, "10s", "club newyear birthday"],
+["Chaar Botal Vodka", "Yo Yo Honey Singh", "hi", 5, "10s", "club cocktail drinks"],
+["Mere Yaar Ki Shaadi Hai", "Udit Narayan, Alka Yagnik, Sonu Nigam", "hi", 4, "00s", "baraat wedding retro"],
+["Aaj Mere Yaar Ki Shaadi Hai", "Mohammed Rafi", "hi", 5, "70s", "baraat retro groom"],
+["Yeh Desh Hai Veer Jawanon Ka", "Mohammed Rafi, Balbir", "hi", 5, "50s", "baraat retro groom"],
+["Mann Dole Mera Tan Dole", "Lata Mangeshkar", "hi", 4, "50s", "baraat retro"],
+["Swag Se Swagat", "Vishal Dadlani, Neha Bhasin", "hi", 4, "10s", "baraat groom"],
+["Gal Ban Gayi", "Yo Yo Honey Singh, Neha Kakkar, Sukhwinder Singh", "hi", 5, "10s", "club sangeet birthday"],
+["Bom Diggy Diggy", "Zack Knight, Jasmin Walia", "hi", 4, "10s", "cocktail club"],
+["Coca Cola Tu", "Tony Kakkar, Neha Kakkar", "hi", 4, "10s", "club birthday"],
+["Ghungroo", "Arijit Singh, Shilpa Rao", "hi", 4, "10s", "club cocktail"],
+["Malhari", "Vishal Dadlani", "hi", 5, "10s", "baraat groom ganpati"],
+["Kudi Nu Nachne De", "Vishal Dadlani, Sachin-Jigar", "hi", 4, "10s", "club cocktail sangeet"],
+["Jugnu", "Badshah", "hi", 4, "20s", "club birthday cocktail"],
+["Aaj Ki Raat", "Madhubanti Bagchi, Divya Kumar", "hi", 4, "20s", "club cocktail"],
+["Banno Tera Swagger", "Brijesh Shandilya, Swati Sharma", "hi", 4, "10s", "haldi sangeet mehendi bride"],
+["Sajan Ji Ghar Aaye", "Kumar Sanu, Alka Yagnik, Kavita Krishnamurthy", "hi", 3, "90s", "wedding bride retro"],
+["Kesariya", "Arijit Singh", "hi", 2, "20s", "couple romantic engagement reception anniversary"],
+["Raataan Lambiyan", "Jubin Nautiyal, Asees Kaur", "hi", 3, "20s", "couple romantic engagement reception"],
+["Rangisari", "Kavita Seth, Kanishk Seth", "hi", 4, "20s", "sangeet couple engagement"],
+["Baar Baar Din Yeh Aaye", "Mohammed Rafi", "hi", 2, "60s", "birthday retro"],
+["Tujhe Dekha To", "Lata Mangeshkar, Kumar Sanu", "hi", 2, "90s", "anniversary couple romantic retro"],
+["Mere Sapno Ki Rani", "Kishore Kumar", "hi", 3, "70s", "anniversary retro"],
+["Ek Do Teen", "Alka Yagnik", "hi", 4, "80s", "retro anniversary diwali"],
+["Jumma Chumma De De", "Sudesh Bhosle, Kavita Krishnamurthy", "hi", 4, "90s", "retro anniversary"],
+["I Am a Disco Dancer", "Vijay Benedict", "hi", 4, "80s", "retro anniversary birthday"],
+["Om Shanti Om", "Sukhwinder Singh", "hi", 4, "00s", "retro club diwali"],
+["Hawa Hawai", "Kavita Krishnamurthy", "hi", 4, "80s", "retro anniversary"],
+["Rang Barse", "Amitabh Bachchan", "hi", 4, "80s", "holi retro"],
+["Holi Ke Din", "Kishore Kumar, Lata Mangeshkar", "hi", 3, "70s", "holi retro"],
+["Go Pagal", "Raftaar, Nindy Kaur", "hi", 5, "10s", "holi club"],
+["Do Me a Favour Let's Play Holi", "Anu Malik, Sunidhi Chauhan", "hi", 4, "00s", "holi"],
+["Chogada", "Darshan Raval, Asees Kaur", "hi", 4, "10s", "garba sangeet"],
+["Dholida", "Janhvi Shrimankar, Kirtidan Gadhvi", "hi", 4, "20s", "garba sangeet"],
+["Udi Udi Jaye", "Sukhwinder Singh, Bhoomi Trivedi", "hi", 4, "10s", "garba"],
+["Shubhaarambh", "Shruti Pathak, Divya Kumar", "hi", 3, "10s", "garba haldi"],
+["Maine Payal Hai Chhankai", "Falguni Pathak", "hi", 4, "90s", "garba retro"],
+["Rangtaari", "Yo Yo Honey Singh, Neha Kakkar", "hi", 4, "10s", "garba club"],
+["Deva Shree Ganesha", "Ajay Gogavale", "hi", 5, "10s", "ganpati"],
+["Morya Re", "Shankar Mahadevan", "hi", 4, "00s", "ganpati"],
+["Gajanana", "Sukhwinder Singh", "hi", 4, "10s", "ganpati"],
+["Deva Ho Deva", "Mohammed Rafi", "hi", 4, "70s", "ganpati retro"],
+["Bappa", "Vishal Dadlani", "hi", 5, "10s", "ganpati"],
+["Bum Bum Bole", "Shaan", "hi", 4, "00s", "kids birthday"],
+["Ta Ra Rum Pum", "Shaan, Mahalakshmi Iyer", "hi", 3, "00s", "kids birthday"],
+["Lakdi Ki Kaathi", "Gauri Bapat, Vanita Mishra", "hi", 2, "80s", "kids retro"],
+["Tunak Tunak Tun", "Daler Mehndi", "pa", 5, "90s", "retro bhangra baraat lohri"],
+["Bolo Ta Ra Ra", "Daler Mehndi", "pa", 5, "90s", "retro bhangra baraat"],
+["Mundian To Bach Ke", "Panjabi MC", "pa", 5, "90s", "retro bhangra club baraat"],
+["Ishq Tera Tadpave", "Sukhbir", "pa", 5, "90s", "baraat retro bhangra"],
+["Oh Ho Ho Ho", "Sukhbir", "pa", 5, "90s", "retro bhangra sangeet"],
+["Gud Naal Ishq Mitha", "Malkit Singh", "pa", 5, "90s", "retro bhangra baraat lohri"],
+["Jind Mahi", "Malkit Singh", "pa", 4, "90s", "retro bhangra mehendi"],
+["Lamberghini", "The Doorbeen, Ragini Tandan", "pa", 4, "10s", "sangeet wedding club"],
+["Proper Patola", "Diljit Dosanjh, Badshah", "pa", 4, "10s", "club cocktail"],
+["Lehanga", "Jass Manak", "pa", 4, "10s", "sangeet wedding mehendi"],
+["High Rated Gabru", "Guru Randhawa", "pa", 4, "10s", "club baraat groom"],
+["Patola", "Guru Randhawa, Bohemia", "pa", 4, "10s", "club cocktail"],
+["Suit Suit", "Guru Randhawa, Arjun", "pa", 4, "10s", "sangeet club"],
+["Lagdi Lahore Di", "Guru Randhawa", "pa", 4, "10s", "sangeet club"],
+["Morni Banke", "Guru Randhawa, Neha Kakkar", "pa", 4, "10s", "sangeet baraat wedding"],
+["Gal Mitthi Mitthi", "Tochi Raina", "pa", 4, "10s", "sangeet bhangra mehendi"],
+["Sauda Khara Khara", "Diljit Dosanjh, Sukhbir, Dhvani Bhanushali", "pa", 5, "10s", "sangeet baraat"],
+["Daru Badnaam", "Kamal Kahlon, Param Singh", "pa", 4, "10s", "club cocktail baraat drinks"],
+["Kaun Nachdi", "Guru Randhawa, Neeti Mohan", "pa", 4, "20s", "club sangeet"],
+["Naina", "Diljit Dosanjh, Badshah", "pa", 4, "20s", "club cocktail"],
+["Born to Shine", "Diljit Dosanjh", "pa", 4, "20s", "club cocktail groom"],
+["G.O.A.T.", "Diljit Dosanjh", "pa", 4, "20s", "club cocktail groom"],
+["Laembadgini", "Diljit Dosanjh", "pa", 4, "10s", "club sangeet"],
+["Lover", "Diljit Dosanjh", "pa", 3, "20s", "cocktail couple engagement"],
+["Hass Hass", "Diljit Dosanjh, Sia", "pa", 3, "20s", "cocktail couple"],
+["Brown Munde", "AP Dhillon, Gurinder Gill", "pa", 3, "20s", "cocktail club baraat groom"],
+["Excuses", "AP Dhillon", "pa", 3, "20s", "cocktail couple"],
+["Softly", "Karan Aujla", "pa", 3, "20s", "cocktail club"],
+["Tauba Tauba", "Karan Aujla", "pa", 4, "20s", "club cocktail sangeet birthday"],
+["Obsessed", "Riar Saab, Abhijay Sharma", "pa", 3, "20s", "cocktail couple"],
+["Heeriye", "Jasleen Royal, Arijit Singh", "pa", 3, "20s", "couple engagement reception"],
+["Laung Laachi", "Mannat Noor", "pa", 3, "10s", "mehendi couple folk"],
+["Laung Gawacha", "Punjabi folk", "pa", 3, "folk", "mehendi folk lohri"],
+["Kangna", "Dr Zeus, Shortie", "pa", 4, "00s", "club cocktail"],
+["Coka", "Sukh-E", "pa", 4, "10s", "club"],
+["Din Shagna Da", "Jasleen Royal", "pa", 2, "10s", "wedding bride"],
+["Sundar Mundriye", "Punjabi folk", "pa", 3, "folk", "lohri folk"],
+["Nai Jaana", "Neha Bhasin", "pa", 3, "10s", "sangeet mehendi folk bride"],
+["Lollypop Lagelu", "Pawan Singh", "bho", 5, "00s", "baraat club holi"],
+["Lagawelu Jab Lipistic", "Pawan Singh", "bho", 5, "10s", "baraat club"],
+["Raate Diya Butake", "Pawan Singh", "bho", 4, "10s", "baraat club"],
+["Rinkiya Ke Papa", "Manoj Tiwari", "bho", 4, "10s", "baraat holi"],
+["Thik Hai", "Khesari Lal Yadav", "bho", 4, "20s", "baraat club"],
+["Le Le Aayi Coca Cola", "Khesari Lal Yadav", "bho", 5, "20s", "baraat club"],
+["Kamariya Hila Rahi Hai", "Pawan Singh, Lauren Gottlieb", "bho", 4, "20s", "club baraat"],
+["Tani Sa Jeans Dhila Karu", "Pawan Singh", "bho", 4, "10s", "baraat"],
+["52 Gaj Ka Daman", "Renuka Panwar, Pranjal Dahiya", "har", 5, "20s", "baraat sangeet club"],
+["Nach Bindani DJ Pe", "Masoom Sharma, Renuka Panwar", "har", 5, "20s", "baraat sangeet bride"],
+["Teri Aakhya Ka Yo Kajal", "Sapna Choudhary", "har", 5, "10s", "baraat sangeet"],
+["Solid Body", "Sapna Choudhary", "har", 5, "10s", "baraat club"],
+["Badli Badli Laage", "Sapna Choudhary", "har", 4, "10s", "baraat"],
+["Matak Chalungi", "Sapna Choudhary", "har", 4, "10s", "baraat sangeet"],
+["Chatak Matak", "Renuka Panwar, Sapna Choudhary", "har", 4, "20s", "baraat sangeet"],
+["Bahu Kale Ki", "Ajay Hooda", "har", 4, "10s", "baraat"],
+["Tu Cheez Lajawab", "Raju Punjabi", "har", 4, "20s", "baraat sangeet"],
+["Gajban Pani Ne Chali", "Vishvajeet Choudhary", "har", 4, "10s", "baraat"],
+["Ghoomar", "Shreya Ghoshal, Swaroop Khan", "raj", 3, "10s", "sangeet mehendi bride folk"],
+["Nimbooda Nimbooda", "Kavita Krishnamurthy", "raj", 4, "90s", "mehendi sangeet retro folk"],
+["Morni Baga Ma Bole", "Lata Mangeshkar", "raj", 3, "90s", "sangeet mehendi retro folk"],
+["Kesariya Balam", "Rajasthani folk", "raj", 2, "folk", "wedding folk"],
+["Gorbandh", "Rajasthani folk", "raj", 4, "folk", "sangeet mehendi folk"],
+["Banna Re Baga Mein Jhula Ghalya", "Rajasthani folk", "raj", 4, "folk", "sangeet mehendi folk groom"],
+["Kaalyo Kood Padyo Mela Mein", "Rajasthani folk", "raj", 5, "folk", "baraat folk"],
+["Vaagyo Re Dhol", "Bhoomi Trivedi", "guj", 5, "10s", "garba sangeet"],
+["Moti Veraana", "Amit Trivedi, Osman Mir", "guj", 4, "10s", "garba"],
+["Gori Radha Ne Kalo Kaan", "Kirtidan Gadhvi", "guj", 4, "10s", "garba"],
+["Char Char Bangdi Vadi Gadi", "Kinjal Dave", "guj", 5, "10s", "garba baraat sangeet"],
+["Pankhida", "Falguni Pathak", "guj", 4, "90s", "garba retro"],
+["Zingaat", "Ajay-Atul", "mar", 5, "10s", "baraat ganpati haldi club"],
+["Aika Dajiba", "Vaishali Samant", "mar", 4, "00s", "haldi sangeet"],
+["Kombdi Palali", "Anand Shinde, Vaishali Samant", "mar", 5, "00s", "baraat haldi ganpati"],
+["Apsara Aali", "Bela Shende", "mar", 3, "10s", "sangeet"],
+["Navrai Majhi", "Sunidhi Chauhan, Swanand Kirkire", "mar", 4, "10s", "haldi sangeet bride"],
+["Wajle Ki Bara", "Bela Shende", "mar", 3, "10s", "sangeet"],
+["Chandra", "Shreya Ghoshal", "mar", 3, "20s", "sangeet"],
+["Oli Halad", "Sonali Sonawane", "mar", 3, "20s", "haldi"],
+["Ganraj Rangi Nachato", "Lata Mangeshkar", "mar", 3, "70s", "ganpati retro"],
+["Sukhkarta Dukhharta", "Lata Mangeshkar", "mar", 2, "70s", "ganpati"],
+["Lal Paharir Deshe Ja", "Bengali folk", "ben", 4, "folk", "folk sangeet"],
+["Rangabati", "Jitendra Haripal, Krishna Patel", "odi", 5, "70s", "folk sangeet retro"],
+["Arabic Kuthu", "Anirudh Ravichander, Jonita Gandhi", "tam", 5, "20s", "club cocktail"],
+["Vaathi Coming", "Anirudh Ravichander", "tam", 5, "20s", "club baraat"],
+["Rowdy Baby", "Dhanush, Dhee", "tam", 4, "10s", "club sangeet"],
+["Aaluma Doluma", "Anirudh Ravichander, Badshah", "tam", 5, "10s", "club"],
+["Kaavaalaa", "Shilpa Rao, Anirudh Ravichander", "tam", 4, "20s", "club cocktail"],
+["Appadi Podu", "KK, Anuradha Sriram", "tam", 5, "00s", "club retro"],
+["Why This Kolaveri Di", "Dhanush", "tam", 3, "10s", "club birthday"],
+["Naatu Naatu", "Rahul Sipligunj, Kaala Bhairava", "tel", 5, "20s", "sangeet club baraat"],
+["Oo Antava", "Indravathi Chauhan", "tel", 4, "20s", "club cocktail baraat"],
+["Butta Bomma", "Armaan Malik", "tel", 3, "20s", "couple sangeet"],
+["Ramuloo Ramulaa", "Anurag Kulkarni, Mangli", "tel", 5, "20s", "baraat sangeet"],
+["Saami Saami", "Mounika Yadav", "tel", 4, "20s", "sangeet"],
+["Srivalli", "Sid Sriram", "tel", 3, "20s", "couple"],
+["Ringa Ringa", "Priya Hemesh, Devi Sri Prasad", "tel", 5, "00s", "club"],
+["Kurchi Madathapetti", "Sahithi Chaganti, Sri Krishna", "tel", 5, "20s", "club baraat"],
+["Uptown Funk", "Mark Ronson, Bruno Mars", "eng", 5, "10s", "club birthday cocktail newyear"],
+["Party Rock Anthem", "LMFAO", "eng", 5, "10s", "club newyear birthday"],
+["Gangnam Style", "PSY", "eng", 5, "10s", "club birthday kids"],
+["Despacito", "Luis Fonsi, Daddy Yankee", "eng", 4, "10s", "club cocktail"],
+["Taki Taki", "DJ Snake, Selena Gomez, Ozuna, Cardi B", "eng", 5, "10s", "club cocktail"],
+["Lean On", "Major Lazer, DJ Snake, MØ", "eng", 4, "10s", "club cocktail"],
+["Levitating", "Dua Lipa", "eng", 4, "20s", "club cocktail birthday"],
+["Calm Down", "Rema, Selena Gomez", "eng", 3, "20s", "cocktail"],
+["Happy", "Pharrell Williams", "eng", 4, "10s", "birthday kids"],
+["Can't Stop the Feeling!", "Justin Timberlake", "eng", 4, "10s", "birthday kids"],
+["Birthday", "Katy Perry", "eng", 4, "10s", "birthday"],
+["Shape of You", "Ed Sheeran", "eng", 3, "10s", "cocktail"],
+["Perfect", "Ed Sheeran", "eng", 2, "10s", "couple romantic reception anniversary"],
+["Thinking Out Loud", "Ed Sheeran", "eng", 2, "10s", "couple romantic reception anniversary"]
+];
+let LIB=FALLBACK.map(([t,a,lang,e,era,tags])=>({t,a,lang,e,era,v:tags.split(" "),yt:"",hook:null,bpm:null,grid:null}));
+
+const store={get(k,d){try{const s=localStorage.getItem(k);return s?JSON.parse(s):d}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
+const $=id=>document.getElementById(id);
+const num=x=>(x==null||x===""||isNaN(+x))?null:+x;
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function ytId(u){if(!u)return"";const m=String(u).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(String(u).trim())?String(u).trim():"")}
+const fmt=(s,d=0)=>{if(s==null)return"";const m=Math.floor(s/60),r=s-m*60;return m+":"+(d?r.toFixed(d).padStart(3+d,"0"):String(Math.floor(r)).padStart(2,"0"))};
+const parseT=x=>{x=String(x).trim();if(!x)return null;const p=x.split(":").map(Number);if(p.some(isNaN))return null;return p.length>1?p[0]*60+p[1]:p[0]};
+
+// ---------- Your corrections (kept in this browser, layered over library.json) ----------
+const F=["yt","hook","bpm","grid"],BASE={};
+const myEdits=()=>{const o={};LIB.forEach(s=>{const b=BASE[s.t]||{};const k=F.filter(f=>s[f]!=null&&s[f]!==""&&s[f]!==b[f]);if(k.length)o[s.t]=Object.fromEntries(k.map(f=>[f,s[f]]))});return o};
+const applyEdits=o=>LIB.forEach(s=>{const x=o[s.t];if(x){if("yt"in x)s.yt=ytId(x.yt||"");["hook","bpm","grid"].forEach(f=>{if(f in x)s[f]=num(x[f])})}});
+const saveLib=()=>store.set("thumka.lib",myEdits());
+applyEdits(store.get("thumka.lib",{}));
+
+function parseCatalogue(txt){
+  const out=[],seen=new Set();
+  txt.split(/\r?\n/).forEach(line=>{line=line.trim();if(!line||line[0]==="#")return;
+    const p=line.split("|").map(x=>x.trim());if(p.length<6||!LANG[p[0]]||seen.has(p[1].toLowerCase()))return;seen.add(p[1].toLowerCase());
+    const s={t:p[1],a:p[2],lang:p[0],e:Math.min(5,Math.max(1,parseInt(p[3])||4)),era:p[4],v:p[5].split(/\s+/),yt:"",hook:null,bpm:null,grid:null};
+    (p[6]||"").split(/\s+/).forEach(kv=>{const [k,v]=kv.split("=");if(k==="yt")s.yt=ytId(v);else if(["hook","bpm","grid"].includes(k))s[k]=num(v)});
+    out.push(s)});
+  return out;
+}
+async function loadLibrary(){
+  try{const r=await fetch("catalogue.txt",{cache:"no-store"});if(r.ok){const c=parseCatalogue(await r.text());if(c.length)LIB=c}}catch(_){}
+  let analysed=0;
+  try{const r=await fetch("library.json",{cache:"no-store"});if(r.ok){const byT={};(await r.json()).forEach(x=>{if(x&&x.title)byT[x.title]=x});
+    LIB.forEach(s=>{const x=byT[s.t];if(!x)return;
+      if(!s.yt)s.yt=ytId(x.yt||"");["hook","bpm","grid"].forEach(f=>{if(s[f]==null)s[f]=num(x[f])});
+      if(x.analysedAt)analysed++;BASE[s.t]={yt:s.yt,hook:s.hook,bpm:s.bpm,grid:s.grid}})}}catch(_){}
+  applyEdits(store.get("thumka.lib",{}));
+  $("libNote").textContent=`${LIB.length} songs in ${new Set(LIB.map(s=>s.lang)).size} languages. ${analysed} analysed automatically, ${LIB.filter(synced).length} beat-mapped.`;
+  renderPickers();renderLib();preview();
+}
+
+// ---------- Settings ----------
+const cfg=Object.assign({seg:70,blend:2,nudge:0,len:20,key:"",learn:0},store.get("thumka.cfg",{}));
+const saveCfg=()=>store.set("thumka.cfg",cfg);
+const bind=(id,k,lab,after)=>{const el=$(id);el.value=cfg[k];if(lab)$(lab).textContent=cfg[k];
+  el.addEventListener("input",()=>{cfg[k]=(el.type==="range"||el.tagName==="SELECT")?+el.value:el.value.trim();if(lab)$(lab).textContent=cfg[k];saveCfg();after&&after()})};
+bind("segLen","seg","segV");bind("blend","blend");bind("nudge","nudge","nudgeV");bind("setLen","len","setV",()=>refresh());bind("apiKey","key");
+
+// ---------- Choices: occasion + languages + optional words ----------
+const prefs=Object.assign({ev:"wedding",langs:[]},store.get("thumka.prefs",{}));
+const savePrefs=()=>store.set("thumka.prefs",prefs);
+const WORDS={retro:/retro|old|90s|80s|2000s|classic|nostalgi|throwback|aunties|uncles|parents/,club:/club|hard|banger|lit|crazy|dance floor|edm/,
+ couple:/couple|romantic|slow|first dance/,bhangra:/bhangra|dhol|jatt/,folk:/folk|traditional|desi/,kids:/kids|children/};
+function getRoom(){
+  const ev=EVENTS.find(x=>x.id===prefs.ev)||EVENTS[0],w={...ev.w},t=$("room").value.toLowerCase();
+  Object.keys(WORDS).forEach(k=>{if(WORDS[k].test(t))w[k]=(w[k]||0)+2});
+  let e=ev.e;if(/go hard|max|crazy|full power/.test(t))e=5;if(/chill|slow|easy|mellow/.test(t))e=Math.max(2.5,e-1);
+  return{ev,w,e,langs:new Set(prefs.langs),l:ev.l||{},strict:!!ev.strict,clean:["kids","ganpati","garba","anniversary","holi","lohri","mehendi","haldi"].includes(ev.id)};
+}
+function renderPickers(){
+  $("events").innerHTML=EVENTS.map(x=>`<button type="button" class="ghost" data-ev="${x.id}" aria-pressed="${x.id===prefs.ev}">${esc(x.n)}<small>${esc(x.d)}</small></button>`).join("");
+  const counts={};LIB.forEach(s=>counts[s.lang]=(counts[s.lang]||0)+1);
+  const langs=Object.keys(LANG).filter(k=>counts[k]);
+  $("langs").innerHTML=`<button type="button" class="ghost" data-lang="" aria-pressed="${!prefs.langs.length}">All<span>${LIB.length}</span></button>`+
+    langs.map(k=>`<button type="button" class="ghost" data-lang="${k}" aria-pressed="${prefs.langs.includes(k)}">${LANG[k]}<span>${counts[k]}</span></button>`).join("");
+}
+$("events").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;prefs.ev=b.dataset.ev;savePrefs();renderPickers();refresh()});
+$("langs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.lang;
+  if(!k)prefs.langs=[];else prefs.langs=prefs.langs.includes(k)?prefs.langs.filter(x=>x!==k):[...prefs.langs,k];
+  savePrefs();renderPickers();refresh()});
+let roomT=null;$("room").addEventListener("input",()=>{clearTimeout(roomT);roomT=setTimeout(refresh,600)});
+
+// ---------- Beat maths ----------
+const synced=s=>!!(s&&s.bpm&&s.grid!=null);
+const barOf=s=>240/s.bpm;
+const snapUp=(s,t)=>{const b=barOf(s);return s.grid+Math.ceil((t-s.grid-1e-3)/b)*b};
+const normB=b=>{if(!b)return null;while(b<85)b*=2;while(b>170)b/=2;return b};
+function plan(s){
+  const hook=s.hook??45;
+  if(!synced(s))return{start:hook,trig:hook+cfg.seg-4,blendSec:4,sync:false};
+  const b=barOf(s),start=snapUp(s,hook),phr=Math.max(8,Math.round(cfg.seg/b/8)*8);
+  const out=start+phr*b,blendBars=Math.min(cfg.blend,phr/2);
+  return{start,out,trig:out-blendBars*b,blendSec:blendBars*b,bars:phr,sync:true};
+}
+
+// ---------- Building a set for the occasion ----------
+function fit(s,room){let f=0;s.v.forEach(t=>f+=room.w[t]||0);return f>0?f+(room.l[s.lang]||0):0}
+function buildSet(room,n,skip=new Set()){
+  const pool=LIB.filter(s=>(!room.langs.size||room.langs.has(s.lang))&&!skip.has(s.t)&&!(room.clean&&s.v.includes("drinks"))).map(s=>{
+    const f=fit(s,room);let sc=f+Math.random()*1.5-Math.abs(s.e-room.e)*.7;
+    if(synced(s))sc+=1;if(s.yt)sc+=.4;return{s,f,sc}});
+  // songs that suit the occasion first; only top up with others if there aren't enough
+  const good=pool.filter(x=>x.f>0).sort((a,b)=>b.sc-a.sc),rest=pool.filter(x=>x.f<=0).sort((a,b)=>b.sc-a.sc);
+  const pick=(room.strict?good:[...good,...rest]).slice(0,n).map(x=>x.s);   // themed occasions never get off-theme fillers
+  // energy curve: warm-up → build → peak. Inside each block the tempo climbs so neighbours sit close in BPM.
+  const byE=[...pick].sort((a,b)=>a.e-b.e),k1=Math.ceil(byE.length*.25),k2=Math.ceil(byE.length*.6);
+  const tempo=blk=>[...blk].sort((a,b)=>(normB(a.bpm)??999)-(normB(b.bpm)??999));
+  return[...tempo(byE.slice(0,k1)),...tempo(byE.slice(k1,k2)),...tempo(byE.slice(k2))];
+}
+function describe(room){const L=room.langs.size?[...room.langs].map(k=>LANG[k]).join(", "):"all languages";return`${room.ev.n} · ${L}`}
+
+// ---------- Optional auto-find via YouTube Data API ----------
+async function resolve(s){
+  if(s.yt||!cfg.key)return!!s.yt;
+  try{const q=encodeURIComponent(s.t+" "+s.a+" official video");
+    const r=await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=1&q=${q}&key=${encodeURIComponent(cfg.key)}`);
+    const id=(await r.json()).items?.[0]?.id?.videoId;if(id){s.yt=id;saveLib();renderLib();return true}}catch(_){}
+  return false;
+}
+
+// ---------- Two decks ----------
+// Deck "live" plays. The other deck is cued: loaded, buffered, paused on the next song's downbeat.
+// At the trigger time the cued deck starts, so its downbeat lands on the outgoing song's bar line.
+let played=new Set(),ready=0,decks=[],live=0,set=[],idx=-1,cur=null,nxt=null,paused=false,fading=false,armed=false;
+// YouTube refuses to play (Error 153) unless the page has a real web address it can identify.
+// So the players are our own iframes with an explicit referrer policy and origin, and a page opened
+// as a local file / inside a file-viewer app gets a clear message instead of a broken player.
+const hosted=/^https?:$/.test(location.protocol)&&location.origin&&location.origin!=="null";
+if(!hosted){$("idle").innerHTML="YouTube only plays on a real web address.<br>Open Thumka from your hosted link (GitHub Pages or Netlify), not as a downloaded file.";$("startBtn").disabled=true}
+else["pA","pB"].forEach(id=>{$(id).src="https://www.youtube.com/embed/?enablejsapi=1&controls=0&disablekb=1&playsinline=1&rel=0&origin="+encodeURIComponent(location.origin)});
+window.onYouTubeIframeAPIReady=()=>{
+  if(!hosted)return;
+  ["pA","pB"].forEach((id,i)=>{decks[i]=new YT.Player(id,{
+    events:{onReady:()=>{ready++},onStateChange:e=>onState(i,e.data),onError:e=>onErr(i,e.data)}})});
+};
+const ifr=i=>decks[i]?.getIframe?.();
+const show=i=>[0,1].forEach(j=>{const f=ifr(j);if(f)f.style.opacity=j===i?1:0});
+function onState(i,st){
+  if(nxt&&i===nxt.deck&&nxt.state==="buffering"&&st===1){decks[i].pauseVideo();decks[i].seekTo(nxt.p.start,true);nxt.state="ready"}
+}
+function onErr(i,code){
+  if(code===153){$("vibe").textContent="YouTube blocked the player (Error 153). Open Thumka from its https:// link in Chrome or Safari, not inside another app's viewer.";return}
+  if(nxt&&i===nxt.deck){const j=nxt.j;nxt=null;cue(j+1)}
+  else if(i===live)mixNow(true);
+}
+async function cue(from){
+  nxt=null;armed=false;const d=1-live;
+  if(from>=set.length-1&&cur){                    // never run dry: append a fresh set, skipping songs already played
+    const more=buildSet(getRoom(),cfg.len,new Set([...played,...set.map(s=>s.t)]));
+    set.push(...(more.length>=4?more:buildSet(getRoom(),cfg.len)));renderSet()}   // small themed pools loop around
+  for(let j=from;j<set.length;j++){if(await resolve(set[j])){
+    const s=set[j],p=plan(s);nxt={j,s,p,deck:d,state:"buffering"};
+    decks[d].mute();decks[d].setVolume(0);decks[d].loadVideoById({videoId:ytId(s.yt),startSeconds:Math.max(0,p.start-1)});
+    renderSet();return}}
+}
+// The occasion or languages changed: keep what's playing and what's cued, rebuild everything after it.
+function refresh(){
+  const room=getRoom();
+  if(!cur){preview();return}
+  const keep=set.slice(0,(nxt?nxt.j:idx)+1);
+  set=[...keep,...buildSet(room,cfg.len,new Set([...played,...keep.map(s=>s.t)]))];
+  renderSet();$("vibe").textContent=`Updated the songs to come for ${describe(room)}.`;
+}
+function preview(){set=buildSet(getRoom(),cfg.len);idx=-1;renderSet()}
+
+setInterval(()=>{
+  if(!cur||paused||fading)return;const D=decks[live];if(!D.getCurrentTime)return;
+  const t=D.getCurrentTime();renderBeat(t);
+  if(armed)return;
+  const left=cur.p.trig-t;
+  if(left<.6){
+    if(nxt&&nxt.state==="ready"&&cur.p.sync&&nxt.p.sync){
+      armed=true;const lat=cfg.nudge+cfg.learn;setTimeout(()=>fire(true),Math.max(0,left*1000-lat));
+    }else if(left<0){fire(false)}
+  }
+},50);
+
+function fire(beat){
+  if(fading||!nxt)return;
+  if(nxt.state!=="ready"&&beat)return;
+  fading=true;const out=live,inn=nxt.deck,o=decks[out],I=decks[inn];
+  const blend=beat?cur.p.blendSec:4,trigAt=cur.p.trig,inStart=nxt.p.start;
+  if(nxt.state!=="ready")I.seekTo(inStart,true);
+  I.unMute();I.setVolume(0);I.playVideo();
+  const prev=cur;cur={s:nxt.s,p:nxt.p,j:nxt.j};idx=nxt.j;nxt=null;played.add(cur.s.t);
+  if(beat)setTimeout(()=>{       // phase check while the new song is still quiet: fix it and learn from it
+    const exp=inStart+(o.getCurrentTime()-trigAt),act=I.getCurrentTime(),err=act-exp;
+    if(Math.abs(err)>.025&&Math.abs(err)<.6)I.seekTo(act-err,true);
+    if(Math.abs(err)<.6){cfg.learn=Math.round(Math.max(-400,Math.min(400,cfg.learn-err*1000*.5)));saveCfg()}
+  },Math.min(400,blend*250));
+  const t0=performance.now();
+  (function ramp(){
+    const p=Math.min(1,(performance.now()-t0)/(blend*1000));
+    I.setVolume(Math.round(100*Math.sin(p*Math.PI/2)));o.setVolume(Math.round(100*Math.cos(p*Math.PI/2)));
+    if(p>.5)show(inn);
+    if(p<1)requestAnimationFrame(ramp);else{o.stopVideo();live=inn;fading=false;renderNow();cue(idx+1)}
+  })();
+  renderNow();renderSet();
+  $("vibe").textContent=beat?`Mixed on the beat: ${prev.s.t} → ${cur.s.t}`:`Faded: ${prev.s.t} → ${cur.s.t}`;
+}
+function mixNow(hard){
+  if(!cur||fading)return;const t=decks[live].getCurrentTime();
+  if(hard||!synced(cur.s)||!nxt||nxt.state!=="ready"){cur.p.trig=t;fire(false);return}
+  const b=barOf(cur.s);cur.p.trig=snapUp(cur.s,t+.8);cur.p.blendSec=Math.min(cur.p.blendSec,b*2);
+}
+
+async function start(){
+  if(ready<2){$("vibe").textContent="Player is still loading, try again in a second.";return}
+  const room=getRoom();played=new Set();set=buildSet(room,cfg.len);
+  $("idle").style.display="none";
+  if(!set.some(s=>s.yt)&&!cfg.key){$("vibe").textContent="No songs have YouTube links yet. Run the analyser (see README) or add an API key in Mix settings.";renderSet();return}
+  decks.forEach(d=>d.stopVideo());paused=false;fading=false;nxt=null;$("playBtn").textContent="Pause";
+  live=0;let j=0;while(j<set.length&&!(await resolve(set[j])))j++;
+  if(j>=set.length)return;
+  const s=set[j],p=plan(s);cur={s,p,j};idx=j;played.add(s.t);
+  decks[0].unMute();decks[0].setVolume(100);decks[0].loadVideoById({videoId:ytId(s.yt),startSeconds:p.start});show(0);
+  $("vibe").textContent=`${describe(room)} · ${set.filter(synced).length}/${set.length} songs beat-synced`;
+  renderNow();renderSet();cue(j+1);
+}
+
+// ---------- Tap tempo (manual correction): least-squares line through tap times ----------
+let taps=[],tapTimer=null;
+$("tapBtn").addEventListener("click",()=>{
+  if(!cur)return;const t=decks[live].getCurrentTime();taps.push(t);clearTimeout(tapTimer);
+  tapTimer=setTimeout(()=>{taps=[];$("tapBtn").textContent="Tap beat (start on the 1)"},2500);
+  $("tapBtn").textContent=`Tapped ${taps.length}${taps.length<8?" · keep going":" · saved"}`;
+  if(taps.length>=8){
+    const n=taps.length,mx=(n-1)/2,my=taps.reduce((a,b)=>a+b)/n;let sxy=0,sxx=0;
+    taps.forEach((y,i)=>{sxy+=(i-mx)*(y-my);sxx+=(i-mx)**2});
+    const beat=sxy/sxx,bpm=Math.round(600/beat)/10,grid=+(my-beat*mx).toFixed(3);
+    if(bpm>50&&bpm<220){cur.s.bpm=bpm;cur.s.grid=grid;saveLib();renderLib();renderNow();$("vibe").textContent=`${cur.s.t}: ${bpm} BPM, beat 1 at ${fmt(grid,2)}`}
+  }
+});
+
+// ---------- Rendering ----------
+function renderBeat(t){
+  const pl=$("pulse"),bars=$("bars");
+  if(!synced(cur.s)){pl.className="pulse";pl.textContent="–";bars.innerHTML="";return}
+  const beatLen=60/cur.s.bpm,bi=Math.floor((t-cur.s.grid)/beatLen),inBeat=((t-cur.s.grid)/beatLen)%1,pos=((bi%4)+4)%4+1;
+  pl.className="pulse "+(inBeat<.25?(pos===1?"one":"on"):"");pl.textContent=pos;
+  const p=cur.p,total=p.bars,done=Math.max(0,Math.floor((t-p.start)/barOf(cur.s))),blendFrom=total-Math.round(p.blendSec/barOf(cur.s));
+  if(bars.children.length!==total)bars.innerHTML="<i></i>".repeat(total);
+  [...bars.children].forEach((b,i)=>b.className=i<done?"p":i>=blendFrom?"x":"");
+}
+function renderNow(){const s=cur?.s;$("nowT").textContent=s?s.t:"Nothing playing";
+  $("nowA").textContent=s?s.a+" · "+LANG[s.lang]+(synced(s)?` · ${s.bpm} BPM · ${cur.p.bars} bars from ${fmt(cur.p.start)}`:` · from ${fmt(cur.p.start)}`):""}
+function renderSet(){
+  const room=getRoom();
+  $("setSub").textContent=`${describe(room)} · ${cur?"playing":"preview, press Start"}`;
+  $("set").innerHTML=set.length?set.map((s,i)=>{const prev=set[i-1],d=synced(s)&&synced(prev)?Math.round((normB(s.bpm)-normB(prev.bpm))/normB(prev.bpm)*1000)/10:null;
+    return`<li class="${i===idx?"on":i<idx?"done":""}"><span class="n">${i+1}</span><span>${esc(s.t)}<br><span class="muted"><span class="tag">${esc(LANG[s.lang]||s.lang)}</span>${esc(s.a)}${nxt&&nxt.j===i?" · cued":""}</span></span><span class="bpm">${s.bpm?esc(Math.round(s.bpm))+" bpm":"–"}${d!=null&&i>0?`<em>${d>0?"+":""}${d}%</em>`:""}</span></li>`}).join("")
+    :`<li class="muted" style="display:block">No songs match. Pick more languages.</li>`;
+  $("set").querySelector(".on")?.scrollIntoView({block:"nearest"});
+}
+let libTab="";
+function renderLib(){
+  $("libCount").textContent=`${LIB.length} songs · ${LIB.filter(s=>s.yt).length} linked · ${LIB.filter(synced).length} beat-mapped`;
+  const counts={};LIB.forEach(s=>counts[s.lang]=(counts[s.lang]||0)+1);
+  $("libTabs").innerHTML=`<button type="button" class="ghost" data-tab="" aria-pressed="${!libTab}">All</button>`+Object.keys(LANG).filter(k=>counts[k]).map(k=>`<button type="button" class="ghost" data-tab="${k}" aria-pressed="${libTab===k}">${LANG[k]}<span>${counts[k]}</span></button>`).join("");
+  $("libBody").innerHTML=LIB.map((s,i)=>[s,i]).filter(([s])=>!libTab||s.lang===libTab).map(([s,i])=>`<tr><td>${esc(s.t)}<br><span class="muted">${esc(s.a)} · ${esc(s.v.join(", "))}</span></td>
+<td><input data-i="${i}" data-f="yt" value="${esc(s.yt)}" placeholder="youtube.com/watch?v=…" aria-label="YouTube link for ${esc(s.t)}"></td>
+<td><input class="sm" data-i="${i}" data-f="bpm" inputmode="decimal" value="${s.bpm??""}" placeholder="BPM" aria-label="BPM for ${esc(s.t)}"></td>
+<td><input class="sm" data-i="${i}" data-f="grid" value="${fmt(s.grid,2)}" placeholder="0:00.00" aria-label="Beat 1 time for ${esc(s.t)}"></td>
+<td><input class="sm" data-i="${i}" data-f="hook" value="${fmt(s.hook)}" placeholder="0:45" aria-label="Hook time for ${esc(s.t)}"></td></tr>`).join("");
+}
+$("libTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;libTab=b.dataset.tab;renderLib()});
+$("libBody").addEventListener("change",e=>{const x=e.target,s=LIB[+x.dataset.i];if(!s)return;const f=x.dataset.f;
+  if(f==="yt"){s.yt=ytId(x.value);x.value=s.yt}else if(f==="bpm"){s.bpm=num(x.value)}else{s[f]=parseT(x.value);x.value=fmt(s[f],f==="grid"?2:0)}
+  saveLib()});
+
+// ---------- Controls ----------
+$("roomForm").addEventListener("submit",e=>{e.preventDefault();start()});
+$("skipBtn").addEventListener("click",()=>mixNow(false));
+$("playBtn").addEventListener("click",()=>{if(!cur)return;paused=!paused;paused?decks[live].pauseVideo():decks[live].playVideo();$("playBtn").textContent=paused?"Play":"Pause"});
+$("hookBtn").addEventListener("click",()=>{if(!cur)return;const s=cur.s;s.hook=Math.floor(decks[live].getCurrentTime());saveLib();renderLib();$("vibe").textContent=`Saved hook for ${s.t} at ${fmt(s.hook)}`});
+$("copyLib").addEventListener("click",async()=>{const txt=JSON.stringify(myEdits(),null,1);
+  try{await navigator.clipboard.writeText(txt);$("copyMsg").textContent="Copied."}catch(_){$("importBox").value=txt;$("copyMsg").textContent="Copy it from the box below."}});
+$("importBtn").addEventListener("click",()=>{try{applyEdits(JSON.parse($("importBox").value));saveLib();renderLib();$("copyMsg").textContent="Imported."}catch(_){$("copyMsg").textContent="That doesn't look like corrections JSON."}});
+
+renderPickers();renderLib();preview();loadLibrary();
+}
+</script>
+</body>
+</html>

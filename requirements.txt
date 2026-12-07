@@ -1,0 +1,4 @@
+librosa==1.0.1
+yt-dlp
+soundfile
+numpy<2.3
