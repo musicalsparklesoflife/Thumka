@@ -56,20 +56,45 @@ LIBRARY = os.path.join(HERE, "library.json")
 
 
 # ---------------------------------------------------------------- YouTube
+BLOCKED = False          # set once YouTube says "confirm you're not a bot"; then only searching is attempted
+COOKIES = os.environ.get("YT_COOKIES_FILE") or None
+
+
+def _ydl_opts(extra):
+    o = {"quiet": True, "no_warnings": True, **extra}
+    if COOKIES and os.path.exists(COOKIES):
+        o["cookiefile"] = COOKIES
+    return o
+
+
+def _blocked(e):
+    global BLOCKED
+    if "not a bot" in str(e) or "Sign in to confirm" in str(e):
+        BLOCKED = True
+    return BLOCKED
+
+
 def find_video(song):
-    """Return (video_id, title) of the first embeddable, song-length match."""
+    """Return (video_id, title) of the first embeddable, song-length match.
+    If YouTube blocks video pages (common on cloud servers), fall back to the best search hit."""
     import yt_dlp
     q = f"ytsearch8:{song['title']} {song['artist']} official video"
-    with yt_dlp.YoutubeDL({"quiet": True, "extract_flat": True, "skip_download": True}) as ydl:
+    with yt_dlp.YoutubeDL(_ydl_opts({"extract_flat": True, "skip_download": True})) as ydl:
         hits = ydl.extract_info(q, download=False).get("entries", []) or []
     bad = ("lyric", "lyrical", "8d", "slowed", "reverb", "remix", "cover", "karaoke", "instrumental", "reaction", "dance cover", "status", "#shorts")
     hits = [h for h in hits if h and 100 <= (h.get("duration") or 0) <= 480
             and not any(b in (h.get("title") or "").lower() for b in bad)]
-    with yt_dlp.YoutubeDL({"quiet": True, "skip_download": True}) as ydl:
+    if not hits:
+        return None, None
+    if BLOCKED:
+        return hits[0]["id"], hits[0].get("title", "")
+    with yt_dlp.YoutubeDL(_ydl_opts({"skip_download": True})) as ydl:
         for h in hits:
             try:
                 info = ydl.extract_info(f"https://www.youtube.com/watch?v={h['id']}", download=False)
-            except Exception:
+            except Exception as e:
+                if _blocked(e):
+                    return hits[0]["id"], hits[0].get("title", "")
                 continue
             if info.get("playable_in_embed") is not False and info.get("availability") in (None, "public"):
                 return info["id"], info.get("title", "")
@@ -78,9 +103,9 @@ def find_video(song):
 
 def download_audio(video_id, folder):
     import yt_dlp
-    opts = {"quiet": True, "format": "bestaudio/best", "outtmpl": os.path.join(folder, "a.%(ext)s"),
+    opts = _ydl_opts({"format": "bestaudio/best", "outtmpl": os.path.join(folder, "a.%(ext)s"),
             "postprocessors": [{"key": "FFmpegExtractAudio", "preferredcodec": "wav"}],
-            "postprocessor_args": ["-ac", "1", "-ar", str(SR)]}
+            "postprocessor_args": ["-ac", "1", "-ar", str(SR)]})
     with yt_dlp.YoutubeDL(opts) as ydl:
         ydl.download([f"https://www.youtube.com/watch?v={video_id}"])
     return os.path.join(folder, "a.wav")
@@ -201,6 +226,8 @@ def main():
         old = lib.get(t, {})
         if old.get("analysedAt") and not a.force:
             lib[t] = {**old, **song}; continue
+        if BLOCKED and old.get("yt"):
+            lib[t] = {**old, **song}; continue
         print(f"→ {t}", flush=True)
         entry = {**song}
         try:
@@ -211,8 +238,16 @@ def main():
                     raise RuntimeError("no embeddable video found")
                 entry["ytTitle"] = vtitle
             entry["yt"] = vid
+            if BLOCKED:
+                raise RuntimeError("link saved; YouTube blocked the audio download here, beats pending")
             with tempfile.TemporaryDirectory() as tmp:
-                res = analyse(download_audio(vid, tmp))
+                try:
+                    path = download_audio(vid, tmp)
+                except Exception as e:
+                    if _blocked(e):
+                        raise RuntimeError("link saved; YouTube blocked the audio download here, beats pending")
+                    raise
+                res = analyse(path)
             entry.update(res)
             if res.get("confidence", 0) < 0.6:          # tempo wanders: play it, but fade instead of beat-mix
                 entry["bpm"] = entry["grid"] = None
@@ -223,8 +258,8 @@ def main():
             print(f"   {vid}  {entry.get('bpm')} bpm  beat1 {entry.get('grid')}s  hook {entry.get('hook')}s  conf {res.get('confidence')}")
         except Exception as e:
             failures += 1
-            entry = {**old, **song, "error": str(e)[:200]}
-            print(f"   failed: {e}", file=sys.stderr)
+            entry = {**old, **song, **({"yt": entry["yt"]} if entry.get("yt") else {}), "error": str(e)[:200]}
+            print(f"   {'linked only' if entry.get('yt') else 'failed'}: {e}", file=sys.stderr)
         lib[t] = entry
         json.dump([lib[s["title"]] for s in songs if s["title"] in lib], open(LIBRARY, "w", encoding="utf-8"),
                   ensure_ascii=False, indent=1)

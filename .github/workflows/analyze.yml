@@ -32,6 +32,11 @@ jobs:
           cache: pip
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install -r requirements.txt
+      - name: Optional YouTube cookies (secret YT_COOKIES) so audio can be downloaded on GitHub
+        env:
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+        run: |
+          if [ -n "$YT_COOKIES" ]; then printf '%s' "$YT_COOKIES" > "$RUNNER_TEMP/cookies.txt"; echo "YT_COOKIES_FILE=$RUNNER_TEMP/cookies.txt" >> "$GITHUB_ENV"; fi
       - run: python analyze.py --max-minutes 100 ${{ inputs.force && '--force' || '' }}
       - name: Save library.json
         run: |
