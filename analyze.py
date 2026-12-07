@@ -117,6 +117,7 @@ def download_audio(video_id, folder):
 # no lyrics are stored or published.
 import re, urllib.parse, urllib.request
 
+LYRICS_VER = 2          # bump to make every song's lyrics hook be worked out again
 UA = {"User-Agent": "Thumka party player (https://github.com/musicalsparklesoflife/thumka)"}
 
 
@@ -162,7 +163,18 @@ def chorus_start(lines):
         if score > best_score * 1.15:                      # later blocks must clearly beat earlier ones
             best, best_score = i, score
         i = j
-    return words[best][0] if best is not None else None
+    if best is None:
+        return None
+    # The strongest block is often the LAST chorus (repeated twice at the end). Its lines define the
+    # chorus; the hook is the FIRST place two chorus lines appear back to back.
+    j = best
+    while j < len(words) and rep[j]:
+        j += 1
+    chorus = {words[k][1] for k in range(best, j)}
+    for k in range(len(words) - 1):
+        if words[k][1] in chorus and words[k + 1][1] in chorus:
+            return words[k][0]
+    return words[best][0]
 
 
 def yt_duration(song, vid):
@@ -204,6 +216,8 @@ def lyrics_hook(song, vid):
     if t is None:
         return None, "no repeating chorus in lyrics"
     off, note = 0.0, "lyrics"
+    if vdur and t > vdur - 40:
+        return None, "chorus found too close to the end of the video"
     if vdur and r.get("duration"):
         diff = vdur - float(r["duration"])
         if diff > 4:                       # music videos usually add an intro before the song starts
@@ -374,17 +388,19 @@ def main():
         for song in songs:
             t = song["title"]
             e = lib.get(t)
-            if not e or not e.get("yt") or (e.get("lyricsCheckedAt") and not a.force):
+            if not e or not e.get("yt") or (e.get("lyricsVer") == LYRICS_VER and not a.force):
                 continue
             if a.max_minutes and time.time() - t0 > a.max_minutes * 60:
                 break
             h, note = lyrics_hook(song, e["yt"])
             if not note.startswith("lyrics lookup failed"):   # network hiccup: try again next run
-                e["lyricsCheckedAt"] = time.strftime("%Y-%m-%d")
+                e["lyricsCheckedAt"], e["lyricsVer"] = time.strftime("%Y-%m-%d"), LYRICS_VER
             if h is not None and song.get("hook") is None:   # a hook you set in catalogue.txt always wins
                 e["hook"], e["hookSource"] = h, note; found += 1
             elif h is None:
                 e["hookNote"] = note
+                if str(e.get("hookSource", "")).startswith("lyrics"):
+                    e.pop("hookSource", None); e["hook"] = None     # drop an older, worse lyrics guess
             print(f"♪ {t}: {('hook ' + str(h) + 's (' + note + ')') if h is not None else note}", flush=True)
         print(f"lyrics: {found} hooks found this run")
     json.dump([lib[s["title"]] for s in songs if s["title"] in lib], open(LIBRARY, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
