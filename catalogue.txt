@@ -269,7 +269,6 @@ hi | Yai Re | Yo Yo Honey Singh | 4 | 20s | club retro
 # Club Bangers 2026 / Bollywood DJ Mashup
 hi | Casa Tupka | Yo Yo Honey Singh | 5 | 20s | club
 hi | Banger | ? | 5 | 20s | club
-hi | Boom Shaka Laka | ? | 5 | 20s | club
 hi | Shararat | Madhubanti Bagchi, Jasmine Sandlas | 5 | 20s | club sangeet cocktail
 hi | Naal Nachna | ? | 5 | 20s | club sangeet
 hi | Lutt Le Gaya | ? | 5 | 20s | club
@@ -290,7 +289,6 @@ hi | Dhurandhar Title Track | ? | 5 | 20s | club
 hi | Mashooqa | ? | 4 | 20s | club
 hi | Dilbar Ki Aankhon Ka | ? | 4 | 20s | club
 hi | Manali Trance | Yo Yo Honey Singh, Neha Kakkar | 5 | 10s | club
-hi | Aari Aari Aari | ? | 5 | 20s | club sangeet
 hi | Thumkeshwari | Rashmeet Kaur, Sachin-Jigar | 4 | 20s | club sangeet
 hi | Laila Main Laila | Pawni Pandey | 4 | 10s | club cocktail
 hi | Bang Bang | Benny Dayal, Neeti Mohan | 4 | 10s | club
