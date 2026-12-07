@@ -56,6 +56,7 @@ form.room input{flex:1 1 280px;min-height:52px;border-radius:14px;border:1.5px s
     <div class="events" id="playlists" role="group" aria-labelledby="plLbl"></div>
     <h2 class="lbl" id="langLbl">Which music?</h2>
     <div class="chips" id="langs" role="group" aria-labelledby="langLbl"></div>
+    <p class="vibe" id="startMsg" role="status" style="margin:12px 0 0"></p>
     <form class="room" id="roomForm">
       <label for="room" style="position:absolute;left:-9999px">Anything else about the crowd</label>
       <input id="room" autocomplete="off" placeholder="Anything else? e.g. lots of aunties, more 90s, go hard (optional)">
@@ -99,8 +100,7 @@ form.room input{flex:1 1 280px;min-height:52px;border-radius:14px;border:1.5px s
     <div class="stage">
       <div class="screen">
         <div class="idle" id="idle">Pick the occasion, then press Start.<br>Songs play from YouTube.</div>
-        <iframe id="pA" title="Player A" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" frameborder="0"></iframe>
-        <iframe id="pB" title="Player B" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" frameborder="0"></iframe>
+        <div id="pA"></div><div id="pB"></div>
       </div>
       <div class="now">
         <div><h2 id="nowT">Nothing playing</h2><small id="nowA"></small></div>
@@ -520,19 +520,24 @@ let played=new Set(),ready=0,decks=[],live=0,set=[],idx=-1,cur=null,nxt=null,pau
 // as a local file / inside a file-viewer app gets a clear message instead of a broken player.
 const hosted=/^https?:$/.test(location.protocol)&&location.origin&&location.origin!=="null";
 if(!hosted){$("idle").innerHTML="YouTube only plays on a real web address.<br>Open Thumka from your hosted link (GitHub Pages or Netlify), not as a downloaded file.";$("startBtn").disabled=true}
-else["pA","pB"].forEach(id=>{$(id).src="https://www.youtube.com/embed/?enablejsapi=1&controls=0&disablekb=1&playsinline=1&rel=0&origin="+encodeURIComponent(location.origin)});
+let wantStart=false;
+const say=t=>{$("vibe").textContent=t;$("startMsg").textContent=t};
 window.onYouTubeIframeAPIReady=()=>{
   if(!hosted)return;
-  ["pA","pB"].forEach((id,i)=>{decks[i]=new YT.Player(id,{
-    events:{onReady:()=>{ready++},onStateChange:e=>onState(i,e.data),onError:e=>onErr(i,e.data)}})});
+  ["pA","pB"].forEach((id,i)=>{decks[i]=new YT.Player(id,{width:"100%",height:"100%",
+    playerVars:{controls:0,disablekb:1,playsinline:1,rel:0,origin:location.origin},
+    events:{onReady:()=>{ready++;const f=decks[i].getIframe&&decks[i].getIframe();if(f)f.referrerPolicy="strict-origin-when-cross-origin";
+        if(ready===2&&wantStart){wantStart=false;start()}},
+      onStateChange:e=>onState(i,e.data),onError:e=>onErr(i,e.data)}})});
 };
+setTimeout(()=>{if(hosted&&ready<2)say(window.YT&&YT.Player?"The YouTube player is taking long to load. Check your internet, then refresh the page.":"YouTube's player script didn't load. An ad or content blocker may be stopping it. Try Chrome without blockers, then refresh.")},12000);
 const ifr=i=>decks[i]?.getIframe?.();
 const show=i=>[0,1].forEach(j=>{const f=ifr(j);if(f)f.style.opacity=j===i?1:0});
 function onState(i,st){
   if(nxt&&i===nxt.deck&&nxt.state==="buffering"&&st===1){decks[i].pauseVideo();decks[i].seekTo(nxt.p.start,true);nxt.state="ready"}
 }
 function onErr(i,code){
-  if(code===153){$("vibe").textContent="YouTube blocked the player (Error 153). Open Thumka from its https:// link in Chrome or Safari, not inside another app's viewer.";return}
+  if(code===153){say("YouTube blocked the player (Error 153). Open Thumka from its https:// link in Chrome or Safari, not inside another app's viewer.");return}
   if(nxt&&i===nxt.deck){const j=nxt.j;nxt=null;cue(j+1)}
   else if(i===live)mixNow(true);
 }
@@ -598,10 +603,13 @@ function mixNow(hard){
 }
 
 async function start(){
-  if(ready<2){$("vibe").textContent="Player is still loading, try again in a second.";return}
+  document.querySelector(".stage").scrollIntoView({behavior:"smooth",block:"start"});
+  if(!hosted){say("Open Thumka from its https:// link to play.");return}
+  if(ready<2){wantStart=true;say("Loading the YouTube players… the music starts by itself in a moment.");return}
+  $("startMsg").textContent="";
   const room=getRoom();played=new Set();set=buildSet(room,cfg.len);
   $("idle").style.display="none";
-  if(!set.some(s=>s.yt)&&!cfg.key){$("vibe").textContent="No songs have YouTube links yet. Run the analyser (see README) or add an API key in Mix settings.";renderSet();return}
+  if(!set.some(s=>s.yt)&&!cfg.key){say("No songs have YouTube links yet. Run the analyser (see README) or add an API key in Mix settings.");renderSet();return}
   decks.forEach(d=>d.stopVideo());paused=false;fading=false;nxt=null;$("playBtn").textContent="Pause";
   live=0;let j=0;while(j<set.length&&!(await resolve(set[j])))j++;
   if(j>=set.length)return;
