@@ -1,71 +1,12 @@
 [
  {
-  "lang": "hi",
-  "title": "Abhi Toh Party Shuru Hui Hai",
-  "artist": "Badshah, Aastha Gill",
-  "energy": 5,
-  "era": "10s",
-  "tags": [
-   "club",
-   "birthday",
-   "cocktail",
-   "newyear"
-  ],
-  "yt": "8LZgzAZ2lpQ",
-  "error": "link saved; YouTube blocked the audio download here, beats pending",
-  "lyricsCheckedAt": "2026-12-07",
-  "hook": 63.6,
-  "hookSource": "lyrics, shifted for video intro",
-  "lyricsVer": 2
- },
- {
-  "lang": "hi",
-  "title": "Ainvayi Ainvayi",
-  "artist": "Salim Merchant, Sunidhi Chauhan",
-  "energy": 4,
-  "era": "10s",
-  "tags": [
-   "baraat",
-   "sangeet",
-   "wedding"
-  ],
-  "yt": "pElk1ShPrcE",
-  "error": "link saved; YouTube blocked the audio download here, beats pending",
-  "lyricsCheckedAt": "2026-12-07",
-  "hook": 55.5,
-  "hookSource": "lyrics",
-  "lyricsVer": 2
- },
- {
-  "lang": "hi",
-  "title": "Mauja Hi Mauja",
-  "artist": "Mika Singh",
-  "energy": 5,
-  "era": "00s",
-  "tags": [
-   "baraat",
-   "retro",
-   "bhangra",
-   "sangeet"
-  ],
-  "yt": "PaDaoNnOQaM",
-  "error": "link saved; YouTube blocked the audio download here, beats pending",
-  "lyricsCheckedAt": "2026-12-07",
-  "hook": 28.0,
-  "hookSource": "lyrics, video is shorter than the track",
-  "lyricsVer": 2
- },
- {
   "lang": "pa",
   "title": "Tunak Tunak Tun",
   "artist": "Daler Mehndi",
   "energy": 5,
   "era": "90s",
   "tags": [
-   "retro",
-   "bhangra",
-   "baraat",
-   "lohri"
+   "oldpunjabi"
   ],
   "yt": "92ydUdqWE1g",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
@@ -81,9 +22,7 @@
   "energy": 5,
   "era": "90s",
   "tags": [
-   "retro",
-   "bhangra",
-   "baraat"
+   "oldpunjabi"
   ],
   "yt": "h6Ze5Hqa1wA",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
@@ -94,14 +33,74 @@
  },
  {
   "lang": "pa",
+  "title": "Ho Jayegi Balle Balle",
+  "artist": "Daler Mehndi",
+  "energy": 5,
+  "era": "00s",
+  "tags": [
+   "oldpunjabi"
+  ],
+  "yt": "KTE6S-Pmhpw",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 26.0,
+  "hookSource": "lyrics"
+ },
+ {
+  "lang": "pa",
+  "title": "Na Na Na Na Na Re",
+  "artist": "Daler Mehndi",
+  "energy": 5,
+  "era": "90s",
+  "tags": [
+   "oldpunjabi"
+  ],
+  "yt": "vDolreuYdhA",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 48.5,
+  "hookSource": "lyrics, video length differs a lot"
+ },
+ {
+  "lang": "pa",
+  "title": "Mitran Di Chhatri",
+  "artist": "Babbu Maan",
+  "energy": 4,
+  "era": "00s",
+  "tags": [
+   "oldpunjabi"
+  ],
+  "yt": "IifPaKjkMAc",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hookNote": "no synced lyrics found"
+ },
+ {
+  "lang": "pa",
+  "title": "Mehfil Mitran Di",
+  "artist": "Babbu Maan",
+  "energy": 4,
+  "era": "00s",
+  "tags": [
+   "oldpunjabi"
+  ],
+  "yt": "0AJ0KuC8dCE",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hookNote": "no synced lyrics found"
+ },
+ {
+  "lang": "pa",
   "title": "Ishq Tera Tadpave",
   "artist": "Sukhbir",
   "energy": 5,
   "era": "90s",
   "tags": [
-   "baraat",
-   "retro",
-   "bhangra"
+   "oldpunjabi"
   ],
   "yt": "-99Z8E1pOrs",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
@@ -112,14 +111,44 @@
  },
  {
   "lang": "pa",
+  "title": "Gal Ban Gayi",
+  "artist": "Sukhbir",
+  "energy": 5,
+  "era": "90s",
+  "tags": [
+   "oldpunjabi"
+  ],
+  "yt": "AQ3mj1inalQ",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 60.0,
+  "hookSource": "lyrics, video is shorter than the track"
+ },
+ {
+  "lang": "pa",
+  "title": "Sauda Khara Khara",
+  "artist": "Sukhbir",
+  "energy": 5,
+  "era": "90s",
+  "tags": [
+   "oldpunjabi"
+  ],
+  "yt": "DK3cG2xyE1o",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 97.8,
+  "hookSource": "lyrics, shifted for video intro"
+ },
+ {
+  "lang": "pa",
   "title": "Oh Ho Ho Ho",
   "artist": "Sukhbir",
   "energy": 5,
   "era": "90s",
   "tags": [
-   "retro",
-   "bhangra",
-   "sangeet"
+   "oldpunjabi"
   ],
   "yt": "-99Z8E1pOrs",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
@@ -130,13 +159,345 @@
  },
  {
   "lang": "pa",
+  "title": "Jine Mera Dil Luteya",
+  "artist": "Jazzy B",
+  "energy": 5,
+  "era": "00s",
+  "tags": [
+   "oldpunjabi"
+  ],
+  "yt": "f2LOjT6zRCM",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hookNote": "no synced lyrics found"
+ },
+ {
+  "lang": "hi",
+  "title": "Sona Sona",
+  "artist": "Major Saab",
+  "energy": 4,
+  "era": "90s",
+  "tags": [
+   "oldpunjabi"
+  ],
+  "yt": "wBo2-e8Dnsg",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 32.6,
+  "hookSource": "lyrics"
+ },
+ {
+  "lang": "pa",
+  "title": "Soni De Nakhre",
+  "artist": "Labh Janjua",
+  "energy": 5,
+  "era": "00s",
+  "tags": [
+   "oldpunjabi"
+  ],
+  "yt": "Roq1eMYq1NQ",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 22.3,
+  "hookSource": "lyrics, video is shorter than the track"
+ },
+ {
+  "lang": "pa",
+  "title": "Dhol Jageero Da",
+  "artist": "Panjabi MC",
+  "energy": 5,
+  "era": "00s",
+  "tags": [
+   "oldpunjabi",
+   "bhangra"
+  ],
+  "yt": "JwSB9gbA2fw",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 49.9,
+  "hookSource": "lyrics, shifted for video intro"
+ },
+ {
+  "lang": "hi",
+  "title": "Dilliwaali Girlfriend",
+  "artist": "Arijit Singh, Sunidhi Chauhan",
+  "energy": 5,
+  "era": "10s",
+  "tags": [
+   "bollywood"
+  ],
+  "yt": "1cDoRqPnCXU",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 13.3,
+  "hookSource": "lyrics"
+ },
+ {
+  "lang": "hi",
+  "title": "Mauja Hi Mauja",
+  "artist": "Mika Singh",
+  "energy": 5,
+  "era": "00s",
+  "tags": [
+   "bollywood"
+  ],
+  "yt": "PaDaoNnOQaM",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-07",
+  "hook": 28.0,
+  "hookSource": "lyrics, video is shorter than the track",
+  "lyricsVer": 2
+ },
+ {
+  "lang": "hi",
+  "title": "Jee Karda",
+  "artist": "Singh Is Kinng",
+  "energy": 4,
+  "era": "00s",
+  "tags": [
+   "bollywood"
+  ],
+  "yt": "zvIb38w42hs",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 26.6,
+  "hookSource": "lyrics, video is shorter than the track"
+ },
+ {
+  "lang": "hi",
+  "title": "Main Nikla Gaddi Leke",
+  "artist": "Udit Narayan",
+  "energy": 5,
+  "era": "00s",
+  "tags": [
+   "bollywood",
+   "band"
+  ],
+  "yt": "IJNR_UVLDhs",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 23.4,
+  "hookSource": "lyrics"
+ },
+ {
+  "lang": "pa",
+  "title": "Angreji Beat",
+  "artist": "Gippy Grewal, Yo Yo Honey Singh",
+  "energy": 5,
+  "era": "10s",
+  "tags": [
+   "bollywood"
+  ],
+  "yt": "YEf_hnXBbyI",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-07",
+  "hook": 108.0,
+  "hookSource": "lyrics, video is shorter than the track",
+  "lyricsVer": 2
+ },
+ {
+  "lang": "hi",
+  "title": "Abhi Toh Party Shuru Hui Hai",
+  "artist": "Badshah, Aastha Gill",
+  "energy": 5,
+  "era": "10s",
+  "tags": [
+   "bollywood"
+  ],
+  "yt": "8LZgzAZ2lpQ",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-07",
+  "hook": 63.6,
+  "hookSource": "lyrics, shifted for video intro",
+  "lyricsVer": 2
+ },
+ {
+  "lang": "hi",
+  "title": "Chittiyaan Kalaiyaan",
+  "artist": "Kanika Kapoor, Meet Bros",
+  "energy": 4,
+  "era": "10s",
+  "tags": [
+   "bollywood"
+  ],
+  "yt": "zpsVpnvFfZQ",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 18.2,
+  "hookSource": "lyrics, video is shorter than the track"
+ },
+ {
+  "lang": "hi",
+  "title": "Ek Kunwara Phir Gaya Maara",
+  "artist": "Masti",
+  "energy": 4,
+  "era": "00s",
+  "tags": [
+   "bollywood"
+  ],
+  "yt": "lXfVRzewCFY",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hookNote": "no synced lyrics found"
+ },
+ {
+  "lang": "har",
+  "title": "Haldi Lagegi Kangna Bandhega",
+  "artist": "Namkeen Chocolate",
+  "energy": 4,
+  "era": "20s",
+  "tags": [
+   "haryanvi"
+  ],
+  "yt": "EqjPUFMMg3Q",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hookNote": "no synced lyrics found"
+ },
+ {
+  "lang": "har",
+  "title": "Mhare Bhabhi Aavegi 2",
+  "artist": "Rajesh Singhpuria",
+  "energy": 4,
+  "era": "20s",
+  "tags": [
+   "haryanvi"
+  ],
+  "yt": "eXEqGzczqX4",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hookNote": "no synced lyrics found"
+ },
+ {
+  "lang": "har",
+  "title": "Ladle Ka Byah",
+  "artist": "Rajesh Singhpuria, Taniya Nagar, Saloni Neelam",
+  "energy": 4,
+  "era": "20s",
+  "tags": [
+   "haryanvi"
+  ],
+  "yt": "x_jyoD8RWSI",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-07",
+  "hookNote": "no synced lyrics found",
+  "lyricsVer": 2
+ },
+ {
+  "lang": "har",
+  "title": "Teri Aakhya Ka Yo Kajal",
+  "artist": "Sapna Choudhary",
+  "energy": 5,
+  "era": "10s",
+  "tags": [
+   "haryanvi"
+  ],
+  "yt": "GftlBD-Apu8",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-07",
+  "hook": 82.9,
+  "hookSource": "lyrics, shifted for video intro",
+  "lyricsVer": 2
+ },
+ {
+  "lang": "hi",
+  "title": "One Two Three Four",
+  "artist": "Chennai Express",
+  "energy": 5,
+  "era": "10s",
+  "tags": [
+   "band"
+  ],
+  "yt": "W9mrvDWUR9g",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 90.7,
+  "hookSource": "lyrics, shifted for video intro"
+ },
+ {
+  "lang": "hi",
+  "title": "Ainvayi Ainvayi",
+  "artist": "Salim Merchant, Sunidhi Chauhan",
+  "energy": 5,
+  "era": "10s",
+  "tags": [
+   "band"
+  ],
+  "yt": "pElk1ShPrcE",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-07",
+  "hook": 55.5,
+  "hookSource": "lyrics",
+  "lyricsVer": 2
+ },
+ {
+  "lang": "pa",
+  "title": "Patiala Peg",
+  "artist": "Diljit Dosanjh",
+  "energy": 5,
+  "era": "10s",
+  "tags": [
+   "currentpunjabi"
+  ],
+  "yt": "slUoxZedJwE",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 88.6,
+  "hookSource": "lyrics"
+ },
+ {
+  "lang": "pa",
+  "title": "Lak 28 Kudi Da",
+  "artist": "Diljit Dosanjh, Yo Yo Honey Singh",
+  "energy": 5,
+  "era": "10s",
+  "tags": [
+   "currentpunjabi"
+  ],
+  "yt": "LVxcksTBKvM",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 25.2,
+  "hookSource": "lyrics, video is shorter than the track"
+ },
+ {
+  "lang": "pa",
+  "title": "5 Taara",
+  "artist": "Diljit Dosanjh",
+  "energy": 4,
+  "era": "10s",
+  "tags": [
+   "currentpunjabi"
+  ],
+  "yt": "oK8I_eg-p_8",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 31.2,
+  "hookSource": "lyrics"
+ },
+ {
+  "lang": "pa",
   "title": "Proper Patola",
   "artist": "Diljit Dosanjh, Badshah",
   "energy": 4,
   "era": "10s",
   "tags": [
-   "club",
-   "cocktail"
+   "currentpunjabi"
   ],
   "yt": "GVhmynWOPoM",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
@@ -147,31 +508,12 @@
  },
  {
   "lang": "pa",
-  "title": "Morni Banke",
-  "artist": "Guru Randhawa, Neha Kakkar",
-  "energy": 4,
-  "era": "10s",
-  "tags": [
-   "sangeet",
-   "baraat",
-   "wedding"
-  ],
-  "yt": "1EadhOBcfI0",
-  "error": "link saved; YouTube blocked the audio download here, beats pending",
-  "lyricsCheckedAt": "2026-12-07",
-  "hook": 47.7,
-  "hookSource": "lyrics",
-  "lyricsVer": 2
- },
- {
-  "lang": "pa",
   "title": "Laembadgini",
   "artist": "Diljit Dosanjh",
   "energy": 4,
   "era": "10s",
   "tags": [
-   "club",
-   "sangeet"
+   "currentpunjabi"
   ],
   "yt": "15Sjjl_24x0",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
@@ -182,13 +524,74 @@
  },
  {
   "lang": "pa",
+  "title": "Vibe",
+  "artist": "Diljit Dosanjh",
+  "energy": 4,
+  "era": "20s",
+  "tags": [
+   "currentpunjabi"
+  ],
+  "yt": "fyBzPE6w6-k",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 39.2,
+  "hookSource": "lyrics, shifted for video intro"
+ },
+ {
+  "lang": "pa",
+  "title": "Pokito Pokito",
+  "artist": "Diljit Dosanjh",
+  "energy": 4,
+  "era": "20s",
+  "tags": [
+   "currentpunjabi"
+  ],
+  "yt": "XO1h5G6xytU",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hookNote": "no synced lyrics found"
+ },
+ {
+  "lang": "pa",
+  "title": "Lalkaara",
+  "artist": "Diljit Dosanjh",
+  "energy": 4,
+  "era": "20s",
+  "tags": [
+   "currentpunjabi"
+  ],
+  "yt": "-mgGnx1p3b8",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 34.3,
+  "hookSource": "lyrics"
+ },
+ {
+  "lang": "pa",
+  "title": "Mitran De Junction",
+  "artist": "Diljit Dosanjh",
+  "energy": 4,
+  "era": "20s",
+  "tags": [
+   "currentpunjabi"
+  ],
+  "yt": "nyxlL-uCt4g",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hookNote": "no synced lyrics found"
+ },
+ {
+  "lang": "pa",
   "title": "Hass Hass",
   "artist": "Diljit Dosanjh, Sia",
   "energy": 3,
   "era": "20s",
   "tags": [
-   "cocktail",
-   "couple"
+   "currentpunjabi"
   ],
   "yt": "jADTdg-o8i0",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
@@ -199,13 +602,60 @@
  },
  {
   "lang": "pa",
+  "title": "Koka",
+  "artist": "Diljit Dosanjh",
+  "energy": 4,
+  "era": "20s",
+  "tags": [
+   "currentpunjabi"
+  ],
+  "yt": "ifHbjl0f36w",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 47.5,
+  "hookSource": "lyrics, shifted for video intro"
+ },
+ {
+  "lang": "pa",
+  "title": "Bapu Zimidar",
+  "artist": "Jassi Gill",
+  "energy": 4,
+  "era": "10s",
+  "tags": [
+   "currentpunjabi"
+  ],
+  "yt": "nbivpe9Xyz0",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 39.5,
+  "hookSource": "lyrics"
+ },
+ {
+  "lang": "pa",
+  "title": "Att Karti",
+  "artist": "Jassi Gill",
+  "energy": 4,
+  "era": "10s",
+  "tags": [
+   "currentpunjabi"
+  ],
+  "yt": "BdBEEU4uPa4",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 42.3,
+  "hookSource": "lyrics, video is shorter than the track"
+ },
+ {
+  "lang": "pa",
   "title": "Softly",
   "artist": "Karan Aujla",
   "energy": 3,
   "era": "20s",
   "tags": [
-   "cocktail",
-   "club"
+   "currentpunjabi"
   ],
   "yt": "cWMxCE2HTag",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
@@ -215,65 +665,108 @@
   "lyricsVer": 2
  },
  {
-  "lang": "har",
-  "title": "Teri Aakhya Ka Yo Kajal",
-  "artist": "Sapna Choudhary",
-  "energy": 5,
-  "era": "10s",
-  "tags": [
-   "baraat",
-   "sangeet"
-  ],
-  "yt": "GftlBD-Apu8",
-  "error": "link saved; YouTube blocked the audio download here, beats pending",
-  "lyricsCheckedAt": "2026-12-07",
-  "hook": 82.9,
-  "hookSource": "lyrics, shifted for video intro",
-  "lyricsVer": 2
- },
- {
-  "lang": "har",
-  "title": "Ladle Ka Byah",
-  "artist": "Rajesh Singhpuria, Taniya Nagar, Saloni Neelam",
+  "lang": "pa",
+  "title": "Players",
+  "artist": "Karan Aujla, Badshah",
   "energy": 4,
   "era": "20s",
   "tags": [
-   "baraat",
-   "wedding",
-   "groom",
-   "sangeet"
+   "currentpunjabi"
   ],
-  "yt": "x_jyoD8RWSI",
+  "yt": "CeFQO9MQNqs",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 0.3,
+  "hookSource": "lyrics"
+ },
+ {
+  "lang": "pa",
+  "title": "Jhanjar",
+  "artist": "Karan Aujla, Desi Crew",
+  "energy": 4,
+  "era": "20s",
+  "tags": [
+   "currentpunjabi"
+  ],
+  "yt": "ZnGMxARIxoY",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 32.6,
+  "hookSource": "lyrics"
+ },
+ {
+  "lang": "pa",
+  "title": "Chitte Suit Te",
+  "artist": "Geeta Zaildar",
+  "energy": 4,
+  "era": "10s",
+  "tags": [
+   "currentpunjabi"
+  ],
+  "yt": "XoznVLresrs",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 35.4,
+  "hookSource": "lyrics"
+ },
+ {
+  "lang": "pa",
+  "title": "Kaali Activa",
+  "artist": "Rupinder Handa",
+  "energy": 4,
+  "era": "10s",
+  "tags": [
+   "currentpunjabi"
+  ],
+  "yt": "DXSDe1HF1VU",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hookNote": "no synced lyrics found"
+ },
+ {
+  "lang": "pa",
+  "title": "Morni Banke",
+  "artist": "Guru Randhawa, Neha Kakkar",
+  "energy": 4,
+  "era": "10s",
+  "tags": [
+   "currentpunjabi"
+  ],
+  "yt": "1EadhOBcfI0",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-07",
-  "hookNote": "no synced lyrics found",
+  "hook": 47.7,
+  "hookSource": "lyrics",
   "lyricsVer": 2
  },
  {
   "lang": "pa",
-  "title": "Angreji Beat",
-  "artist": "Gippy Grewal, Yo Yo Honey Singh",
+  "title": "Panjaban",
+  "artist": "Panjabi MC",
   "energy": 5,
-  "era": "10s",
+  "era": "00s",
   "tags": [
-   "club",
-   "baraat"
+   "currentpunjabi",
+   "bhangra"
   ],
-  "yt": "YEf_hnXBbyI",
+  "yt": "q0MybgaABII",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
-  "lyricsCheckedAt": "2026-12-07",
-  "hook": 34.5,
-  "hookSource": "lyrics, video is shorter than the track",
-  "lyricsVer": 2
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hookNote": "no synced lyrics found"
  },
  {
-  "lang": "hi",
+  "lang": "pa",
   "title": "Casa Tupka",
   "artist": "Yo Yo Honey Singh",
   "energy": 5,
   "era": "20s",
   "tags": [
-   "club"
+   "currentpunjabi"
   ],
   "yt": "vRjaGgDsWSo",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
@@ -281,5 +774,69 @@
   "hook": 2.7,
   "hookSource": "lyrics",
   "lyricsVer": 2
+ },
+ {
+  "lang": "pa",
+  "title": "Azul",
+  "artist": "Guru Randhawa",
+  "energy": 4,
+  "era": "20s",
+  "tags": [
+   "currentpunjabi"
+  ],
+  "yt": "vB0V3iCSzQw",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 5.7,
+  "hookSource": "lyrics"
+ },
+ {
+  "lang": "hi",
+  "title": "Shaadi Hone Wali Hai",
+  "artist": "Abhinav S, Ishaan K",
+  "energy": 4,
+  "era": "20s",
+  "tags": [
+   "currentpunjabi"
+  ],
+  "yt": "2XNPCojxP0w",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 101.8,
+  "hookSource": "lyrics, shifted for video intro"
+ },
+ {
+  "lang": "pa",
+  "title": "Punjabi Mashup",
+  "artist": "DJ Hans",
+  "energy": 5,
+  "era": "20s",
+  "tags": [
+   "bhangra"
+  ],
+  "yt": "EnptqX65zT8",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 114.6,
+  "hookSource": "lyrics, shifted for video intro"
+ },
+ {
+  "lang": "pa",
+  "title": "3 Peg",
+  "artist": "Sharry Mann",
+  "energy": 4,
+  "era": "10s",
+  "tags": [
+   "bhangra"
+  ],
+  "yt": "hzTg4zPBtDU",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 2,
+  "hook": 98.2,
+  "hookSource": "lyrics"
  }
 ]
