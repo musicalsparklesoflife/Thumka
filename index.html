@@ -84,7 +84,10 @@ form.room input{flex:1 1 280px;min-height:52px;border-radius:14px;border:1.5px s
 .setlist h2{font-size:22px}
 .setlist .sub{margin:2px 0 8px}
 .setlist ol{margin:0;padding:0;list-style:none}
-.setlist li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;padding:8px 4px;border-bottom:1px solid var(--line);align-items:center}
+.mv{display:flex;flex-direction:column;gap:2px}
+.mv button{min-height:30px;width:40px;padding:0;border-radius:8px;font-size:13px;line-height:1}
+.mv button:disabled{opacity:.25;cursor:default}
+.setlist li{display:grid;grid-template-columns:28px minmax(0,1fr) auto 40px;gap:8px;padding:8px 4px;border-bottom:1px solid var(--line);align-items:center}
 .setlist li.on{color:var(--gold)}
 .setlist li.done{opacity:.45}
 .setlist .n{font-size:13px;color:var(--dim)}
@@ -116,6 +119,7 @@ form.room input{flex:1 1 280px;min-height:52px;border-radius:14px;border:1.5px s
     <aside class="setlist">
       <h2>Tonight's set</h2>
       <p class="muted sub" id="setSub"></p>
+      <div class="row" style="margin:0 0 8px"><button type="button" class="ghost" id="saveOrder" hidden>Save this order</button><span class="muted" id="orderMsg" role="status"></span></div>
       <ol id="set"></ol>
     </aside>
   </section>
@@ -135,6 +139,52 @@ textarea{width:100%;min-height:120px;background:var(--bg);border:1px solid var(-
 footer{padding:24px 0 40px;color:var(--dim);font-size:13px}
 @media(max-width:600px){.lib thead{display:none}.lib tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px 0;border-bottom:1px solid var(--line)}.lib td{border:0}.lib td:first-child,.lib td:nth-child(2){grid-column:1/-1}}
 </style>
+<style>
+.results{list-style:none;margin:8px 0;padding:0}
+.results li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.results li button{min-height:40px}
+.pick{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px 10px;margin:8px 0}
+.pick label{display:flex;gap:10px;align-items:center;min-height:40px;border-bottom:1px solid var(--line)}
+.pick label:last-child{border-bottom:0}
+.pick input{width:20px;height:20px;accent-color:var(--pink)}
+.cats{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0}
+.cats label{display:flex;gap:6px;align-items:center;min-height:36px}
+.cats input{width:20px;height:20px;accent-color:var(--pink)}
+.ok{color:var(--gold)}
+</style>
+  <details class="box" id="addBox">
+    <summary>Search &amp; add a song</summary>
+    <form class="row" id="searchForm"><input id="q" class="field" style="flex:1 1 240px" placeholder="Song name, singer or YouTube link" autocomplete="off"><button type="submit">Search</button></form>
+    <p class="muted" id="searchMsg" role="status"></p>
+    <ul class="results" id="results"></ul>
+    <form id="addForm" hidden>
+      <h2 class="lbl" style="margin-top:8px">Add to the song list</h2>
+      <p class="muted" id="addVid"></p>
+      <div class="row"><label for="addTitle">Song title</label><input id="addTitle" class="field" style="flex:1 1 220px" required maxlength="80"></div>
+      <div class="row"><label for="addArtist">Singer / artist</label><input id="addArtist" class="field" style="flex:1 1 220px" maxlength="80"></div>
+      <div class="row"><label for="addLang">Language</label><select id="addLang"></select></div>
+      <p style="margin:10px 0 0">Add it to these categories (pick any number):</p>
+      <div class="cats" id="addCats"></div>
+      <div class="row"><button type="submit">Add song</button><button type="button" class="ghost" id="addCancel">Cancel</button></div>
+    </form>
+    <p class="muted" id="addMsg" role="status"></p>
+  </details>
+
+  <details class="box" id="customBox">
+    <summary>Custom playlists</summary>
+    <p class="muted">Pick songs from your list to make your own playlist. It shows up next to the categories at the top.</p>
+    <ul class="results" id="customList"></ul>
+    <div class="row"><button type="button" id="newCustom">New custom playlist</button></div>
+    <form id="customForm" hidden>
+      <div class="row"><label for="cName">Playlist name</label><input id="cName" class="field" style="flex:1 1 220px" required maxlength="60" placeholder="e.g. Riya's Sangeet"></div>
+      <div class="row"><label for="cFilter">Find songs</label><input id="cFilter" class="field" style="flex:1 1 220px" placeholder="Type to filter" autocomplete="off"></div>
+      <p class="muted" id="cCount"></p>
+      <div class="pick" id="cPick"></div>
+      <div class="row"><button type="submit">Save playlist</button><button type="button" class="ghost" id="cCancel">Cancel</button></div>
+    </form>
+    <p class="muted" id="customMsg" role="status"></p>
+  </details>
+
   <details class="box">
     <summary>Mix settings</summary>
     <div class="row"><label for="segLen">Time on each song: about <b id="segV">70</b>s</label><input type="range" id="segLen" min="30" max="180" step="5" value="70"></div>
@@ -143,7 +193,12 @@ footer{padding:24px 0 40px;color:var(--dim);font-size:13px}
     <div class="row"><label for="nudge">Sync nudge: <b id="nudgeV">0</b> ms</label><input type="range" id="nudge" min="-300" max="300" step="10" value="0"></div>
     <p class="muted" style="margin:0">If the next song comes in late, move this right. If it comes in early, move it left. Thumka also adjusts its own timing after each transition.</p>
     <div class="row"><label for="setLen">Songs per set: <b id="setV">20</b></label><input type="range" id="setLen" min="8" max="40" step="1" value="20"></div>
-    <div class="row"><label for="apiKey">YouTube API key (optional)</label><input id="apiKey" class="field" style="flex:1 1 240px" placeholder="With a key, songs without a link are found automatically"></div>
+    <h2 class="lbl">Save changes for every device (optional)</h2>
+    <p class="muted" style="margin:0">Without this, songs you add, custom playlists and saved orders stay on this device only. With it, they're saved into your GitHub repo, so every phone and laptop sees them, and new songs get their start time worked out automatically. Paste a GitHub <b>fine-grained token</b> that can only touch the Thumka repo (Repository permissions → Contents: Read and write). It's stored only in this browser.</p>
+    <div class="row"><label for="ghRepo">GitHub repo</label><input id="ghRepo" class="field" style="flex:1 1 240px" placeholder="owner/repo"></div>
+    <div class="row"><label for="ghToken">GitHub token</label><input id="ghToken" class="field" type="password" style="flex:1 1 240px" placeholder="github_pat_…" autocomplete="off"><button type="button" class="ghost" id="ghTest">Test</button></div>
+    <p class="muted" id="ghMsg" role="status"></p>
+    <div class="row"><label for="apiKey">YouTube API key (needed for Search)</label><input id="apiKey" class="field" style="flex:1 1 240px" placeholder="With a key, songs without a link are found automatically"></div>
   </details>
 
   <details class="box" id="libBox">
@@ -288,7 +343,7 @@ async function loadLibrary(){
     LIB.forEach(s=>{const x=byT[s.t];if(!x)return;
       if(!s.yt)s.yt=ytId(x.yt||"");["hook","bpm","grid"].forEach(f=>{if(s[f]==null)s[f]=num(x[f])});
       if(x.analysedAt)analysed++;BASE[s.t]={yt:s.yt,hook:s.hook,bpm:s.bpm,grid:s.grid}})}}catch(_){}
-  applyEdits(store.get("thumka.lib",{}));
+  mergeAdded();applyEdits(store.get("thumka.lib",{}));
   $("libNote").textContent=`${LIB.length} songs in ${new Set(LIB.map(s=>s.lang)).size} languages. ${analysed} analysed automatically, ${LIB.filter(synced).length} beat-mapped.`;
   renderPickers();renderLib();preview();
 }
@@ -309,13 +364,13 @@ function getRoom(){
   const ev=EVENTS.find(x=>x.id===prefs.ev)||EVENTS[0],w={},t=$("room").value.toLowerCase();
   Object.keys(WORDS).forEach(k=>{if(WORDS[k].test(t))w[k]=(w[k]||0)+2});
   let e=ev.e;if(/go hard|max|crazy|full power/.test(t))e=5;if(/chill|slow|easy|mellow/.test(t))e=Math.max(2.5,e-1);
-  const pl=PLAYLISTS.find(p=>p.id===prefs.pl)||null;
+  const pl=allPlaylists().find(p=>p.id===prefs.pl)||null;
   return{ev,pl,w,e:4.5,langs:new Set(),l:{},strict:false,clean:false};
 }
 function renderPickers(){
-  const plOn=PLAYLISTS.some(p=>p.id===prefs.pl);
+  const PLS=allPlaylists(),plOn=PLS.some(p=>p.id===prefs.pl);
   $("events").innerHTML=EVENTS.map(x=>`<button type="button" class="ghost" data-ev="${x.id}" aria-pressed="${!plOn&&x.id===prefs.ev}">${esc(x.n)}<small>${esc(x.d)}</small></button>`).join("");
-  $("playlists").innerHTML=`<button type="button" class="ghost" data-pl="" aria-pressed="${!plOn}">All<small>${LIB.length} songs · everything, mixed</small></button>`+PLAYLISTS.map(p=>`<button type="button" class="ghost" data-pl="${esc(p.id)}" aria-pressed="${p.id===prefs.pl}">${esc(p.n)}<small>${esc(p.songs.length)} songs${p.d?" · "+esc(p.d):""}</small></button>`).join("");
+  $("playlists").innerHTML=`<button type="button" class="ghost" data-pl="" aria-pressed="${!plOn}">All<small>${LIB.length} songs · everything, mixed</small></button>`+PLS.map(p=>`<button type="button" class="ghost" data-pl="${esc(p.id)}" aria-pressed="${p.id===prefs.pl}">${esc(p.n)}<small>${esc(p.songs.length)} songs${p.mine?" · your playlist":p.d?" · "+esc(p.d):""}</small></button>`).join("");
   const counts={};LIB.forEach(s=>counts[s.lang]=(counts[s.lang]||0)+1);
   const langs=Object.keys(LANG).filter(k=>counts[k]);
   $("langs").innerHTML=`<button type="button" class="ghost" data-lang="" aria-pressed="${!prefs.langs.length}">All<span>${LIB.length}</span></button>`+
@@ -493,13 +548,17 @@ function renderBeat(t){
 }
 function renderNow(){const s=cur?.s;$("nowT").textContent=s?s.t:"Nothing playing";
   $("nowA").textContent=s?s.a+" · "+LANG[s.lang]+(synced(s)?` · ${s.bpm} BPM · ${cur.p.bars} bars from ${fmt(cur.p.start)}`:` · from ${fmt(cur.p.start)}`):""}
+let keepScroll=false;
 function renderSet(){
   const room=getRoom();
   $("setSub").textContent=`${describe(room)} · ${cur?"playing":"preview, press Start"}`;
   $("set").innerHTML=set.length?set.map((s,i)=>{const prev=set[i-1],d=synced(s)&&synced(prev)?Math.round((normB(s.bpm)-normB(prev.bpm))/normB(prev.bpm)*1000)/10:null;
-    return`<li class="${i===idx?"on":i<idx?"done":""}"><span class="n">${i+1}</span><span>${esc(s.t)}<br><span class="muted"><span class="tag">${esc(LANG[s.lang]||s.lang)}</span>${esc(s.a)}${nxt&&nxt.j===i?" · cued":""}</span></span><span class="bpm">${s.bpm?esc(Math.round(s.bpm))+" bpm":"–"}${d!=null&&i>0?`<em>${d>0?"+":""}${d}%</em>`:""}</span></li>`}).join("")
+    const movable=i>idx;
+    return`<li class="${i===idx?"on":i<idx?"done":""}"><span class="n">${i+1}</span><span>${esc(s.t)}<br><span class="muted"><span class="tag">${esc(LANG[s.lang]||s.lang)}</span>${esc(s.a)}${nxt&&nxt.j===i?" · cued":""}</span></span><span class="bpm">${s.bpm?esc(Math.round(s.bpm))+" bpm":"–"}${d!=null&&i>0?`<em>${d>0?"+":""}${d}%</em>`:""}</span><span class="mv">${movable?`<button type="button" class="ghost" data-mv="${i}" data-d="-1" aria-label="Move ${esc(s.t)} up" ${i-1<=idx?"disabled":""}>▲</button><button type="button" class="ghost" data-mv="${i}" data-d="1" aria-label="Move ${esc(s.t)} down" ${i+1>=set.length?"disabled":""}>▼</button>`:""}</span></li>`}).join("")
     :`<li class="muted" style="display:block">No songs match. Pick more languages.</li>`;
-  $("set").querySelector(".on")?.scrollIntoView({block:"nearest"});
+  if(!keepScroll)$("set").querySelector(".on")?.scrollIntoView({block:"nearest"});
+  keepScroll=false;
+  $("saveOrder").hidden=!room.pl;
 }
 let libTab="";
 function renderLib(){
@@ -551,13 +610,179 @@ $("prevBtn").addEventListener("click",()=>{
   if(t-cur.p.start>5)jump(idx);else jump(idx-1,-1);   // like any music player: restart, or go back if just started
 });
 
+// ---------- Your additions: added songs, custom playlists, saved orders ----------
+const added=store.get("thumka.added",[]);        // [{t,a,lang,yt}]
+let customs=store.get("thumka.custom",[]);       // [{id,n,songs:[titles]}]
+const orders=store.get("thumka.order",{});       // {playlistId:{t:[titles in your order], base:[the shared list when you saved]}}
+const setOrder=(p,titles)=>{orders[p.id]={t:titles,base:[...(PLAYLISTS.find(x=>x.id===p.id)||p).songs]};store.set("thumka.order",orders)};
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const clean=t=>String(t||"").replace(/[|\r\n#]/g," ").replace(/\s+/g," ").trim();
+function mergeAdded(){
+  const have=new Set(LIB.map(s=>s.t.toLowerCase()));
+  added.forEach(x=>{if(!have.has(x.t.toLowerCase())){LIB.push({t:x.t,a:x.a,lang:x.lang,e:4,era:"20s",v:["added"],yt:x.yt,hook:null,bpm:null,grid:null});have.add(x.t.toLowerCase())}});
+}
+function allPlaylists(){
+  const mine=new Set(customs.map(c=>c.n.toLowerCase()));    // your own copy wins over the shared one
+  const repo=PLAYLISTS.filter(p=>!mine.has(p.n.toLowerCase())).map(p=>{const o=orders[p.id];if(!o||!Array.isArray(o.t))return p;
+    // your order, plus any songs added to the shared list since you saved it
+    const songs=[...o.t.filter(t=>LIB.some(s=>s.t===t)),...p.songs.filter(t=>!o.t.includes(t)&&!o.base.includes(t))];return{...p,songs}});
+  return[...repo,...customs.map(c=>({...c,d:"",mine:true}))];
+}
+// Move a song up/down in the set (only songs still to come)
+$("set").addEventListener("click",e=>{const b=e.target.closest("button[data-mv]");if(!b||b.disabled)return;
+  const i=+b.dataset.mv,j=i+(+b.dataset.d);if(j<=idx||j<0||j>=set.length)return;
+  [set[i],set[j]]=[set[j],set[i]];
+  if(cur&&(i===idx+1||j===idx+1))cue(idx+1);         // the song lined up next changed: line up the new one
+  keepScroll=true;renderSet();$("orderMsg").textContent="";
+});
+// Save the current order for this category / custom playlist
+$("saveOrder").addEventListener("click",async()=>{
+  const room=getRoom();if(!room.pl)return;
+  const titles=[...new Set(set.map(s=>s.t))];
+  const c=customs.find(x=>x.id===room.pl.id);
+  if(c){c.songs=titles;store.set("thumka.custom",customs)}else setOrder(room.pl,titles);
+  $("orderMsg").textContent="Order saved on this device.";
+  if(gh.on()){$("orderMsg").textContent="Saving for every device…";
+    try{await gh.edit("playlists.txt",t=>setSection(t,room.pl.n,room.pl.d||(c?"My playlist":""),titles),`Reorder ${room.pl.n}`);$("orderMsg").textContent="Order saved for every device."}
+    catch(err){$("orderMsg").textContent="Saved on this device. GitHub save failed: "+err.message}}
+});
+
+// ---------- GitHub saving (optional) ----------
+const ghCfg=Object.assign({repo:"",token:""},store.get("thumka.gh",{}));
+if(!ghCfg.repo&&/\.github\.io$/.test(location.hostname))ghCfg.repo=location.hostname.split(".")[0]+"/"+(location.pathname.split("/")[1]||"");
+$("ghRepo").value=ghCfg.repo;$("ghToken").value=ghCfg.token;
+["ghRepo","ghToken"].forEach(id=>$(id).addEventListener("input",()=>{ghCfg.repo=$("ghRepo").value.trim();ghCfg.token=$("ghToken").value.trim();store.set("thumka.gh",ghCfg)}));
+const b64e=s=>{const b=new TextEncoder().encode(s);let x="";for(let i=0;i<b.length;i+=8192)x+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(x)};
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+let ghQueue=Promise.resolve();
+const gh={
+  on:()=>!!(ghCfg.token&&/^[\w.-]+\/[\w.-]+$/.test(ghCfg.repo)),
+  async call(path,opt={}){const r=await fetch(`https://api.github.com/repos/${ghCfg.repo}/contents/${path}`,{...opt,headers:{Authorization:"Bearer "+ghCfg.token,Accept:"application/vnd.github+json",...(opt.headers||{})}});
+    if(!r.ok)throw new Error(r.status===401?"the token was rejected":r.status===403||r.status===404?"the token can't write to "+ghCfg.repo:"GitHub error "+r.status);return r.json()},
+  edit(path,fn,msg){                               // read → change → write, one at a time
+    const job=ghQueue.then(async()=>{const f=await gh.call(path+"?ref=main");const next=fn(b64d(f.content));
+      await gh.call(path,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:msg+" (from the Thumka site)",content:b64e(next),sha:f.sha,branch:"main"})})});
+    ghQueue=job.catch(()=>{});return job}
+};
+$("ghTest").addEventListener("click",async()=>{if(!gh.on()){$("ghMsg").textContent="Fill in both the repo and the token.";return}
+  $("ghMsg").textContent="Checking…";try{await gh.call("playlists.txt?ref=main");$("ghMsg").textContent="Connected. Changes will be saved for every device."}catch(e){$("ghMsg").textContent="Not connected: "+e.message}});
+// playlists.txt section helpers
+function getSection(text,name){const L=text.split("\n");const s=L.findIndex(l=>l.startsWith("##")&&l.slice(2).split("|")[0].trim().toLowerCase()===name.toLowerCase());
+  if(s<0)return null;let e=s+1;while(e<L.length&&!L[e].startsWith("##"))e++;
+  return{L,s,e,desc:(L[s].split("|")[1]||"").trim(),titles:L.slice(s+1,e).map(x=>x.trim()).filter(x=>x&&!x.startsWith("#"))}}
+function setSection(text,name,desc,titles){const g=getSection(text,name);
+  const block=titles===null?[]:["## "+name+(desc?" | "+desc:""),...titles,""];
+  if(!g)return titles===null?text:text.replace(/\n*$/,"\n\n")+block.join("\n");
+  g.L.splice(g.s,g.e-g.s,...block);return g.L.join("\n").replace(/\n{3,}/g,"\n\n")}
+function addToSection(text,name,title){const g=getSection(text,name);
+  if(!g)return setSection(text,name,"",[title]);if(g.titles.some(t=>t.toLowerCase()===title.toLowerCase()))return text;
+  return setSection(text,name,g.desc,[...g.titles,title])}
+
+// ---------- Search & add a song ----------
+const LANGS_ADD=["pa","hi","har","bho","raj","guj","mar","ben","odi","tam","tel","kan","mal","eng"];
+$("addLang").innerHTML=LANGS_ADD.map(k=>`<option value="${k}">${LANG[k]}</option>`).join("");
+let pending=null;                                 // {yt,title,artist}
+const tidy=t=>clean(String(t).replace(/&amp;/g,"&").replace(/&#39;|&quot;/g,"'").replace(/\(.*?(official|video|audio|lyric|full song|song).*?\)|\[.*?\]|\|.*$|official (music )?video|full (video|song)|lyrical|video song/ig,""));
+$("searchForm").addEventListener("submit",async e=>{e.preventDefault();
+  const q=$("q").value.trim();$("results").innerHTML="";$("addForm").hidden=true;$("addMsg").textContent="";if(!q)return;
+  const link=ytId(q);
+  const local=LIB.filter(s=>(s.t+" "+s.a).toLowerCase().includes(q.toLowerCase())||(link&&s.yt===link));
+  const rows=local.slice(0,5).map(s=>{const inCats=allPlaylists().filter(p=>p.songs.includes(s.t)).map(p=>p.n);
+    return`<li><span>${esc(s.t)}<br><span class="muted">${esc(s.a)} · already in your songs${inCats.length?" · "+esc(inCats.join(", ")):""}</span></span><button type="button" class="ghost" data-cats="${esc(s.t)}">Categories</button></li>`});
+  if(link&&!local.length){rows.push(`<li><span>YouTube video ${esc(link)}<br><span class="muted">From the link you pasted</span></span><button type="button" data-yt="${esc(link)}" data-title="" data-artist="">Add</button></li>`)}
+  $("results").innerHTML=rows.join("");
+  if(link){$("searchMsg").textContent=local.length?"That video is already in your songs.":"";return}
+  if(!cfg.key){$("searchMsg").textContent=(local.length?"Found in your songs. ":"")+"To search YouTube, add a YouTube API key in Mix settings, or paste a YouTube link above.";return}
+  $("searchMsg").textContent="Searching YouTube…";
+  try{const r=await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=8&q=${encodeURIComponent(q)}&key=${encodeURIComponent(cfg.key)}`);
+    const j=await r.json();if(j.error)throw new Error(j.error.message);
+    const items=(j.items||[]).filter(x=>x.id&&x.id.videoId);
+    $("results").insertAdjacentHTML("beforeend",items.map(x=>`<li><span>${esc(tidy(x.snippet.title)||x.snippet.title)}<br><span class="muted">${esc(x.snippet.channelTitle)} · <a href="https://www.youtube.com/watch?v=${esc(x.id.videoId)}" target="_blank" rel="noopener">watch on YouTube</a></span></span><button type="button" data-yt="${esc(x.id.videoId)}" data-title="${esc(tidy(x.snippet.title))}" data-artist="${esc(x.snippet.channelTitle)}">Add</button></li>`).join(""));
+    $("searchMsg").textContent=items.length?"Pick the right video and tap Add.":"No YouTube results.";
+  }catch(err){$("searchMsg").textContent="YouTube search failed: "+err.message}
+});
+function catBoxes(checked=[]){return allPlaylists().map(p=>`<label><input type="checkbox" value="${esc(p.id)}" ${checked.includes(p.id)?"checked":""}>${esc(p.n)}</label>`).join("")}
+$("results").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.yt){pending={yt:b.dataset.yt,editing:null};$("addTitle").value=b.dataset.title;$("addArtist").value=b.dataset.artist.replace(/ ?(- ?Topic|VEVO|Official)$/i,"");
+    $("addVid").innerHTML=`Video: <a href="https://www.youtube.com/watch?v=${esc(b.dataset.yt)}" target="_blank" rel="noopener">youtube.com/watch?v=${esc(b.dataset.yt)}</a>`;
+    $("addLang").value="pa";$("addCats").innerHTML=catBoxes(prefs.pl?[prefs.pl]:[]);$("addForm").hidden=false;$("addTitle").focus()}
+  else if(b.dataset.cats){const s=LIB.find(x=>x.t===b.dataset.cats);pending={yt:s.yt,editing:s.t};$("addTitle").value=s.t;$("addArtist").value=s.a;$("addLang").value=s.lang;
+    $("addVid").textContent="Already in your songs. Tick the categories it should be in.";
+    $("addCats").innerHTML=catBoxes(allPlaylists().filter(p=>p.songs.includes(s.t)).map(p=>p.id));$("addForm").hidden=false}
+});
+$("addCancel").addEventListener("click",()=>{$("addForm").hidden=true;pending=null});
+$("addForm").addEventListener("submit",async e=>{e.preventDefault();if(!pending)return;
+  const title=clean($("addTitle").value),artist=clean($("addArtist").value)||"?",lang=$("addLang").value;
+  if(!title){$("addMsg").textContent="Give the song a title.";return}
+  const isNew=!pending.editing;
+  if(isNew&&LIB.some(s=>s.t.toLowerCase()===title.toLowerCase())){$("addMsg").textContent="A song with that title is already in your list. Change the title a little (e.g. add the singer).";return}
+  const picked=[...$("addCats").querySelectorAll("input:checked")].map(i=>i.value),PLS=allPlaylists();
+  if(isNew){added.push({t:title,a:artist,lang,yt:pending.yt});store.set("thumka.added",added);mergeAdded()}
+  const t=pending.editing||title;
+  PLS.forEach(p=>{const want=picked.includes(p.id),has=p.songs.includes(t);if(want===has)return;
+    const c=customs.find(x=>x.id===p.id);
+    if(c){c.songs=want?[...c.songs,t]:c.songs.filter(x=>x!==t)}else setOrder(p,want?[...p.songs,t]:p.songs.filter(x=>x!==t))});
+  store.set("thumka.custom",customs);
+  $("addForm").hidden=true;pending=null;renderPickers();renderLib();refresh();
+  $("addMsg").innerHTML=`<span class="ok">${esc(t)} ${isNew?"added":"updated"}.</span> `+(gh.on()?"Saving for every device…":"Saved on this device. Connect GitHub in Mix settings to save it for every device.");
+  if(!gh.on())return;
+  try{
+    if(isNew)await gh.edit("catalogue.txt",txt=>txt.replace(/\n*$/,"\n")+`${lang} | ${title} | ${artist} | 4 | 20s | added | yt=${ytId(LIB.find(s=>s.t===title).yt)}\n`,`Add ${title}`);
+    await gh.edit("playlists.txt",txt=>{PLS.forEach(p=>{const want=picked.includes(p.id);const g=getSection(txt,p.n);
+        const c=customs.find(x=>x.id===p.id);if(c){if(want||g)txt=setSection(txt,c.n,"My playlist",c.songs);return}   // your playlist: write it whole
+        const has=g&&g.titles.some(x=>x.toLowerCase()===t.toLowerCase());
+        if(want&&!has)txt=addToSection(txt,p.n,t);if(!want&&has)txt=setSection(txt,p.n,g.desc,g.titles.filter(x=>x.toLowerCase()!==t.toLowerCase()))});return txt},`Categories for ${t}`);
+    $("addMsg").innerHTML=`<span class="ok">${esc(t)} saved for every device.</span> Its start time is worked out within a few minutes.`;
+  }catch(err){$("addMsg").textContent=`${t} is saved on this device, but saving to GitHub failed: ${err.message}`}
+});
+
+// ---------- Custom playlists ----------
+let editingId=null,picks=[];
+function renderCustoms(){
+  $("customList").innerHTML=customs.length?customs.map(c=>`<li><span>${esc(c.n)}<br><span class="muted">${c.songs.length} songs</span></span><span class="row" style="margin:0;gap:6px"><button type="button" class="ghost" data-play="${esc(c.id)}">Play</button><button type="button" class="ghost" data-edit="${esc(c.id)}">Edit</button><button type="button" class="ghost" data-del="${esc(c.id)}">Delete</button></span></li>`).join(""):`<li class="muted" style="display:block">No custom playlists yet.</li>`;
+}
+function renderPick(){
+  const f=$("cFilter").value.toLowerCase();
+  const list=[...picks.map(t=>LIB.find(s=>s.t===t)).filter(Boolean),...LIB.filter(s=>!picks.includes(s.t))].filter(s=>!f||(s.t+" "+s.a).toLowerCase().includes(f));
+  $("cPick").innerHTML=list.map(s=>`<label><input type="checkbox" value="${esc(s.t)}" ${picks.includes(s.t)?"checked":""}><span>${esc(s.t)} <span class="muted">· ${esc(s.a)}</span></span></label>`).join("")||`<p class="muted">No songs match.</p>`;
+  $("cCount").textContent=`${picks.length} songs picked. They play in the order you tick them; reorder later in the set list.`;
+}
+$("cPick").addEventListener("change",e=>{const t=e.target.value;picks=e.target.checked?[...picks,t]:picks.filter(x=>x!==t);$("cCount").textContent=`${picks.length} songs picked. They play in the order you tick them; reorder later in the set list.`});
+$("cFilter").addEventListener("input",renderPick);
+$("newCustom").addEventListener("click",()=>{editingId=null;picks=[];$("cName").value="";$("cFilter").value="";renderPick();$("customForm").hidden=false;$("cName").focus()});
+$("cCancel").addEventListener("click",()=>{$("customForm").hidden=true});
+$("customList").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+  const c=customs.find(x=>x.id===(b.dataset.edit||b.dataset.del||b.dataset.play));if(!c)return;
+  if(b.dataset.play){prefs.pl=c.id;savePrefs();renderPickers();refresh();document.querySelector(".stage").scrollIntoView({behavior:"smooth"});return}
+  if(b.dataset.edit){editingId=c.id;picks=[...c.songs];$("cName").value=c.n;$("cFilter").value="";renderPick();$("customForm").hidden=false;return}
+  if(b.dataset.del){if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Tap again to delete";return}
+    customs=customs.filter(x=>x!==c);store.set("thumka.custom",customs);if(prefs.pl===c.id){prefs.pl="";savePrefs()}
+    renderCustoms();renderPickers();refresh();$("customMsg").textContent=`Deleted ${c.n}.`;
+    if(gh.on()&&getSection(await gh.call("playlists.txt?ref=main").then(f=>b64d(f.content)).catch(()=>""),c.n))
+      gh.edit("playlists.txt",t=>setSection(t,c.n,"",null),`Delete playlist ${c.n}`).then(()=>{$("customMsg").textContent=`Deleted ${c.n} for every device.`;PLAYLISTS=PLAYLISTS.filter(p=>p.n.toLowerCase()!==c.n.toLowerCase());renderPickers()}).catch(err=>{$("customMsg").textContent="GitHub delete failed: "+err.message})}
+});
+$("customForm").addEventListener("submit",async e=>{e.preventDefault();
+  const n=clean($("cName").value);if(!n||!picks.length){$("customMsg").textContent="Give it a name and pick at least one song.";return}
+  const clash=PLAYLISTS.some(p=>p.n.toLowerCase()===n.toLowerCase())||customs.some(c=>c.id!==editingId&&c.n.toLowerCase()===n.toLowerCase());
+  if(clash&&!(editingId&&customs.find(c=>c.id===editingId).n.toLowerCase()===n.toLowerCase())){$("customMsg").textContent="That name is already used by another category or playlist.";return}
+  let c=customs.find(x=>x.id===editingId);const oldName=c&&c.n;
+  if(c){c.n=n;c.songs=[...picks]}else{c={id:"my-"+slug(n)+"-"+Date.now().toString(36),n,songs:[...picks]};customs.push(c)}
+  store.set("thumka.custom",customs);$("customForm").hidden=true;
+  prefs.pl=c.id;savePrefs();renderCustoms();renderPickers();refresh();
+  $("customMsg").textContent=`Saved ${n} (${c.songs.length} songs). `+(gh.on()?"Saving for every device…":"It's on this device only. Connect GitHub in Mix settings to share it.");
+  if(!gh.on())return;
+  try{await gh.edit("playlists.txt",t=>{if(oldName&&oldName!==n)t=setSection(t,oldName,"",null);return setSection(t,n,"My playlist",c.songs)},`Playlist ${n}`);
+    $("customMsg").textContent=`Saved ${n} for every device.`}catch(err){$("customMsg").textContent=`Saved on this device. GitHub save failed: ${err.message}`}
+});
+renderCustoms();
+
 // ---------- Controls ----------
 $("roomForm").addEventListener("submit",e=>{e.preventDefault();start()});
 $("copyLib").addEventListener("click",async()=>{const txt=JSON.stringify(myEdits(),null,1);
   try{await navigator.clipboard.writeText(txt);$("copyMsg").textContent="Copied."}catch(_){$("importBox").value=txt;$("copyMsg").textContent="Copy it from the box below."}});
 $("importBtn").addEventListener("click",()=>{try{applyEdits(JSON.parse($("importBox").value));saveLib();renderLib();$("copyMsg").textContent="Imported."}catch(_){$("copyMsg").textContent="That doesn't look like corrections JSON."}});
 
-renderPickers();renderLib();preview();loadLibrary();
+mergeAdded();renderPickers();renderLib();preview();loadLibrary();
 }
 </script>
 </body>

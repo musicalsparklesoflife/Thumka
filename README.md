@@ -25,6 +25,12 @@ Each occasion on the site gives weights to those tags. Baraat, for example, scor
 The site shows **All** (every song in `catalogue.txt`, mixed from warm-up to peak) plus the categories in `playlists.txt`: Old Punjabi, Bollywood, Haryanvi, Special Band / Dhol / Naagin Dance, Current Punjabi and Bhangra. Each category plays in the order written.
 To add a song: add a line to `catalogue.txt`, then add its title under a category in `playlists.txt`. To make a song start at a set time, add `| hook=108` (seconds) to its catalogue line.
 
+## Editing from the site
+- **Reorder:** use the ▲ ▼ buttons in "Tonight's set" to move songs still to come. **Save this order** keeps it for that category.
+- **Custom playlists:** "Custom playlists" → New custom playlist → name it and tick songs. It appears next to the categories.
+- **Search & add a song:** search your songs or YouTube (needs a YouTube API key in Mix settings), or paste a YouTube link. Then pick a language and any number of categories.
+- **For every device:** by default these changes are saved in that browser only. Add a GitHub fine-grained token (only this repo, Contents: Read and write) under Mix settings, and the site writes them into `catalogue.txt` and `playlists.txt` here. New songs then get their start time worked out automatically.
+
 ## Files
 - `index.html`: the website
 - `catalogue.txt`: the song list. Each line is `language | title | artist | energy 1–5 | era | tags`. **This is the only file you ever edit.** It starts with 191 songs.
