@@ -21,9 +21,9 @@ Each occasion on the site gives weights to those tags. Baraat, for example, scor
 - Songs tagged `drinks` are never played at Kids' Birthday, devotional or family occasions.
 - The optional text box adjusts the mix. Words like "90s", "aunties", "go hard", "chill" or "couple" push the set that way.
 
-## Ready-made playlists
-`playlists.txt` holds curated sets that play in exact order, whatever the language filter: Haldi, Mehendi, Guru Randhawa DJ Party Hits, Yo Yo Honey Singh Party Hits, Club Bangers 2026, Bollywood DJ Mashup, Sangeet Ceremony, The Crazy Cousins Mix and Full On Masti Vibes.
-To add a playlist, start a line with `## Name | short description`, then write one song title per line, spelled exactly as in `catalogue.txt`. If a song isn't in the catalogue yet, add it there first so it gets a YouTube link.
+## Categories
+The site shows **All** (every song in `catalogue.txt`, mixed from warm-up to peak) plus the categories in `playlists.txt`: Old Punjabi, Bollywood, Haryanvi, Special Band / Dhol / Naagin Dance, Current Punjabi and Bhangra. Each category plays in the order written.
+To add a song: add a line to `catalogue.txt`, then add its title under a category in `playlists.txt`. To make a song start at a set time, add `| hook=108` (seconds) to its catalogue line.
 
 ## Files
 - `index.html`: the website

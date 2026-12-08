@@ -1,217 +1,69 @@
-# Thumka playlists — curated sets that play in this exact order.
-# "## Name | short description" starts a playlist; each line below is a song title exactly as in catalogue.txt.
+# Thumka categories — shown on the site after "All", played in this exact order.
+# "## Name | short description", then one song title per line, spelled exactly as in catalogue.txt.
 
-## Haldi | Turmeric, twirls & togetherness
-Haldi Lagao Re
-Kesariya
-Bala Waali
-Morni Banke
-London Thumakda
-Ranjha
-Nachde Ne Saare
-Mehndi Hai Rachne Wali
-Genda Phool
-Udi Udi Jaye
-Din Shagna Da
-Tujh Mein Rab Dikhta Hai
-Apna Time Aayega
-Laung Gawacha
-Phir Bhi Tumko Chaahunga
+## Old Punjabi | Daler, Sukhbir, Babbu Maan & more
+Tunak Tunak Tun
+Bolo Ta Ra Ra
+Ho Jayegi Balle Balle
+Na Na Na Na Na Re
+Mitran Di Chhatri
+Mehfil Mitran Di
+Ishq Tera Tadpave
+Gal Ban Gayi
+Sauda Khara Khara
+Oh Ho Ho Ho
+Jine Mera Dil Luteya
+Sona Sona
+Soni De Nakhre
+Dhol Jageero Da
 
-## Mehendi | Henna, hasaas & happily ever after
-Mehndi Hai Rachne Wali
-Laung Gawacha
-Teri Galliyan
-London Thumakda
-Nachde Ne Saare
-Channa Mereya
-Ve Kamleya
-Suit Suit
-Morni Banke
-Raanjhanaa
-Mast Magan
-Aaj Phir Tum Pe
-Kabira (Encore)
-Tere Bina
-Banno Re Banno
-
-## Guru Randhawa DJ Party Hits | Top 20
-High Rated Gabru
-Lagdi Lahore Di
-Made In India
-Suit Suit
-Patola
-Ishare Tere
-Ban Ja Rani
-Naach Meri Rani
-Outfit
-Dance Meri Rani
-Slowly Slowly
-Baby Girl
-Gallan Battan
-Mehendi Wale Haath
-Raat Kamal Hai
-Tere Te
-Taare
-Crazy Habibi
-Qatal
-Vibe
-
-## Yo Yo Honey Singh Party Hits | Top 25
-Payal
-Kuley Kuley
-Accounts
-Millionaire
-Kalaastar
-Bonita
-Desi Kalakaar
-Love Dose
-Blue Eyes
-Brown Rang
-High Heels
-Party All Night
+## Bollywood | Shaadi floor fillers
+Dilliwaali Girlfriend
+Mauja Hi Mauja
+Jee Karda
+Main Nikla Gaddi Leke
 Angreji Beat
-Lungi Dance
-Chaar Botal Vodka
-Dheere Dheere
-Breakup Party
-Makhna
-Soneya
-Dope Shope
-Chaska
-Dil Chori
-Shor Machega
-Gud Naal Ishq Mitha
-Yai Re
-
-## Club Bangers 2026 | Non-stop DJ mix
-Casa Tupka
-Banger
-Shararat
-Naal Nachna
-Lutt Le Gaya
-Do Numbari
-Sheesha
-Kath Lagda
-Desi Kalakaar
-G.O.A.T.
-Aaj Ki Raat
-Taras
-Aayi Nai
-Bijuria
-Laal Pari
-Tauba Tauba
-Winning Speech
-Softly
-Ashke
-Boyfriend
-Cobra
-7.7 Magnitude
-FA9LA
-Dhurandhar Title Track
-Mashooqa
-Dilbar Ki Aankhon Ka
-Ranjha
-Manali Trance
-Kala Chashma
-
-## Bollywood DJ Mashup | Non-stop party mix
-Shararat
-What Jhumka
-Tauba Tauba
-Aaj Ki Raat
-Kala Chashma
-Badtameez Dil
-Ghungroo
-Sauda Khara Khara
-Laal Pari
-Taras
-Thumkeshwari
-Gallan Goodiyaan
-Nachde Ne Saare
-Jhoome Jo Pathaan
-Dilbar
-Laila Main Laila
-Bang Bang
-Kar Gayi Chull
-London Thumakda
-FA9LA
-Naal Nachna
-Chaleya
-Balam Pichkari
-
-## Sangeet Ceremony | Performances + dance floor
-Nachde Ne Saare
-Gallan Goodiyaan
-Morni Banke
-Kala Chashma
-Banno Re Banno
-Sajan Ji Ghar Aaye
-London Thumakda
-Tenu Leke
-Aankh Marey
-Cutiepie
-Sweety Tera Drama
-Din Shagna Da
-Mehndi Hai Rachne Wali
-Aaj Hai Sagai Sun Ladke Ke Bhai
-Laung Da Lashkara
-Naina Da Kya Kasoor
-Tareefan
-Dil Chori
-High Heels
-Pasoori
-Bijlee Bijlee
-Shubhaarambh
-Genda Phool
-Veeru Di Wedding Hai
-Sauda Khara Khara
-
-## The Crazy Cousins Mix | The ultimate cousins dance collection
-Gallan Goodiyaan
-London Thumakda
-Kajra Re
-Nachde Ne Saare
-Badtameez Dil
-Saturday Saturday
-Morni Banke
-Chogada
-Sweety Tera Drama
-Kala Chashma
-Dil Chori
-Aankh Marey
-Bom Diggy Diggy
-Veeru Di Wedding Hai
-Cutiepie
-Proper Patola
-Kar Gayi Chull
-Lutt Putt Gaya
-What Jhumka
-Jhoome Jo Pathaan
-
-## Full On Masti Vibes | Bollywood party playlist
-Aankh Marey
-Kala Chashma
-Bom Diggy Diggy
-London Thumakda
-Gallan Goodiyaan
-Nashe Si Chadh Gayi
-Sauda Khara Khara
-Tere Vaaste
-What Jhumka
-Badtameez Dil
-Kar Gayi Chull
-High Heels
-Lamberghini
 Abhi Toh Party Shuru Hui Hai
-Hulchul
-Sawan Mein Lag Gayi Aag
-Dheeme Dheeme
-Bijlee Bijlee
-Dil Chori
-Coca Cola Tu
-Punjabi Wedding Song
-Makhna
+Chittiyaan Kalaiyaan
+Ek Kunwara Phir Gaya Maara
+
+## Haryanvi | Baraat & ghar ki shaadi
+Haldi Lagegi Kangna Bandhega
+Mhare Bhabhi Aavegi 2
+Ladle Ka Byah
+Teri Aakhya Ka Yo Kajal
+
+## Special Band / Dhol / Naagin Dance | For the baraat band moment
+One Two Three Four
+Ainvayi Ainvayi
+
+## Current Punjabi | Diljit, Jassi Gill, Karan Aujla & more
+Patiala Peg
+Lak 28 Kudi Da
+5 Taara
+Proper Patola
+Laembadgini
+Vibe
+Pokito Pokito
+Lalkaara
+Mitran De Junction
+Hass Hass
+Koka
+Bapu Zimidar
+Att Karti
+Softly
+Players
+Jhanjar
+Chitte Suit Te
+Kaali Activa
 Morni Banke
-Jhoome Jo Pathaan
-Bhangra Ta Sajda
+Panjaban
+Casa Tupka
+Azul
+Shaadi Hone Wali Hai
+
+## Bhangra | Non-stop bhangra
+Punjabi Mashup
+3 Peg
+Dhol Jageero Da
+Panjaban

@@ -49,17 +49,14 @@ form.room input{flex:1 1 280px;min-height:52px;border-radius:14px;border:1.5px s
   <div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
     <h1>Thumka</h1>
-    <p>Pick the occasion and the music. Thumka builds the set from songs people actually dance to, starts each one at the hook, and brings the next one in on the beat. Change the occasion any time and the songs still to come update straight away.</p>
-    <h2 class="lbl" id="evLbl">What's the occasion?</h2>
-    <div class="events" id="events" role="group" aria-labelledby="evLbl"></div>
-    <h2 class="lbl" id="plLbl">Or play a ready-made playlist</h2>
+    <p>Pick a category and press Start. Thumka starts each song at the hook and brings the next one in on the beat. Switch category any time and the songs still to come change straight away.</p>
+    <h2 class="lbl" id="plLbl">Pick a category</h2>
     <div class="events" id="playlists" role="group" aria-labelledby="plLbl"></div>
-    <h2 class="lbl" id="langLbl">Which music?</h2>
-    <div class="chips" id="langs" role="group" aria-labelledby="langLbl"></div>
+    <div hidden><div id="events"></div><div id="langs"></div></div>
     <p class="vibe" id="startMsg" role="status" style="margin:12px 0 0"></p>
     <form class="room" id="roomForm">
       <label for="room" style="position:absolute;left:-9999px">Anything else about the crowd</label>
-      <input id="room" autocomplete="off" placeholder="Anything else? e.g. lots of aunties, more 90s, go hard (optional)">
+      <input id="room" autocomplete="off" hidden>
       <button type="submit" id="startBtn">Start the party</button>
     </form>
   </div>
@@ -194,197 +191,59 @@ const EVENTS=[
 
 // Fallback catalogue (the live list is fetched from catalogue.txt): title, artist, lang, energy, era, tags
 const FALLBACK=[
-["Kala Chashma", "Badshah, Neha Kakkar, Amar Arshi", "hi", 5, "10s", "sangeet baraat club birthday wedding diwali"],
-["Badtameez Dil", "Benny Dayal", "hi", 5, "10s", "sangeet club birthday reception newyear"],
-["London Thumakda", "Labh Janjua, Sonu Kakkar, Neha Kakkar", "hi", 4, "10s", "sangeet mehendi wedding bride haldi"],
-["Gallan Goodiyaan", "Yashita Sharma, Shankar Mahadevan", "hi", 4, "10s", "sangeet wedding anniversary reception"],
-["Nachde Ne Saare", "Jasleen Royal, Harshdeep Kaur", "hi", 4, "10s", "sangeet wedding mehendi"],
-["Kar Gayi Chull", "Badshah, Amaal Mallik", "hi", 5, "10s", "club birthday cocktail sangeet diwali"],
-["Abhi Toh Party Shuru Hui Hai", "Badshah, Aastha Gill", "hi", 5, "10s", "club birthday cocktail newyear"],
-["Sooraj Dooba Hain", "Arijit Singh, Aditi Singh Sharma", "hi", 4, "10s", "club cocktail birthday newyear"],
-["Saturday Saturday", "Indeep Bakshi, Badshah", "hi", 4, "10s", "club cocktail birthday"],
-["Aankh Marey", "Neha Kakkar, Mika Singh, Kumar Sanu", "hi", 5, "10s", "club sangeet retro birthday"],
-["Tamma Tamma Again", "Badshah, Bappi Lahiri, Anuradha Paudwal", "hi", 4, "10s", "retro club sangeet anniversary"],
-["Nagada Sang Dhol", "Shreya Ghoshal, Osman Mir", "hi", 5, "10s", "garba sangeet wedding diwali"],
-["Balam Pichkari", "Vishal Dadlani, Shalmali Kholgade", "hi", 4, "10s", "holi haldi"],
-["Ude Dil Befikre", "Benny Dayal", "hi", 4, "10s", "club cocktail"],
-["Desi Girl", "Shankar Mahadevan, Sunidhi Chauhan", "hi", 4, "00s", "sangeet retro club diwali"],
-["It's the Time to Disco", "Shaan, Vasundhara Das", "hi", 4, "00s", "retro club birthday"],
-["Ainvayi Ainvayi", "Salim Merchant, Sunidhi Chauhan", "hi", 4, "10s", "baraat sangeet wedding"],
-["Kajra Re", "Alisha Chinai, Shankar Mahadevan", "hi", 3, "00s", "retro sangeet anniversary"],
-["Chaiyya Chaiyya", "Sukhwinder Singh, Sapna Awasthi", "hi", 4, "90s", "retro anniversary"],
-["Jhoome Jo Pathaan", "Arijit Singh, Sukriti Kakar", "hi", 4, "20s", "club cocktail birthday reception"],
-["What Jhumka", "Arijit Singh, Jonita Gandhi", "hi", 4, "20s", "sangeet wedding anniversary bride engagement"],
-["Naacho Naacho", "Vishal Mishra, Rahul Sipligunj", "hi", 5, "20s", "sangeet club baraat"],
-["Dilbar", "Neha Kakkar, Dhvani Bhanushali", "hi", 4, "10s", "club cocktail"],
-["Mauja Hi Mauja", "Mika Singh", "hi", 5, "00s", "baraat retro bhangra sangeet"],
-["Mehendi Laga Ke Rakhna", "Lata Mangeshkar, Udit Narayan", "hi", 3, "90s", "mehendi sangeet retro"],
-["Mehndi Hai Rachne Wali", "Alka Yagnik", "hi", 3, "00s", "mehendi retro bride"],
-["Bole Chudiyan", "Kavita Krishnamurthy, Sonu Nigam, Alka Yagnik, Udit Narayan", "hi", 4, "00s", "sangeet mehendi retro anniversary diwali"],
-["Say Shava Shava", "Sunidhi Chauhan, Udit Narayan, Alka Yagnik", "hi", 4, "00s", "sangeet retro anniversary diwali"],
-["Mujhse Shaadi Karogi", "Sonu Nigam, Sunidhi Chauhan", "hi", 4, "00s", "sangeet couple engagement"],
-["Tareefan", "Badshah, Qaran", "hi", 4, "10s", "cocktail club"],
-["Bhangra Ta Sajda", "Neha Kakkar, Romy, Navraj Hans", "hi", 4, "10s", "sangeet mehendi"],
-["Dhoom Machale", "Sunidhi Chauhan", "hi", 4, "00s", "retro birthday club"],
-["Sheila Ki Jawani", "Sunidhi Chauhan, Vishal Dadlani", "hi", 4, "10s", "club cocktail"],
-["Chikni Chameli", "Shreya Ghoshal", "hi", 4, "10s", "club baraat"],
-["Munni Badnaam Hui", "Mamta Sharma, Aishwarya Nigam", "hi", 4, "10s", "baraat club"],
-["Lungi Dance", "Yo Yo Honey Singh", "hi", 5, "10s", "club birthday"],
-["Party All Night", "Yo Yo Honey Singh", "hi", 5, "10s", "club newyear birthday"],
-["Chaar Botal Vodka", "Yo Yo Honey Singh", "hi", 5, "10s", "club cocktail drinks"],
-["Mere Yaar Ki Shaadi Hai", "Udit Narayan, Alka Yagnik, Sonu Nigam", "hi", 4, "00s", "baraat wedding retro"],
-["Aaj Mere Yaar Ki Shaadi Hai", "Mohammed Rafi", "hi", 5, "70s", "baraat retro groom"],
-["Yeh Desh Hai Veer Jawanon Ka", "Mohammed Rafi, Balbir", "hi", 5, "50s", "baraat retro groom"],
-["Mann Dole Mera Tan Dole", "Lata Mangeshkar", "hi", 4, "50s", "baraat retro"],
-["Swag Se Swagat", "Vishal Dadlani, Neha Bhasin", "hi", 4, "10s", "baraat groom"],
-["Gal Ban Gayi", "Yo Yo Honey Singh, Neha Kakkar, Sukhwinder Singh", "hi", 5, "10s", "club sangeet birthday"],
-["Bom Diggy Diggy", "Zack Knight, Jasmin Walia", "hi", 4, "10s", "cocktail club"],
-["Coca Cola Tu", "Tony Kakkar, Neha Kakkar", "hi", 4, "10s", "club birthday"],
-["Ghungroo", "Arijit Singh, Shilpa Rao", "hi", 4, "10s", "club cocktail"],
-["Malhari", "Vishal Dadlani", "hi", 5, "10s", "baraat groom ganpati"],
-["Kudi Nu Nachne De", "Vishal Dadlani, Sachin-Jigar", "hi", 4, "10s", "club cocktail sangeet"],
-["Jugnu", "Badshah", "hi", 4, "20s", "club birthday cocktail"],
-["Aaj Ki Raat", "Madhubanti Bagchi, Divya Kumar", "hi", 4, "20s", "club cocktail"],
-["Banno Tera Swagger", "Brijesh Shandilya, Swati Sharma", "hi", 4, "10s", "haldi sangeet mehendi bride"],
-["Sajan Ji Ghar Aaye", "Kumar Sanu, Alka Yagnik, Kavita Krishnamurthy", "hi", 3, "90s", "wedding bride retro"],
-["Kesariya", "Arijit Singh", "hi", 2, "20s", "couple romantic engagement reception anniversary"],
-["Raataan Lambiyan", "Jubin Nautiyal, Asees Kaur", "hi", 3, "20s", "couple romantic engagement reception"],
-["Rangisari", "Kavita Seth, Kanishk Seth", "hi", 4, "20s", "sangeet couple engagement"],
-["Baar Baar Din Yeh Aaye", "Mohammed Rafi", "hi", 2, "60s", "birthday retro"],
-["Tujhe Dekha To", "Lata Mangeshkar, Kumar Sanu", "hi", 2, "90s", "anniversary couple romantic retro"],
-["Mere Sapno Ki Rani", "Kishore Kumar", "hi", 3, "70s", "anniversary retro"],
-["Ek Do Teen", "Alka Yagnik", "hi", 4, "80s", "retro anniversary diwali"],
-["Jumma Chumma De De", "Sudesh Bhosle, Kavita Krishnamurthy", "hi", 4, "90s", "retro anniversary"],
-["I Am a Disco Dancer", "Vijay Benedict", "hi", 4, "80s", "retro anniversary birthday"],
-["Om Shanti Om", "Sukhwinder Singh", "hi", 4, "00s", "retro club diwali"],
-["Hawa Hawai", "Kavita Krishnamurthy", "hi", 4, "80s", "retro anniversary"],
-["Rang Barse", "Amitabh Bachchan", "hi", 4, "80s", "holi retro"],
-["Holi Ke Din", "Kishore Kumar, Lata Mangeshkar", "hi", 3, "70s", "holi retro"],
-["Go Pagal", "Raftaar, Nindy Kaur", "hi", 5, "10s", "holi club"],
-["Do Me a Favour Let's Play Holi", "Anu Malik, Sunidhi Chauhan", "hi", 4, "00s", "holi"],
-["Chogada", "Darshan Raval, Asees Kaur", "hi", 4, "10s", "garba sangeet"],
-["Dholida", "Janhvi Shrimankar, Kirtidan Gadhvi", "hi", 4, "20s", "garba sangeet"],
-["Udi Udi Jaye", "Sukhwinder Singh, Bhoomi Trivedi", "hi", 4, "10s", "garba"],
-["Shubhaarambh", "Shruti Pathak, Divya Kumar", "hi", 3, "10s", "garba haldi"],
-["Maine Payal Hai Chhankai", "Falguni Pathak", "hi", 4, "90s", "garba retro"],
-["Rangtaari", "Yo Yo Honey Singh, Neha Kakkar", "hi", 4, "10s", "garba club"],
-["Deva Shree Ganesha", "Ajay Gogavale", "hi", 5, "10s", "ganpati"],
-["Morya Re", "Shankar Mahadevan", "hi", 4, "00s", "ganpati"],
-["Gajanana", "Sukhwinder Singh", "hi", 4, "10s", "ganpati"],
-["Deva Ho Deva", "Mohammed Rafi", "hi", 4, "70s", "ganpati retro"],
-["Bappa", "Vishal Dadlani", "hi", 5, "10s", "ganpati"],
-["Bum Bum Bole", "Shaan", "hi", 4, "00s", "kids birthday"],
-["Ta Ra Rum Pum", "Shaan, Mahalakshmi Iyer", "hi", 3, "00s", "kids birthday"],
-["Lakdi Ki Kaathi", "Gauri Bapat, Vanita Mishra", "hi", 2, "80s", "kids retro"],
-["Tunak Tunak Tun", "Daler Mehndi", "pa", 5, "90s", "retro bhangra baraat lohri"],
-["Bolo Ta Ra Ra", "Daler Mehndi", "pa", 5, "90s", "retro bhangra baraat"],
-["Mundian To Bach Ke", "Panjabi MC", "pa", 5, "90s", "retro bhangra club baraat"],
-["Ishq Tera Tadpave", "Sukhbir", "pa", 5, "90s", "baraat retro bhangra"],
-["Oh Ho Ho Ho", "Sukhbir", "pa", 5, "90s", "retro bhangra sangeet"],
-["Gud Naal Ishq Mitha", "Malkit Singh", "pa", 5, "90s", "retro bhangra baraat lohri"],
-["Jind Mahi", "Malkit Singh", "pa", 4, "90s", "retro bhangra mehendi"],
-["Lamberghini", "The Doorbeen, Ragini Tandan", "pa", 4, "10s", "sangeet wedding club"],
-["Proper Patola", "Diljit Dosanjh, Badshah", "pa", 4, "10s", "club cocktail"],
-["Lehanga", "Jass Manak", "pa", 4, "10s", "sangeet wedding mehendi"],
-["High Rated Gabru", "Guru Randhawa", "pa", 4, "10s", "club baraat groom"],
-["Patola", "Guru Randhawa, Bohemia", "pa", 4, "10s", "club cocktail"],
-["Suit Suit", "Guru Randhawa, Arjun", "pa", 4, "10s", "sangeet club"],
-["Lagdi Lahore Di", "Guru Randhawa", "pa", 4, "10s", "sangeet club"],
-["Morni Banke", "Guru Randhawa, Neha Kakkar", "pa", 4, "10s", "sangeet baraat wedding"],
-["Gal Mitthi Mitthi", "Tochi Raina", "pa", 4, "10s", "sangeet bhangra mehendi"],
-["Sauda Khara Khara", "Diljit Dosanjh, Sukhbir, Dhvani Bhanushali", "pa", 5, "10s", "sangeet baraat"],
-["Daru Badnaam", "Kamal Kahlon, Param Singh", "pa", 4, "10s", "club cocktail baraat drinks"],
-["Kaun Nachdi", "Guru Randhawa, Neeti Mohan", "pa", 4, "20s", "club sangeet"],
-["Naina", "Diljit Dosanjh, Badshah", "pa", 4, "20s", "club cocktail"],
-["Born to Shine", "Diljit Dosanjh", "pa", 4, "20s", "club cocktail groom"],
-["G.O.A.T.", "Diljit Dosanjh", "pa", 4, "20s", "club cocktail groom"],
-["Laembadgini", "Diljit Dosanjh", "pa", 4, "10s", "club sangeet"],
-["Lover", "Diljit Dosanjh", "pa", 3, "20s", "cocktail couple engagement"],
-["Hass Hass", "Diljit Dosanjh, Sia", "pa", 3, "20s", "cocktail couple"],
-["Brown Munde", "AP Dhillon, Gurinder Gill", "pa", 3, "20s", "cocktail club baraat groom"],
-["Excuses", "AP Dhillon", "pa", 3, "20s", "cocktail couple"],
-["Softly", "Karan Aujla", "pa", 3, "20s", "cocktail club"],
-["Tauba Tauba", "Karan Aujla", "pa", 4, "20s", "club cocktail sangeet birthday"],
-["Obsessed", "Riar Saab, Abhijay Sharma", "pa", 3, "20s", "cocktail couple"],
-["Heeriye", "Jasleen Royal, Arijit Singh", "pa", 3, "20s", "couple engagement reception"],
-["Laung Laachi", "Mannat Noor", "pa", 3, "10s", "mehendi couple folk"],
-["Laung Gawacha", "Punjabi folk", "pa", 3, "folk", "mehendi folk lohri"],
-["Kangna", "Dr Zeus, Shortie", "pa", 4, "00s", "club cocktail"],
-["Coka", "Sukh-E", "pa", 4, "10s", "club"],
-["Din Shagna Da", "Jasleen Royal", "pa", 2, "10s", "wedding bride"],
-["Sundar Mundriye", "Punjabi folk", "pa", 3, "folk", "lohri folk"],
-["Nai Jaana", "Neha Bhasin", "pa", 3, "10s", "sangeet mehendi folk bride"],
-["Lollypop Lagelu", "Pawan Singh", "bho", 5, "00s", "baraat club holi"],
-["Lagawelu Jab Lipistic", "Pawan Singh", "bho", 5, "10s", "baraat club"],
-["Raate Diya Butake", "Pawan Singh", "bho", 4, "10s", "baraat club"],
-["Rinkiya Ke Papa", "Manoj Tiwari", "bho", 4, "10s", "baraat holi"],
-["Thik Hai", "Khesari Lal Yadav", "bho", 4, "20s", "baraat club"],
-["Le Le Aayi Coca Cola", "Khesari Lal Yadav", "bho", 5, "20s", "baraat club"],
-["Kamariya Hila Rahi Hai", "Pawan Singh, Lauren Gottlieb", "bho", 4, "20s", "club baraat"],
-["Tani Sa Jeans Dhila Karu", "Pawan Singh", "bho", 4, "10s", "baraat"],
-["52 Gaj Ka Daman", "Renuka Panwar, Pranjal Dahiya", "har", 5, "20s", "baraat sangeet club"],
-["Nach Bindani DJ Pe", "Masoom Sharma, Renuka Panwar", "har", 5, "20s", "baraat sangeet bride"],
-["Teri Aakhya Ka Yo Kajal", "Sapna Choudhary", "har", 5, "10s", "baraat sangeet"],
-["Solid Body", "Sapna Choudhary", "har", 5, "10s", "baraat club"],
-["Badli Badli Laage", "Sapna Choudhary", "har", 4, "10s", "baraat"],
-["Matak Chalungi", "Sapna Choudhary", "har", 4, "10s", "baraat sangeet"],
-["Chatak Matak", "Renuka Panwar, Sapna Choudhary", "har", 4, "20s", "baraat sangeet"],
-["Bahu Kale Ki", "Ajay Hooda", "har", 4, "10s", "baraat"],
-["Tu Cheez Lajawab", "Raju Punjabi", "har", 4, "20s", "baraat sangeet"],
-["Gajban Pani Ne Chali", "Vishvajeet Choudhary", "har", 4, "10s", "baraat"],
-["Ghoomar", "Shreya Ghoshal, Swaroop Khan", "raj", 3, "10s", "sangeet mehendi bride folk"],
-["Nimbooda Nimbooda", "Kavita Krishnamurthy", "raj", 4, "90s", "mehendi sangeet retro folk"],
-["Morni Baga Ma Bole", "Lata Mangeshkar", "raj", 3, "90s", "sangeet mehendi retro folk"],
-["Kesariya Balam", "Rajasthani folk", "raj", 2, "folk", "wedding folk"],
-["Gorbandh", "Rajasthani folk", "raj", 4, "folk", "sangeet mehendi folk"],
-["Banna Re Baga Mein Jhula Ghalya", "Rajasthani folk", "raj", 4, "folk", "sangeet mehendi folk groom"],
-["Kaalyo Kood Padyo Mela Mein", "Rajasthani folk", "raj", 5, "folk", "baraat folk"],
-["Vaagyo Re Dhol", "Bhoomi Trivedi", "guj", 5, "10s", "garba sangeet"],
-["Moti Veraana", "Amit Trivedi, Osman Mir", "guj", 4, "10s", "garba"],
-["Gori Radha Ne Kalo Kaan", "Kirtidan Gadhvi", "guj", 4, "10s", "garba"],
-["Char Char Bangdi Vadi Gadi", "Kinjal Dave", "guj", 5, "10s", "garba baraat sangeet"],
-["Pankhida", "Falguni Pathak", "guj", 4, "90s", "garba retro"],
-["Zingaat", "Ajay-Atul", "mar", 5, "10s", "baraat ganpati haldi club"],
-["Aika Dajiba", "Vaishali Samant", "mar", 4, "00s", "haldi sangeet"],
-["Kombdi Palali", "Anand Shinde, Vaishali Samant", "mar", 5, "00s", "baraat haldi ganpati"],
-["Apsara Aali", "Bela Shende", "mar", 3, "10s", "sangeet"],
-["Navrai Majhi", "Sunidhi Chauhan, Swanand Kirkire", "mar", 4, "10s", "haldi sangeet bride"],
-["Wajle Ki Bara", "Bela Shende", "mar", 3, "10s", "sangeet"],
-["Chandra", "Shreya Ghoshal", "mar", 3, "20s", "sangeet"],
-["Oli Halad", "Sonali Sonawane", "mar", 3, "20s", "haldi"],
-["Ganraj Rangi Nachato", "Lata Mangeshkar", "mar", 3, "70s", "ganpati retro"],
-["Sukhkarta Dukhharta", "Lata Mangeshkar", "mar", 2, "70s", "ganpati"],
-["Lal Paharir Deshe Ja", "Bengali folk", "ben", 4, "folk", "folk sangeet"],
-["Rangabati", "Jitendra Haripal, Krishna Patel", "odi", 5, "70s", "folk sangeet retro"],
-["Arabic Kuthu", "Anirudh Ravichander, Jonita Gandhi", "tam", 5, "20s", "club cocktail"],
-["Vaathi Coming", "Anirudh Ravichander", "tam", 5, "20s", "club baraat"],
-["Rowdy Baby", "Dhanush, Dhee", "tam", 4, "10s", "club sangeet"],
-["Aaluma Doluma", "Anirudh Ravichander, Badshah", "tam", 5, "10s", "club"],
-["Kaavaalaa", "Shilpa Rao, Anirudh Ravichander", "tam", 4, "20s", "club cocktail"],
-["Appadi Podu", "KK, Anuradha Sriram", "tam", 5, "00s", "club retro"],
-["Why This Kolaveri Di", "Dhanush", "tam", 3, "10s", "club birthday"],
-["Naatu Naatu", "Rahul Sipligunj, Kaala Bhairava", "tel", 5, "20s", "sangeet club baraat"],
-["Oo Antava", "Indravathi Chauhan", "tel", 4, "20s", "club cocktail baraat"],
-["Butta Bomma", "Armaan Malik", "tel", 3, "20s", "couple sangeet"],
-["Ramuloo Ramulaa", "Anurag Kulkarni, Mangli", "tel", 5, "20s", "baraat sangeet"],
-["Saami Saami", "Mounika Yadav", "tel", 4, "20s", "sangeet"],
-["Srivalli", "Sid Sriram", "tel", 3, "20s", "couple"],
-["Ringa Ringa", "Priya Hemesh, Devi Sri Prasad", "tel", 5, "00s", "club"],
-["Kurchi Madathapetti", "Sahithi Chaganti, Sri Krishna", "tel", 5, "20s", "club baraat"],
-["Uptown Funk", "Mark Ronson, Bruno Mars", "eng", 5, "10s", "club birthday cocktail newyear"],
-["Party Rock Anthem", "LMFAO", "eng", 5, "10s", "club newyear birthday"],
-["Gangnam Style", "PSY", "eng", 5, "10s", "club birthday kids"],
-["Despacito", "Luis Fonsi, Daddy Yankee", "eng", 4, "10s", "club cocktail"],
-["Taki Taki", "DJ Snake, Selena Gomez, Ozuna, Cardi B", "eng", 5, "10s", "club cocktail"],
-["Lean On", "Major Lazer, DJ Snake, MØ", "eng", 4, "10s", "club cocktail"],
-["Levitating", "Dua Lipa", "eng", 4, "20s", "club cocktail birthday"],
-["Calm Down", "Rema, Selena Gomez", "eng", 3, "20s", "cocktail"],
-["Happy", "Pharrell Williams", "eng", 4, "10s", "birthday kids"],
-["Can't Stop the Feeling!", "Justin Timberlake", "eng", 4, "10s", "birthday kids"],
-["Birthday", "Katy Perry", "eng", 4, "10s", "birthday"],
-["Shape of You", "Ed Sheeran", "eng", 3, "10s", "cocktail"],
-["Perfect", "Ed Sheeran", "eng", 2, "10s", "couple romantic reception anniversary"],
-["Thinking Out Loud", "Ed Sheeran", "eng", 2, "10s", "couple romantic reception anniversary"]
+["Tunak Tunak Tun", "Daler Mehndi", "pa", 5, "90s", "oldpunjabi"],
+["Bolo Ta Ra Ra", "Daler Mehndi", "pa", 5, "90s", "oldpunjabi"],
+["Ho Jayegi Balle Balle", "Daler Mehndi", "pa", 5, "00s", "oldpunjabi"],
+["Na Na Na Na Na Re", "Daler Mehndi", "pa", 5, "90s", "oldpunjabi"],
+["Mitran Di Chhatri", "Babbu Maan", "pa", 4, "00s", "oldpunjabi"],
+["Mehfil Mitran Di", "Babbu Maan", "pa", 4, "00s", "oldpunjabi"],
+["Ishq Tera Tadpave", "Sukhbir", "pa", 5, "90s", "oldpunjabi"],
+["Gal Ban Gayi", "Sukhbir", "pa", 5, "90s", "oldpunjabi"],
+["Sauda Khara Khara", "Sukhbir", "pa", 5, "90s", "oldpunjabi"],
+["Oh Ho Ho Ho", "Sukhbir", "pa", 5, "90s", "oldpunjabi"],
+["Jine Mera Dil Luteya", "Jazzy B", "pa", 5, "00s", "oldpunjabi"],
+["Sona Sona", "Major Saab", "hi", 4, "90s", "oldpunjabi"],
+["Soni De Nakhre", "Labh Janjua", "pa", 5, "00s", "oldpunjabi"],
+["Dhol Jageero Da", "Panjabi MC", "pa", 5, "00s", "oldpunjabi bhangra"],
+["Dilliwaali Girlfriend", "Arijit Singh, Sunidhi Chauhan", "hi", 5, "10s", "bollywood"],
+["Mauja Hi Mauja", "Mika Singh", "hi", 5, "00s", "bollywood"],
+["Jee Karda", "Singh Is Kinng", "hi", 4, "00s", "bollywood"],
+["Main Nikla Gaddi Leke", "Udit Narayan", "hi", 5, "00s", "bollywood band"],
+["Angreji Beat", "Gippy Grewal, Yo Yo Honey Singh", "pa", 5, "10s", "bollywood"],
+["Abhi Toh Party Shuru Hui Hai", "Badshah, Aastha Gill", "hi", 5, "10s", "bollywood"],
+["Chittiyaan Kalaiyaan", "Kanika Kapoor, Meet Bros", "hi", 4, "10s", "bollywood"],
+["Ek Kunwara Phir Gaya Maara", "Masti", "hi", 4, "00s", "bollywood"],
+["Haldi Lagegi Kangna Bandhega", "Namkeen Chocolate", "har", 4, "20s", "haryanvi"],
+["Mhare Bhabhi Aavegi 2", "Rajesh Singhpuria", "har", 4, "20s", "haryanvi"],
+["Ladle Ka Byah", "Rajesh Singhpuria, Taniya Nagar, Saloni Neelam", "har", 4, "20s", "haryanvi"],
+["Teri Aakhya Ka Yo Kajal", "Sapna Choudhary", "har", 5, "10s", "haryanvi"],
+["One Two Three Four", "Chennai Express", "hi", 5, "10s", "band"],
+["Ainvayi Ainvayi", "Salim Merchant, Sunidhi Chauhan", "hi", 5, "10s", "band"],
+["Patiala Peg", "Diljit Dosanjh", "pa", 5, "10s", "currentpunjabi"],
+["Lak 28 Kudi Da", "Diljit Dosanjh, Yo Yo Honey Singh", "pa", 5, "10s", "currentpunjabi"],
+["5 Taara", "Diljit Dosanjh", "pa", 4, "10s", "currentpunjabi"],
+["Proper Patola", "Diljit Dosanjh, Badshah", "pa", 4, "10s", "currentpunjabi"],
+["Laembadgini", "Diljit Dosanjh", "pa", 4, "10s", "currentpunjabi"],
+["Vibe", "Diljit Dosanjh", "pa", 4, "20s", "currentpunjabi"],
+["Pokito Pokito", "Diljit Dosanjh", "pa", 4, "20s", "currentpunjabi"],
+["Lalkaara", "Diljit Dosanjh", "pa", 4, "20s", "currentpunjabi"],
+["Mitran De Junction", "Diljit Dosanjh", "pa", 4, "20s", "currentpunjabi"],
+["Hass Hass", "Diljit Dosanjh, Sia", "pa", 3, "20s", "currentpunjabi"],
+["Koka", "Diljit Dosanjh", "pa", 4, "20s", "currentpunjabi"],
+["Bapu Zimidar", "Jassi Gill", "pa", 4, "10s", "currentpunjabi"],
+["Att Karti", "Jassi Gill", "pa", 4, "10s", "currentpunjabi"],
+["Softly", "Karan Aujla", "pa", 3, "20s", "currentpunjabi"],
+["Players", "Karan Aujla, Badshah", "pa", 4, "20s", "currentpunjabi"],
+["Jhanjar", "Karan Aujla, Desi Crew", "pa", 4, "20s", "currentpunjabi"],
+["Chitte Suit Te", "Geeta Zaildar", "pa", 4, "10s", "currentpunjabi"],
+["Kaali Activa", "Rupinder Handa", "pa", 4, "10s", "currentpunjabi"],
+["Morni Banke", "Guru Randhawa, Neha Kakkar", "pa", 4, "10s", "currentpunjabi"],
+["Panjaban", "Panjabi MC", "pa", 5, "00s", "currentpunjabi bhangra"],
+["Casa Tupka", "Yo Yo Honey Singh", "pa", 5, "20s", "currentpunjabi"],
+["Azul", "Guru Randhawa", "pa", 4, "20s", "currentpunjabi"],
+["Shaadi Hone Wali Hai", "Abhinav S, Ishaan K", "hi", 4, "20s", "currentpunjabi"],
+["Punjabi Mashup", "DJ Hans", "pa", 5, "20s", "bhangra"],
+["3 Peg", "Sharry Mann", "pa", 4, "10s", "bhangra"]
 ];
 let PLAYLISTS=[];   // from playlists.txt: {id,n,d,songs:[titles]}
 function parsePlaylists(txt){
@@ -441,29 +300,28 @@ const bind=(id,k,lab,after)=>{const el=$(id);el.value=cfg[k];if(lab)$(lab).textC
 bind("segLen","seg","segV");bind("blend","blend");bind("nudge","nudge","nudgeV");bind("setLen","len","setV",()=>refresh());bind("apiKey","key");
 
 // ---------- Choices: occasion + languages + optional words ----------
-const prefs=Object.assign({ev:"wedding",langs:[],pl:""},store.get("thumka.prefs",{}));
+const prefs=Object.assign({ev:"wedding",langs:[],pl:""},store.get("thumka.prefs",{}));prefs.langs=[];
 const savePrefs=()=>store.set("thumka.prefs",prefs);
 const WORDS={retro:/retro|old|90s|80s|2000s|classic|nostalgi|throwback|aunties|uncles|parents/,club:/club|hard|banger|lit|crazy|dance floor|edm/,
  couple:/couple|romantic|slow|first dance/,bhangra:/bhangra|dhol|jatt/,folk:/folk|traditional|desi/,kids:/kids|children/};
 function getRoom(){
-  const ev=EVENTS.find(x=>x.id===prefs.ev)||EVENTS[0],w={...ev.w},t=$("room").value.toLowerCase();
+  const ev=EVENTS.find(x=>x.id===prefs.ev)||EVENTS[0],w={},t=$("room").value.toLowerCase();
   Object.keys(WORDS).forEach(k=>{if(WORDS[k].test(t))w[k]=(w[k]||0)+2});
   let e=ev.e;if(/go hard|max|crazy|full power/.test(t))e=5;if(/chill|slow|easy|mellow/.test(t))e=Math.max(2.5,e-1);
   const pl=PLAYLISTS.find(p=>p.id===prefs.pl)||null;
-  return{ev,pl,w,e,langs:new Set(prefs.langs),l:ev.l||{},strict:!!ev.strict,clean:["kids","ganpati","garba","anniversary","holi","lohri","mehendi","haldi"].includes(ev.id)};
+  return{ev,pl,w,e:4.5,langs:new Set(),l:{},strict:false,clean:false};
 }
 function renderPickers(){
   const plOn=PLAYLISTS.some(p=>p.id===prefs.pl);
   $("events").innerHTML=EVENTS.map(x=>`<button type="button" class="ghost" data-ev="${x.id}" aria-pressed="${!plOn&&x.id===prefs.ev}">${esc(x.n)}<small>${esc(x.d)}</small></button>`).join("");
-  $("plLbl").hidden=$("playlists").hidden=!PLAYLISTS.length;
-  $("playlists").innerHTML=PLAYLISTS.map(p=>`<button type="button" class="ghost" data-pl="${esc(p.id)}" aria-pressed="${p.id===prefs.pl}">${esc(p.n)}<small>${esc(p.songs.length)} songs${p.d?" · "+esc(p.d):""}</small></button>`).join("");
+  $("playlists").innerHTML=`<button type="button" class="ghost" data-pl="" aria-pressed="${!plOn}">All<small>${LIB.length} songs · everything, mixed</small></button>`+PLAYLISTS.map(p=>`<button type="button" class="ghost" data-pl="${esc(p.id)}" aria-pressed="${p.id===prefs.pl}">${esc(p.n)}<small>${esc(p.songs.length)} songs${p.d?" · "+esc(p.d):""}</small></button>`).join("");
   const counts={};LIB.forEach(s=>counts[s.lang]=(counts[s.lang]||0)+1);
   const langs=Object.keys(LANG).filter(k=>counts[k]);
   $("langs").innerHTML=`<button type="button" class="ghost" data-lang="" aria-pressed="${!prefs.langs.length}">All<span>${LIB.length}</span></button>`+
     langs.map(k=>`<button type="button" class="ghost" data-lang="${k}" aria-pressed="${prefs.langs.includes(k)}">${LANG[k]}<span>${counts[k]}</span></button>`).join("");
 }
 $("events").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;prefs.ev=b.dataset.ev;prefs.pl="";savePrefs();renderPickers();refresh()});
-$("playlists").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;prefs.pl=prefs.pl===b.dataset.pl?"":b.dataset.pl;savePrefs();renderPickers();refresh()});
+$("playlists").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;prefs.pl=b.dataset.pl;savePrefs();renderPickers();refresh()});
 $("langs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.lang;
   if(!k)prefs.langs=[];else prefs.langs=prefs.langs.includes(k)?prefs.langs.filter(x=>x!==k):[...prefs.langs,k];
   savePrefs();renderPickers();refresh()});
@@ -489,6 +347,7 @@ function buildSet(room,n,skip=new Set()){
     const byT=new Map(LIB.map(s=>[s.t.toLowerCase(),s]));
     return room.pl.songs.map(t=>byT.get(t.toLowerCase())).filter(s=>s&&!skip.has(s.t));
   }
+  n=Math.max(n,LIB.length);                      // "All" = every song in the catalogue
   const pool=LIB.filter(s=>(!room.langs.size||room.langs.has(s.lang))&&!skip.has(s.t)&&!(room.clean&&s.v.includes("drinks"))).map(s=>{
     const f=fit(s,room);let sc=f+Math.random()*1.5-Math.abs(s.e-room.e)*.7;
     if(synced(s))sc+=1;if(s.yt)sc+=.4;return{s,f,sc}});
@@ -500,7 +359,7 @@ function buildSet(room,n,skip=new Set()){
   const tempo=blk=>[...blk].sort((a,b)=>(normB(a.bpm)??999)-(normB(b.bpm)??999));
   return[...tempo(byE.slice(0,k1)),...tempo(byE.slice(k1,k2)),...tempo(byE.slice(k2))];
 }
-function describe(room){if(room.pl)return`Playlist: ${room.pl.n}`;const L=room.langs.size?[...room.langs].map(k=>LANG[k]).join(", "):"all languages";return`${room.ev.n} · ${L}`}
+function describe(room){if(room.pl)return room.pl.n;if(!$("room").value&&!prefs.langs.length)return"All songs";const L=room.langs.size?[...room.langs].map(k=>LANG[k]).join(", "):"all languages";return`${room.ev.n} · ${L}`}
 
 // ---------- Optional auto-find via YouTube Data API ----------
 async function resolve(s){
