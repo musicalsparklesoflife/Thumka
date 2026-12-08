@@ -49,7 +49,7 @@ form.room input{flex:1 1 280px;min-height:52px;border-radius:14px;border:1.5px s
   <div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
     <h1>Thumka</h1>
-    <p>Pick a category and press Start. Thumka starts each song at the hook and brings the next one in on the beat. Switch category any time and the songs still to come change straight away.</p>
+    <p>Pick a category and press Start. Thumka plays each song from the start (skipping any talking intro) and brings the next one in on the beat. Switch category any time and the songs still to come change straight away.</p>
     <h2 class="lbl" id="plLbl">Pick a category</h2>
     <div class="events" id="playlists" role="group" aria-labelledby="plLbl"></div>
     <div hidden><div id="events"></div><div id="langs"></div></div>
@@ -108,7 +108,7 @@ form.room input{flex:1 1 280px;min-height:52px;border-radius:14px;border:1.5px s
         <button id="playBtn" class="ghost" type="button">Pause</button>
         <button id="skipBtn" type="button">Mix on next bar</button>
         <button id="tapBtn" class="ghost" type="button" title="Tap on every beat, starting on a 1">Tap beat (start on the 1)</button>
-        <button id="hookBtn" class="ghost" type="button">Mark hook here</button>
+        <button id="hookBtn" class="ghost" type="button">Start songs here</button>
       </div>
       <div class="vibe" id="vibe" role="status"></div>
     </div>
@@ -150,7 +150,7 @@ footer{padding:24px 0 40px;color:var(--dim);font-size:13px}
     <p class="muted" id="libNote" role="status"></p>
     <p class="muted">The song list comes from <b>catalogue.txt</b>. The analyser fills in links, BPM, beat 1 and hooks automatically. Use the fields below only to correct a song in this browser.</p>
     <div class="chips" id="libTabs" style="margin:8px 0 12px"></div>
-    <table class="lib"><thead><tr><th>Song</th><th>YouTube link</th><th>BPM</th><th>Beat 1</th><th>Hook</th></tr></thead><tbody id="libBody"></tbody></table>
+    <table class="lib"><thead><tr><th>Song</th><th>YouTube link</th><th>BPM</th><th>Beat 1</th><th>Start</th></tr></thead><tbody id="libBody"></tbody></table>
     <div class="row">
       <button type="button" id="copyLib">Copy my corrections</button>
       <span class="muted" id="copyMsg" role="status"></span>
@@ -333,7 +333,7 @@ const barOf=s=>240/s.bpm;
 const snapUp=(s,t)=>{const b=barOf(s);return s.grid+Math.ceil((t-s.grid-1e-3)/b)*b};
 const normB=b=>{if(!b)return null;while(b<85)b*=2;while(b>170)b/=2;return b};
 function plan(s){
-  const hook=s.hook??45;
+  const hook=s.hook??0;
   if(!synced(s))return{start:hook,trig:hook+cfg.seg-4,blendSec:4,sync:false};
   const b=barOf(s),start=snapUp(s,hook),phr=Math.max(8,Math.round(cfg.seg/b/8)*8);
   const out=start+phr*b,blendBars=Math.min(cfg.blend,phr/2);
@@ -521,7 +521,7 @@ function renderLib(){
 <td><input data-i="${i}" data-f="yt" value="${esc(s.yt)}" placeholder="youtube.com/watch?v=…" aria-label="YouTube link for ${esc(s.t)}"></td>
 <td><input class="sm" data-i="${i}" data-f="bpm" inputmode="decimal" value="${s.bpm??""}" placeholder="BPM" aria-label="BPM for ${esc(s.t)}"></td>
 <td><input class="sm" data-i="${i}" data-f="grid" value="${fmt(s.grid,2)}" placeholder="0:00.00" aria-label="Beat 1 time for ${esc(s.t)}"></td>
-<td><input class="sm" data-i="${i}" data-f="hook" value="${fmt(s.hook)}" placeholder="0:45" aria-label="Hook time for ${esc(s.t)}"></td></tr>`).join("");
+<td><input class="sm" data-i="${i}" data-f="hook" value="${fmt(s.hook)}" placeholder="0:00" aria-label="Start time for ${esc(s.t)}"></td></tr>`).join("");
 }
 $("libTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;libTab=b.dataset.tab;renderLib()});
 $("libBody").addEventListener("change",e=>{const x=e.target,s=LIB[+x.dataset.i];if(!s)return;const f=x.dataset.f;
@@ -532,7 +532,7 @@ $("libBody").addEventListener("change",e=>{const x=e.target,s=LIB[+x.dataset.i];
 $("roomForm").addEventListener("submit",e=>{e.preventDefault();start()});
 $("skipBtn").addEventListener("click",()=>mixNow(false));
 $("playBtn").addEventListener("click",()=>{if(!cur)return;paused=!paused;paused?decks[live].pauseVideo():decks[live].playVideo();$("playBtn").textContent=paused?"Play":"Pause"});
-$("hookBtn").addEventListener("click",()=>{if(!cur)return;const s=cur.s;s.hook=Math.floor(decks[live].getCurrentTime());saveLib();renderLib();$("vibe").textContent=`Saved hook for ${s.t} at ${fmt(s.hook)}`});
+$("hookBtn").addEventListener("click",()=>{if(!cur)return;const s=cur.s;s.hook=Math.floor(decks[live].getCurrentTime());saveLib();renderLib();$("vibe").textContent=`${s.t} will now start at ${fmt(s.hook)}`});
 $("copyLib").addEventListener("click",async()=>{const txt=JSON.stringify(myEdits(),null,1);
   try{await navigator.clipboard.writeText(txt);$("copyMsg").textContent="Copied."}catch(_){$("importBox").value=txt;$("copyMsg").textContent="Copy it from the box below."}});
 $("importBtn").addEventListener("click",()=>{try{applyEdits(JSON.parse($("importBox").value));saveLib();renderLib();$("copyMsg").textContent="Imported."}catch(_){$("copyMsg").textContent="That doesn't look like corrections JSON."}});

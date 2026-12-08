@@ -117,7 +117,7 @@ def download_audio(video_id, folder):
 # no lyrics are stored or published.
 import re, urllib.parse, urllib.request
 
-LYRICS_VER = 2          # bump to make every song's lyrics hook be worked out again
+LYRICS_VER = 3          # bump to make every song's lyrics hook be worked out again
 UA = {"User-Agent": "Thumka party player (https://github.com/musicalsparklesoflife/thumka)"}
 
 
@@ -225,6 +225,31 @@ def lyrics_hook(song, vid):
         elif diff < -4:
             note = "lyrics, video is shorter than the track"
     return round(t + off, 1), note
+
+
+def song_start(song, vid):
+    """Seconds to skip at the start of the video: a dialogue/scene intro before the song.
+    Estimated as (video length - official audio track length) when the video is a bit longer."""
+    title = re.sub(r"\s*\(.*?\)", "", song["title"]).strip()
+    q = {"track_name": title}
+    first_artist = (song.get("artist") or "").split(",")[0].strip()
+    if first_artist and first_artist not in ("?", "-") and "folk" not in first_artist.lower():
+        q["artist_name"] = first_artist
+    try:
+        res = _get_json("https://lrclib.net/api/search?" + urllib.parse.urlencode(q))
+        if not res and "artist_name" in q:
+            res = _get_json("https://lrclib.net/api/search?" + urllib.parse.urlencode({"track_name": title}))
+    except Exception as e:
+        return None, f"lookup failed: {e}"
+    durs = [float(r["duration"]) for r in res or [] if r.get("duration")]
+    vdur = yt_duration(song, vid)
+    if not durs or not vdur:
+        return 0.0, "from the beginning (no track length to compare)"
+    track = min(durs, key=lambda d: abs(d - vdur))
+    extra = vdur - track
+    if 4 < extra < 75:
+        return round(extra, 1), f"skips {round(extra)}s intro (video {round(vdur)}s vs song {round(track)}s)"
+    return 0.0, "from the beginning"
 
 
 # ---------------------------------------------------------------- analysis
@@ -365,8 +390,7 @@ def main():
                         raise RuntimeError("link saved; YouTube blocked the audio download here, beats pending")
                     raise
                 res = analyse(path)
-            if old.get("hookSource", "").startswith("lyrics") and old.get("hook") is not None:
-                res["hook"] = old["hook"]                  # chorus from lyrics beats the audio guess
+            res.pop("hook", None)                          # songs play from the start; the start pass sets it
             entry.update(res)
             if res.get("confidence", 0) < 0.6:          # tempo wanders: play it, but fade instead of beat-mix
                 entry["bpm"] = entry["grid"] = None
@@ -392,17 +416,15 @@ def main():
                 continue
             if a.max_minutes and time.time() - t0 > a.max_minutes * 60:
                 break
-            h, note = lyrics_hook(song, e["yt"])
-            if not note.startswith("lyrics lookup failed"):   # network hiccup: try again next run
-                e["lyricsCheckedAt"], e["lyricsVer"] = time.strftime("%Y-%m-%d"), LYRICS_VER
-            if h is not None and song.get("hook") is None:   # a hook you set in catalogue.txt always wins
-                e["hook"], e["hookSource"] = h, note; found += 1
-            elif h is None:
-                e["hookNote"] = note
-                if str(e.get("hookSource", "")).startswith("lyrics"):
-                    e.pop("hookSource", None); e["hook"] = None     # drop an older, worse lyrics guess
-            print(f"♪ {t}: {('hook ' + str(h) + 's (' + note + ')') if h is not None else note}", flush=True)
-        print(f"lyrics: {found} hooks found this run")
+            h, note = song_start(song, e["yt"])
+            if h is None:                                     # network hiccup: try again next run
+                print(f"♪ {t}: {note}", flush=True); continue
+            e["lyricsCheckedAt"], e["lyricsVer"] = time.strftime("%Y-%m-%d"), LYRICS_VER
+            e.pop("hookNote", None)
+            if song.get("hook") is None:                      # a start time you set in catalogue.txt always wins
+                e["hook"], e["hookSource"] = h, "start: " + note; found += h > 0
+            print(f"♪ {t}: {note}", flush=True)
+        print(f"start points: {found} songs skip an intro this run")
     json.dump([lib[s["title"]] for s in songs if s["title"] in lib], open(LIBRARY, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     left = sum(1 for s in songs if not lib.get(s["title"], {}).get("analysedAt"))
     print(f"done · {len(songs) - left} analysed · {left} still to do{' (time limit reached, next run continues)' if stopped else ''} · {failures} failed this run")
