@@ -29,6 +29,7 @@ To add a song: add a line to `catalogue.txt`, then add its title under a categor
 - **Reorder:** use the ▲ ▼ buttons in "Tonight's set" to move songs still to come. **Save this order** keeps it for that category.
 - **Custom playlists:** "Custom playlists" → New custom playlist → name it and tick songs. It appears next to the categories.
 - **Search & add a song:** search your songs or YouTube (needs a YouTube API key in Mix settings), or paste a YouTube link. Then pick a language and any number of categories.
+- **Delete a song:** search for it in "Search & add a song" (or find it in the Song library) and tap Delete twice. It's removed from the song list and every category.
 - **For every device:** by default these changes are saved in that browser only. Add a GitHub fine-grained token (only this repo, Contents: Read and write) under Mix settings, and the site writes them into `catalogue.txt` and `playlists.txt` here. New songs then get their start time worked out automatically.
 
 ## Files

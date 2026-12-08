@@ -565,12 +565,13 @@ function renderLib(){
   $("libCount").textContent=`${LIB.length} songs · ${LIB.filter(s=>s.yt).length} linked · ${LIB.filter(synced).length} beat-mapped`;
   const counts={};LIB.forEach(s=>counts[s.lang]=(counts[s.lang]||0)+1);
   $("libTabs").innerHTML=`<button type="button" class="ghost" data-tab="" aria-pressed="${!libTab}">All</button>`+Object.keys(LANG).filter(k=>counts[k]).map(k=>`<button type="button" class="ghost" data-tab="${k}" aria-pressed="${libTab===k}">${LANG[k]}<span>${counts[k]}</span></button>`).join("");
-  $("libBody").innerHTML=LIB.map((s,i)=>[s,i]).filter(([s])=>!libTab||s.lang===libTab).map(([s,i])=>`<tr><td>${esc(s.t)}<br><span class="muted">${esc(s.a)} · ${esc(s.v.join(", "))}</span></td>
+  $("libBody").innerHTML=LIB.map((s,i)=>[s,i]).filter(([s])=>!libTab||s.lang===libTab).map(([s,i])=>`<tr><td>${esc(s.t)}<br><span class="muted">${esc(s.a)}</span><br><button type="button" class="ghost" data-delsong="${esc(s.t)}" style="min-height:34px;margin-top:4px;padding:0 12px;font-size:13px">Delete song</button></td>
 <td><input data-i="${i}" data-f="yt" value="${esc(s.yt)}" placeholder="youtube.com/watch?v=…" aria-label="YouTube link for ${esc(s.t)}"></td>
 <td><input class="sm" data-i="${i}" data-f="bpm" inputmode="decimal" value="${s.bpm??""}" placeholder="BPM" aria-label="BPM for ${esc(s.t)}"></td>
 <td><input class="sm" data-i="${i}" data-f="grid" value="${fmt(s.grid,2)}" placeholder="0:00.00" aria-label="Beat 1 time for ${esc(s.t)}"></td>
 <td><input class="sm" data-i="${i}" data-f="hook" value="${fmt(s.hook)}" placeholder="0:00" aria-label="Start time for ${esc(s.t)}"></td></tr>`).join("");
 }
+$("libBody").addEventListener("click",e=>{const b=e.target.closest("button[data-delsong]");if(b)askDelete(b,b.dataset.delsong,$("libNote"))});
 $("libTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;libTab=b.dataset.tab;renderLib()});
 $("libBody").addEventListener("change",e=>{const x=e.target,s=LIB[+x.dataset.i];if(!s)return;const f=x.dataset.f;
   if(f==="yt"){s.yt=ytId(x.value);x.value=s.yt}else if(f==="bpm"){s.bpm=num(x.value)}else{s[f]=parseT(x.value);x.value=fmt(s[f],f==="grid"?2:0)}
@@ -617,16 +618,19 @@ const orders=store.get("thumka.order",{});       // {playlistId:{t:[titles in yo
 const setOrder=(p,titles)=>{orders[p.id]={t:titles,base:[...(PLAYLISTS.find(x=>x.id===p.id)||p).songs]};store.set("thumka.order",orders)};
 const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const clean=t=>String(t||"").replace(/[|\r\n#]/g," ").replace(/\s+/g," ").trim();
+const deleted=new Set(store.get("thumka.deleted",[]));   // titles you deleted (hidden even before GitHub catches up)
 function mergeAdded(){
+  if(deleted.size)LIB=LIB.filter(s=>!deleted.has(s.t.toLowerCase()));
   const have=new Set(LIB.map(s=>s.t.toLowerCase()));
-  added.forEach(x=>{if(!have.has(x.t.toLowerCase())){LIB.push({t:x.t,a:x.a,lang:x.lang,e:4,era:"20s",v:["added"],yt:x.yt,hook:null,bpm:null,grid:null});have.add(x.t.toLowerCase())}});
+  added.forEach(x=>{if(!deleted.has(x.t.toLowerCase())&&!have.has(x.t.toLowerCase())){LIB.push({t:x.t,a:x.a,lang:x.lang,e:4,era:"20s",v:["added"],yt:x.yt,hook:null,bpm:null,grid:null});have.add(x.t.toLowerCase())}});
 }
 function allPlaylists(){
   const mine=new Set(customs.map(c=>c.n.toLowerCase()));    // your own copy wins over the shared one
   const repo=PLAYLISTS.filter(p=>!mine.has(p.n.toLowerCase())).map(p=>{const o=orders[p.id];if(!o||!Array.isArray(o.t))return p;
     // your order, plus any songs added to the shared list since you saved it
     const songs=[...o.t.filter(t=>LIB.some(s=>s.t===t)),...p.songs.filter(t=>!o.t.includes(t)&&!o.base.includes(t))];return{...p,songs}});
-  return[...repo,...customs.map(c=>({...c,d:"",mine:true}))];
+  const keep=p=>({...p,songs:p.songs.filter(t=>!deleted.has(t.toLowerCase()))});
+  return[...repo,...customs.map(c=>({...c,d:"",mine:true}))].map(keep);
 }
 // Move a song up/down in the set (only songs still to come)
 $("set").addEventListener("click",e=>{const b=e.target.closest("button[data-mv]");if(!b||b.disabled)return;
@@ -688,7 +692,7 @@ $("searchForm").addEventListener("submit",async e=>{e.preventDefault();
   const link=ytId(q);
   const local=LIB.filter(s=>(s.t+" "+s.a).toLowerCase().includes(q.toLowerCase())||(link&&s.yt===link));
   const rows=local.slice(0,5).map(s=>{const inCats=allPlaylists().filter(p=>p.songs.includes(s.t)).map(p=>p.n);
-    return`<li><span>${esc(s.t)}<br><span class="muted">${esc(s.a)} · already in your songs${inCats.length?" · "+esc(inCats.join(", ")):""}</span></span><button type="button" class="ghost" data-cats="${esc(s.t)}">Categories</button></li>`});
+    return`<li><span>${esc(s.t)}<br><span class="muted">${esc(s.a)} · already in your songs${inCats.length?" · "+esc(inCats.join(", ")):""}</span></span><span class="row" style="margin:0;gap:6px"><button type="button" class="ghost" data-cats="${esc(s.t)}">Categories</button><button type="button" class="ghost" data-delsong="${esc(s.t)}">Delete</button></span></li>`});
   if(link&&!local.length){rows.push(`<li><span>YouTube video ${esc(link)}<br><span class="muted">From the link you pasted</span></span><button type="button" data-yt="${esc(link)}" data-title="" data-artist="">Add</button></li>`)}
   $("results").innerHTML=rows.join("");
   if(link){$("searchMsg").textContent=local.length?"That video is already in your songs.":"";return}
@@ -703,6 +707,7 @@ $("searchForm").addEventListener("submit",async e=>{e.preventDefault();
 });
 function catBoxes(checked=[]){return allPlaylists().map(p=>`<label><input type="checkbox" value="${esc(p.id)}" ${checked.includes(p.id)?"checked":""}>${esc(p.n)}</label>`).join("")}
 $("results").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.delsong){askDelete(b,b.dataset.delsong,$("addMsg"));return}
   if(b.dataset.yt){pending={yt:b.dataset.yt,editing:null};$("addTitle").value=b.dataset.title;$("addArtist").value=b.dataset.artist.replace(/ ?(- ?Topic|VEVO|Official)$/i,"");
     $("addVid").innerHTML=`Video: <a href="https://www.youtube.com/watch?v=${esc(b.dataset.yt)}" target="_blank" rel="noopener">youtube.com/watch?v=${esc(b.dataset.yt)}</a>`;
     $("addLang").value="pa";$("addCats").innerHTML=catBoxes(prefs.pl?[prefs.pl]:[]);$("addForm").hidden=false;$("addTitle").focus()}
@@ -715,9 +720,9 @@ $("addForm").addEventListener("submit",async e=>{e.preventDefault();if(!pending)
   const title=clean($("addTitle").value),artist=clean($("addArtist").value)||"?",lang=$("addLang").value;
   if(!title){$("addMsg").textContent="Give the song a title.";return}
   const isNew=!pending.editing;
-  if(isNew&&LIB.some(s=>s.t.toLowerCase()===title.toLowerCase())){$("addMsg").textContent="A song with that title is already in your list. Change the title a little (e.g. add the singer).";return}
+  if(isNew&&LIB.some(s=>s.t.toLowerCase()===title.toLowerCase()&&!deleted.has(title.toLowerCase()))){$("addMsg").textContent="A song with that title is already in your list. Change the title a little (e.g. add the singer).";return}
   const picked=[...$("addCats").querySelectorAll("input:checked")].map(i=>i.value),PLS=allPlaylists();
-  if(isNew){added.push({t:title,a:artist,lang,yt:pending.yt});store.set("thumka.added",added);mergeAdded()}
+  if(isNew){deleted.delete(title.toLowerCase());store.set("thumka.deleted",[...deleted]);added.push({t:title,a:artist,lang,yt:pending.yt});store.set("thumka.added",added);mergeAdded()}
   const t=pending.editing||title;
   PLS.forEach(p=>{const want=picked.includes(p.id),has=p.songs.includes(t);if(want===has)return;
     const c=customs.find(x=>x.id===p.id);
@@ -735,6 +740,31 @@ $("addForm").addEventListener("submit",async e=>{e.preventDefault();if(!pending)
     $("addMsg").innerHTML=`<span class="ok">${esc(t)} saved for every device.</span> Its start time is worked out within a few minutes.`;
   }catch(err){$("addMsg").textContent=`${t} is saved on this device, but saving to GitHub failed: ${err.message}`}
 });
+
+// ---------- Delete a song: from the song list and from every category ----------
+function askDelete(btn,title,msgEl){
+  if(btn.dataset.sure!=="1"){btn.dataset.sure="1";btn.textContent="Tap again to delete";setTimeout(()=>{if(btn.isConnected){btn.dataset.sure="";btn.textContent=btn.closest("#libBody")?"Delete song":"Delete"}},4000);return}
+  deleteSong(title,msgEl);
+}
+async function deleteSong(title,msgEl){
+  const lc=title.toLowerCase();
+  if(cur&&cur.s.t===title){msgEl.textContent="That song is playing right now. Skip to the next song first, then delete it.";return}
+  deleted.add(lc);store.set("thumka.deleted",[...deleted]);
+  const i=added.findIndex(x=>x.t.toLowerCase()===lc);if(i>=0){added.splice(i,1);store.set("thumka.added",added)}
+  customs.forEach(c=>c.songs=c.songs.filter(t=>t.toLowerCase()!==lc));store.set("thumka.custom",customs);
+  Object.values(orders).forEach(o=>{if(o&&o.t)o.t=o.t.filter(t=>t.toLowerCase()!==lc)});store.set("thumka.order",orders);
+  LIB=LIB.filter(s=>s.t.toLowerCase()!==lc);
+  const j=set.findIndex((s,k)=>k>idx&&s.t.toLowerCase()===lc);
+  if(j>=0){set.splice(j,1);if(cur&&j===idx+1)cue(idx+1)}
+  $("results").innerHTML="";$("addForm").hidden=true;renderPickers();renderLib();renderCustoms();keepScroll=true;renderSet();
+  msgEl.innerHTML=`<span class="ok">Deleted ${esc(title)}.</span> `+(gh.on()?"Removing it for every device…":"Removed on this device. Connect GitHub in Mix settings to remove it for every device.");
+  if(!gh.on())return;
+  try{
+    await gh.edit("catalogue.txt",t=>t.split("\n").filter(l=>!(l.split("|").length>=6&&!l.trim().startsWith("#")&&l.split("|")[1].trim().toLowerCase()===lc)).join("\n"),`Delete ${title}`);
+    await gh.edit("playlists.txt",t=>t.split("\n").filter(l=>l.trim().toLowerCase()!==lc||l.startsWith("#")).join("\n"),`Remove ${title} from all categories`);
+    msgEl.innerHTML=`<span class="ok">Deleted ${esc(title)} for every device</span>, from the song list and every category.`;
+  }catch(err){msgEl.textContent=`Deleted on this device, but removing it from GitHub failed: ${err.message}`}
+}
 
 // ---------- Custom playlists ----------
 let editingId=null,picks=[];
