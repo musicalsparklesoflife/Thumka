@@ -105,10 +105,11 @@ form.room input{flex:1 1 280px;min-height:52px;border-radius:14px;border:1.5px s
       </div>
       <div class="bars" id="bars" aria-label="Bars left in this song"></div>
       <div class="ctrl">
-        <button id="playBtn" class="ghost" type="button">Pause</button>
-        <button id="skipBtn" type="button">Mix on next bar</button>
-        <button id="tapBtn" class="ghost" type="button" title="Tap on every beat, starting on a 1">Tap beat (start on the 1)</button>
-        <button id="hookBtn" class="ghost" type="button">Start songs here</button>
+        <button id="prevBtn" class="ghost" type="button">Previous</button>
+        <button id="playBtn" type="button">Play</button>
+        <button id="pauseBtn" class="ghost" type="button">Pause</button>
+        <button id="stopBtn" class="ghost" type="button">Stop</button>
+        <button id="nextBtn" class="ghost" type="button">Next</button>
       </div>
       <div class="vibe" id="vibe" role="status"></div>
     </div>
@@ -373,7 +374,7 @@ async function resolve(s){
 // ---------- Two decks ----------
 // Deck "live" plays. The other deck is cued: loaded, buffered, paused on the next song's downbeat.
 // At the trigger time the cued deck starts, so its downbeat lands on the outgoing song's bar line.
-let played=new Set(),ready=0,decks=[],live=0,set=[],idx=-1,cur=null,nxt=null,paused=false,fading=false,armed=false;
+let fadeId=0,played=new Set(),ready=0,decks=[],live=0,set=[],idx=-1,cur=null,nxt=null,paused=false,fading=false,armed=false;
 // YouTube refuses to play (Error 153) unless the page has a real web address it can identify.
 // So the players are our own iframes with an explicit referrer policy and origin, and a page opened
 // as a local file / inside a file-viewer app gets a clear message instead of a broken player.
@@ -435,7 +436,7 @@ setInterval(()=>{
 function fire(beat){
   if(fading||!nxt)return;
   if(nxt.state!=="ready"&&beat)return;
-  fading=true;const out=live,inn=nxt.deck,o=decks[out],I=decks[inn];
+  fading=true;const my=++fadeId,out=live,inn=nxt.deck,o=decks[out],I=decks[inn];
   const blend=beat?cur.p.blendSec:4,trigAt=cur.p.trig,inStart=nxt.p.start;
   if(nxt.state!=="ready")I.seekTo(inStart,true);
   I.unMute();I.setVolume(0);I.playVideo();
@@ -447,6 +448,7 @@ function fire(beat){
   },Math.min(400,blend*250));
   const t0=performance.now();
   (function ramp(){
+    if(my!==fadeId)return;                          // cancelled by Stop / Next / Previous
     const p=Math.min(1,(performance.now()-t0)/(blend*1000));
     I.setVolume(Math.round(100*Math.sin(p*Math.PI/2)));o.setVolume(Math.round(100*Math.cos(p*Math.PI/2)));
     if(p>.5)show(inn);
@@ -469,7 +471,7 @@ async function start(){
   const room=getRoom();played=new Set();set=buildSet(room,cfg.len);
   $("idle").style.display="none";
   if(!set.some(s=>s.yt)&&!cfg.key){say("No songs have YouTube links yet. Run the analyser (see README) or add an API key in Mix settings.");renderSet();return}
-  decks.forEach(d=>d.stopVideo());paused=false;fading=false;nxt=null;$("playBtn").textContent="Pause";
+  fadeId++;decks.forEach(d=>d.stopVideo());paused=false;fading=false;nxt=null;
   live=0;let j=0;while(j<set.length&&!(await resolve(set[j])))j++;
   if(j>=set.length)return;
   const s=set[j],p=plan(s);cur={s,p,j};idx=j;played.add(s.t);
@@ -478,19 +480,6 @@ async function start(){
   renderNow();renderSet();cue(j+1);
 }
 
-// ---------- Tap tempo (manual correction): least-squares line through tap times ----------
-let taps=[],tapTimer=null;
-$("tapBtn").addEventListener("click",()=>{
-  if(!cur)return;const t=decks[live].getCurrentTime();taps.push(t);clearTimeout(tapTimer);
-  tapTimer=setTimeout(()=>{taps=[];$("tapBtn").textContent="Tap beat (start on the 1)"},2500);
-  $("tapBtn").textContent=`Tapped ${taps.length}${taps.length<8?" · keep going":" · saved"}`;
-  if(taps.length>=8){
-    const n=taps.length,mx=(n-1)/2,my=taps.reduce((a,b)=>a+b)/n;let sxy=0,sxx=0;
-    taps.forEach((y,i)=>{sxy+=(i-mx)*(y-my);sxx+=(i-mx)**2});
-    const beat=sxy/sxx,bpm=Math.round(600/beat)/10,grid=+(my-beat*mx).toFixed(3);
-    if(bpm>50&&bpm<220){cur.s.bpm=bpm;cur.s.grid=grid;saveLib();renderLib();renderNow();$("vibe").textContent=`${cur.s.t}: ${bpm} BPM, beat 1 at ${fmt(grid,2)}`}
-  }
-});
 
 // ---------- Rendering ----------
 function renderBeat(t){
@@ -528,11 +517,42 @@ $("libBody").addEventListener("change",e=>{const x=e.target,s=LIB[+x.dataset.i];
   if(f==="yt"){s.yt=ytId(x.value);x.value=s.yt}else if(f==="bpm"){s.bpm=num(x.value)}else{s[f]=parseT(x.value);x.value=fmt(s[f],f==="grid"?2:0)}
   saveLib()});
 
+// ---------- Transport: Previous / Play / Pause / Stop / Next ----------
+async function jump(j,dir=1){                       // switch straight to song j of the set
+  if(!decks[0]||!set.length)return;
+  while(j>=0&&j<set.length&&!(await resolve(set[j])))j+=dir;
+  if(j<0||j>=set.length)return;
+  fadeId++;fading=false;armed=false;nxt=null;
+  decks.forEach(d=>d.stopVideo&&d.stopVideo());
+  live=0;const s=set[j],p=plan(s);cur={s,p,j};idx=j;played.add(s.t);paused=false;
+  $("idle").style.display="none";
+  decks[0].unMute();decks[0].setVolume(100);decks[0].loadVideoById({videoId:ytId(s.yt),startSeconds:p.start});show(0);
+  say("");renderNow();renderSet();cue(j+1);
+}
+$("playBtn").addEventListener("click",()=>{
+  if(!cur){start();return}
+  if(paused){decks[live].playVideo();paused=false;say("")}
+});
+$("pauseBtn").addEventListener("click",()=>{if(!cur||paused)return;decks[live].pauseVideo();paused=true;say("Paused")});
+$("stopBtn").addEventListener("click",()=>{
+  if(!cur)return;fadeId++;fading=false;armed=false;nxt=null;
+  decks.forEach(d=>d.stopVideo&&d.stopVideo());
+  cur=null;idx=-1;paused=false;$("idle").style.display="";$("bars").innerHTML="";$("pulse").className="pulse";$("pulse").textContent="–";
+  renderNow();renderSet();say("Stopped. Press Play to start again.");
+});
+$("nextBtn").addEventListener("click",()=>{
+  if(!cur)return;
+  if(nxt&&nxt.state==="ready"&&!fading){cur.p.trig=decks[live].getCurrentTime();fire(false);return}   // smooth fade if the next song is ready
+  jump(idx+1);
+});
+$("prevBtn").addEventListener("click",()=>{
+  if(!cur)return;
+  const t=decks[live].getCurrentTime?decks[live].getCurrentTime():0;
+  if(t-cur.p.start>5)jump(idx);else jump(idx-1,-1);   // like any music player: restart, or go back if just started
+});
+
 // ---------- Controls ----------
 $("roomForm").addEventListener("submit",e=>{e.preventDefault();start()});
-$("skipBtn").addEventListener("click",()=>mixNow(false));
-$("playBtn").addEventListener("click",()=>{if(!cur)return;paused=!paused;paused?decks[live].pauseVideo():decks[live].playVideo();$("playBtn").textContent=paused?"Play":"Pause"});
-$("hookBtn").addEventListener("click",()=>{if(!cur)return;const s=cur.s;s.hook=Math.floor(decks[live].getCurrentTime());saveLib();renderLib();$("vibe").textContent=`${s.t} will now start at ${fmt(s.hook)}`});
 $("copyLib").addEventListener("click",async()=>{const txt=JSON.stringify(myEdits(),null,1);
   try{await navigator.clipboard.writeText(txt);$("copyMsg").textContent="Copied."}catch(_){$("importBox").value=txt;$("copyMsg").textContent="Copy it from the box below."}});
 $("importBtn").addEventListener("click",()=>{try{applyEdits(JSON.parse($("importBox").value));saveLib();renderLib();$("copyMsg").textContent="Imported."}catch(_){$("copyMsg").textContent="That doesn't look like corrections JSON."}});
