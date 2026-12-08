@@ -10,10 +10,10 @@
   ],
   "yt": "92ydUdqWE1g",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
-  "lyricsCheckedAt": "2026-12-07",
-  "hook": 29.6,
-  "hookSource": "lyrics",
-  "lyricsVer": 2
+  "lyricsCheckedAt": "2026-12-08",
+  "hook": 0.0,
+  "hookSource": "start: from the beginning",
+  "lyricsVer": 3
  },
  {
   "lang": "pa",
@@ -26,10 +26,10 @@
   ],
   "yt": "h6Ze5Hqa1wA",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
-  "lyricsCheckedAt": "2026-12-07",
-  "hook": 42.8,
-  "hookSource": "lyrics",
-  "lyricsVer": 2
+  "lyricsCheckedAt": "2026-12-08",
+  "hook": 0.0,
+  "hookSource": "start: from the beginning",
+  "lyricsVer": 3
  },
  {
   "lang": "pa",
@@ -43,9 +43,9 @@
   "yt": "KTE6S-Pmhpw",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 26.0,
-  "hookSource": "lyrics"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning"
  },
  {
   "lang": "pa",
@@ -59,9 +59,9 @@
   "yt": "vDolreuYdhA",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 48.5,
-  "hookSource": "lyrics, video length differs a lot"
+  "lyricsVer": 3,
+  "hook": 38.0,
+  "hookSource": "start: skips 38s intro (video 342s vs song 304s)"
  },
  {
   "lang": "pa",
@@ -75,8 +75,9 @@
   "yt": "IifPaKjkMAc",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hookNote": "no synced lyrics found"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning"
  },
  {
   "lang": "pa",
@@ -90,8 +91,9 @@
   "yt": "0AJ0KuC8dCE",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hookNote": "no synced lyrics found"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning (no track length to compare)"
  },
  {
   "lang": "pa",
@@ -105,9 +107,9 @@
   "yt": "AQ3mj1inalQ",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 60.0,
-  "hookSource": "lyrics, video is shorter than the track"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning"
  },
  {
   "lang": "pa",
@@ -121,9 +123,9 @@
   "yt": "DK3cG2xyE1o",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 97.8,
-  "hookSource": "lyrics, shifted for video intro"
+  "lyricsVer": 3,
+  "hook": 36.0,
+  "hookSource": "start: skips 36s intro (video 257s vs song 221s)"
  },
  {
   "lang": "pa",
@@ -136,10 +138,10 @@
   ],
   "yt": "-99Z8E1pOrs",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
-  "lyricsCheckedAt": "2026-12-07",
-  "hook": 33.5,
-  "hookSource": "lyrics, video is shorter than the track",
-  "lyricsVer": 2
+  "lyricsCheckedAt": "2026-12-08",
+  "hook": 0.0,
+  "hookSource": "start: from the beginning",
+  "lyricsVer": 3
  },
  {
   "lang": "pa",
@@ -153,8 +155,9 @@
   "yt": "f2LOjT6zRCM",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hookNote": "no synced lyrics found"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning (no track length to compare)"
  },
  {
   "lang": "hi",
@@ -168,9 +171,9 @@
   "yt": "wBo2-e8Dnsg",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 32.6,
-  "hookSource": "lyrics"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning"
  },
  {
   "lang": "pa",
@@ -184,9 +187,9 @@
   "yt": "Roq1eMYq1NQ",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 22.3,
-  "hookSource": "lyrics, video is shorter than the track"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning"
  },
  {
   "lang": "pa",
@@ -201,9 +204,9 @@
   "yt": "JwSB9gbA2fw",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 49.9,
-  "hookSource": "lyrics, shifted for video intro"
+  "lyricsVer": 3,
+  "hook": 24.0,
+  "hookSource": "start: skips 24s intro (video 198s vs song 174s)"
  },
  {
   "lang": "hi",
@@ -217,9 +220,9 @@
   "yt": "1cDoRqPnCXU",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 13.3,
-  "hookSource": "lyrics"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning"
  },
  {
   "lang": "hi",
@@ -232,10 +235,10 @@
   ],
   "yt": "PaDaoNnOQaM",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
-  "lyricsCheckedAt": "2026-12-07",
-  "hook": 28.0,
-  "hookSource": "lyrics, video is shorter than the track",
-  "lyricsVer": 2
+  "lyricsCheckedAt": "2026-12-08",
+  "hook": 0.0,
+  "hookSource": "start: from the beginning",
+  "lyricsVer": 3
  },
  {
   "lang": "hi",
@@ -249,9 +252,9 @@
   "yt": "zvIb38w42hs",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 26.6,
-  "hookSource": "lyrics, video is shorter than the track"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning"
  },
  {
   "lang": "hi",
@@ -266,9 +269,9 @@
   "yt": "IJNR_UVLDhs",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 23.4,
-  "hookSource": "lyrics"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning"
  },
  {
   "lang": "pa",
@@ -281,10 +284,10 @@
   ],
   "yt": "YEf_hnXBbyI",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
-  "lyricsCheckedAt": "2026-12-07",
+  "lyricsCheckedAt": "2026-12-08",
   "hook": 108.0,
   "hookSource": "lyrics, video is shorter than the track",
-  "lyricsVer": 2
+  "lyricsVer": 3
  },
  {
   "lang": "hi",
@@ -297,10 +300,10 @@
   ],
   "yt": "8LZgzAZ2lpQ",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
-  "lyricsCheckedAt": "2026-12-07",
-  "hook": 63.6,
-  "hookSource": "lyrics, shifted for video intro",
-  "lyricsVer": 2
+  "lyricsCheckedAt": "2026-12-08",
+  "hook": 10.0,
+  "hookSource": "start: skips 10s intro (video 190s vs song 180s)",
+  "lyricsVer": 3
  },
  {
   "lang": "hi",
@@ -314,9 +317,9 @@
   "yt": "zpsVpnvFfZQ",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 18.2,
-  "hookSource": "lyrics, video is shorter than the track"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning"
  },
  {
   "lang": "hi",
@@ -330,8 +333,9 @@
   "yt": "lXfVRzewCFY",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hookNote": "no synced lyrics found"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning (no track length to compare)"
  },
  {
   "lang": "har",
@@ -345,8 +349,9 @@
   "yt": "EqjPUFMMg3Q",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hookNote": "no synced lyrics found"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning (no track length to compare)"
  },
  {
   "lang": "har",
@@ -360,8 +365,9 @@
   "yt": "eXEqGzczqX4",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hookNote": "no synced lyrics found"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning (no track length to compare)"
  },
  {
   "lang": "har",
@@ -374,9 +380,10 @@
   ],
   "yt": "x_jyoD8RWSI",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
-  "lyricsCheckedAt": "2026-12-07",
-  "hookNote": "no synced lyrics found",
-  "lyricsVer": 2
+  "lyricsCheckedAt": "2026-12-08",
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning (no track length to compare)"
  },
  {
   "lang": "har",
@@ -389,10 +396,10 @@
   ],
   "yt": "GftlBD-Apu8",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
-  "lyricsCheckedAt": "2026-12-07",
-  "hook": 82.9,
-  "hookSource": "lyrics, shifted for video intro",
-  "lyricsVer": 2
+  "lyricsCheckedAt": "2026-12-08",
+  "hook": 7.0,
+  "hookSource": "start: skips 7s intro (video 270s vs song 263s)",
+  "lyricsVer": 3
  },
  {
   "lang": "hi",
@@ -406,9 +413,9 @@
   "yt": "W9mrvDWUR9g",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 90.7,
-  "hookSource": "lyrics, shifted for video intro"
+  "lyricsVer": 3,
+  "hook": 24.0,
+  "hookSource": "start: skips 24s intro (video 232s vs song 208s)"
  },
  {
   "lang": "hi",
@@ -421,10 +428,10 @@
   ],
   "yt": "pElk1ShPrcE",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
-  "lyricsCheckedAt": "2026-12-07",
-  "hook": 55.5,
-  "hookSource": "lyrics",
-  "lyricsVer": 2
+  "lyricsCheckedAt": "2026-12-08",
+  "hook": 0.0,
+  "hookSource": "start: from the beginning",
+  "lyricsVer": 3
  },
  {
   "lang": "pa",
@@ -438,9 +445,9 @@
   "yt": "slUoxZedJwE",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 88.6,
-  "hookSource": "lyrics"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning"
  },
  {
   "lang": "pa",
@@ -454,9 +461,9 @@
   "yt": "LVxcksTBKvM",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 25.2,
-  "hookSource": "lyrics, video is shorter than the track"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning"
  },
  {
   "lang": "pa",
@@ -470,9 +477,9 @@
   "yt": "oK8I_eg-p_8",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 31.2,
-  "hookSource": "lyrics"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning"
  },
  {
   "lang": "pa",
@@ -485,10 +492,10 @@
   ],
   "yt": "GVhmynWOPoM",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
-  "lyricsCheckedAt": "2026-12-07",
-  "hook": 20.3,
-  "hookSource": "lyrics",
-  "lyricsVer": 2
+  "lyricsCheckedAt": "2026-12-08",
+  "hook": 0.0,
+  "hookSource": "start: from the beginning",
+  "lyricsVer": 3
  },
  {
   "lang": "pa",
@@ -501,10 +508,10 @@
   ],
   "yt": "15Sjjl_24x0",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
-  "lyricsCheckedAt": "2026-12-07",
-  "hook": 31.3,
-  "hookSource": "lyrics",
-  "lyricsVer": 2
+  "lyricsCheckedAt": "2026-12-08",
+  "hook": 0.0,
+  "hookSource": "start: from the beginning",
+  "lyricsVer": 3
  },
  {
   "lang": "pa",
@@ -518,9 +525,9 @@
   "yt": "fyBzPE6w6-k",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 39.2,
-  "hookSource": "lyrics, shifted for video intro"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning"
  },
  {
   "lang": "pa",
@@ -534,8 +541,9 @@
   "yt": "XO1h5G6xytU",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hookNote": "no synced lyrics found"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning (no track length to compare)"
  },
  {
   "lang": "pa",
@@ -549,9 +557,9 @@
   "yt": "-mgGnx1p3b8",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 34.3,
-  "hookSource": "lyrics"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning"
  },
  {
   "lang": "pa",
@@ -565,8 +573,9 @@
   "yt": "nyxlL-uCt4g",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hookNote": "no synced lyrics found"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning (no track length to compare)"
  },
  {
   "lang": "pa",
@@ -579,10 +588,10 @@
   ],
   "yt": "jADTdg-o8i0",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
-  "lyricsCheckedAt": "2026-12-07",
-  "hook": 0.3,
-  "hookSource": "lyrics",
-  "lyricsVer": 2
+  "lyricsCheckedAt": "2026-12-08",
+  "hook": 0.0,
+  "hookSource": "start: from the beginning",
+  "lyricsVer": 3
  },
  {
   "lang": "pa",
@@ -596,9 +605,9 @@
   "yt": "ifHbjl0f36w",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 47.5,
-  "hookSource": "lyrics, shifted for video intro"
+  "lyricsVer": 3,
+  "hook": 19.0,
+  "hookSource": "start: skips 19s intro (video 170s vs song 151s)"
  },
  {
   "lang": "pa",
@@ -612,9 +621,9 @@
   "yt": "nbivpe9Xyz0",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 39.5,
-  "hookSource": "lyrics"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning"
  },
  {
   "lang": "pa",
@@ -628,9 +637,9 @@
   "yt": "BdBEEU4uPa4",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 42.3,
-  "hookSource": "lyrics, video is shorter than the track"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning"
  },
  {
   "lang": "pa",
@@ -643,10 +652,10 @@
   ],
   "yt": "cWMxCE2HTag",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
-  "lyricsCheckedAt": "2026-12-07",
-  "hook": 21.4,
-  "hookSource": "lyrics",
-  "lyricsVer": 2
+  "lyricsCheckedAt": "2026-12-08",
+  "hook": 0.0,
+  "hookSource": "start: from the beginning",
+  "lyricsVer": 3
  },
  {
   "lang": "pa",
@@ -660,9 +669,9 @@
   "yt": "CeFQO9MQNqs",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 0.3,
-  "hookSource": "lyrics"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning"
  },
  {
   "lang": "pa",
@@ -676,9 +685,9 @@
   "yt": "ZnGMxARIxoY",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 32.6,
-  "hookSource": "lyrics"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning"
  },
  {
   "lang": "pa",
@@ -692,9 +701,9 @@
   "yt": "XoznVLresrs",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 35.4,
-  "hookSource": "lyrics"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning"
  },
  {
   "lang": "pa",
@@ -708,8 +717,9 @@
   "yt": "DXSDe1HF1VU",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hookNote": "no synced lyrics found"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning (no track length to compare)"
  },
  {
   "lang": "pa",
@@ -722,10 +732,10 @@
   ],
   "yt": "1EadhOBcfI0",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
-  "lyricsCheckedAt": "2026-12-07",
-  "hook": 47.7,
-  "hookSource": "lyrics",
-  "lyricsVer": 2
+  "lyricsCheckedAt": "2026-12-08",
+  "hook": 0.0,
+  "hookSource": "start: from the beginning",
+  "lyricsVer": 3
  },
  {
   "lang": "pa",
@@ -740,8 +750,9 @@
   "yt": "q0MybgaABII",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hookNote": "no synced lyrics found"
+  "lyricsVer": 3,
+  "hook": 6.0,
+  "hookSource": "start: skips 6s intro (video 208s vs song 202s)"
  },
  {
   "lang": "pa",
@@ -754,10 +765,10 @@
   ],
   "yt": "vRjaGgDsWSo",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
-  "lyricsCheckedAt": "2026-12-07",
-  "hook": 2.7,
-  "hookSource": "lyrics",
-  "lyricsVer": 2
+  "lyricsCheckedAt": "2026-12-08",
+  "hook": 0.0,
+  "hookSource": "start: from the beginning",
+  "lyricsVer": 3
  },
  {
   "lang": "pa",
@@ -771,9 +782,9 @@
   "yt": "vB0V3iCSzQw",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 5.7,
-  "hookSource": "lyrics"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning"
  },
  {
   "lang": "hi",
@@ -787,9 +798,9 @@
   "yt": "2XNPCojxP0w",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 101.8,
-  "hookSource": "lyrics, shifted for video intro"
+  "lyricsVer": 3,
+  "hook": 38.0,
+  "hookSource": "start: skips 38s intro (video 279s vs song 241s)"
  },
  {
   "lang": "pa",
@@ -803,9 +814,9 @@
   "yt": "EnptqX65zT8",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 114.6,
-  "hookSource": "lyrics, shifted for video intro"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning"
  },
  {
   "lang": "pa",
@@ -819,8 +830,8 @@
   "yt": "hzTg4zPBtDU",
   "error": "link saved; YouTube blocked the audio download here, beats pending",
   "lyricsCheckedAt": "2026-12-08",
-  "lyricsVer": 2,
-  "hook": 98.2,
-  "hookSource": "lyrics"
+  "lyricsVer": 3,
+  "hook": 0.0,
+  "hookSource": "start: from the beginning (no track length to compare)"
  }
 ]
