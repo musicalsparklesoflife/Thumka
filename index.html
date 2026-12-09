@@ -78,7 +78,9 @@ form.room input{flex:1 1 280px;min-height:52px;border-radius:14px;border:1.5px s
 .bars{display:flex;gap:3px;margin:12px 0}
 .bars i{flex:1;height:8px;border-radius:2px;background:var(--line)}
 .bars i.p{background:var(--gold)}.bars i.x{background:var(--pink)}
-.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.ctrl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ctrl2{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
+.ctrl button{padding:0 8px}
 .vol{display:flex;gap:10px;align-items:center;margin-top:10px}
 .vol input{flex:1 1 auto;accent-color:var(--gold);min-height:44px}
 .vol b{min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
@@ -114,10 +116,12 @@ form.room input{flex:1 1 280px;min-height:52px;border-radius:14px;border:1.5px s
       </div>
       <div class="bars" id="bars" aria-label="Bars left in this song"></div>
       <div class="ctrl">
-        <button id="prevBtn" class="ghost" type="button">Previous</button>
         <button id="playBtn" type="button">Play</button>
         <button id="pauseBtn" class="ghost" type="button">Pause</button>
         <button id="stopBtn" class="ghost" type="button">Stop</button>
+      </div>
+      <div class="ctrl ctrl2">
+        <button id="prevBtn" class="ghost" type="button">Previous</button>
         <button id="nextBtn" class="ghost" type="button">Next</button>
       </div>
       <div class="vol">
