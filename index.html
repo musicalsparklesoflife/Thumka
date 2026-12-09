@@ -89,6 +89,9 @@ form.room input{flex:1 1 280px;min-height:52px;border-radius:14px;border:1.5px s
 .mv button:disabled{opacity:.25;cursor:default}
 .setlist li{display:grid;grid-template-columns:28px minmax(0,1fr) auto 40px;gap:8px;padding:8px 4px;border-bottom:1px solid var(--line);align-items:center}
 .setlist li.on{color:var(--gold)}
+.rowbtn{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.rowbtn button{min-height:34px;padding:0 12px;font-size:13px}
+#plEdit{margin:0 0 10px}
 .setlist li.done{opacity:.45}
 .setlist .n{font-size:13px;color:var(--dim)}
 .tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-right:4px;color:var(--dim)}
@@ -120,6 +123,13 @@ form.room input{flex:1 1 280px;min-height:52px;border-radius:14px;border:1.5px s
       <h2>Tonight's set</h2>
       <p class="muted sub" id="setSub"></p>
       <div class="row" style="margin:0 0 8px"><button type="button" class="ghost" id="saveOrder" hidden>Save this order</button><span class="muted" id="orderMsg" role="status"></span></div>
+      <div id="plEdit" class="req" hidden>
+        <b id="plEditT"></b>
+        <p class="muted" style="margin:4px 0" id="plEditHint"></p>
+        <div class="cats" id="plEditCats"></div>
+        <div class="row" style="margin:6px 0 0"><button type="button" id="plEditSave">Save</button><button type="button" class="ghost" id="plEditCancel">Cancel</button></div>
+        <p class="muted" id="plEditMsg" role="status"></p>
+      </div>
       <ol id="set"></ol>
     </aside>
   </section>
@@ -214,7 +224,7 @@ body.admin .visitorOnly{display:none!important}
     <div class="row"><label for="blend">Blend length</label><select id="blend"><option value="1">1 bar</option><option value="2">2 bars</option><option value="4">4 bars</option><option value="8">8 bars</option></select></div>
     <div class="row"><label for="nudge">Sync nudge: <b id="nudgeV">0</b> ms</label><input type="range" id="nudge" min="-300" max="300" step="10" value="0"></div>
     <p class="muted" style="margin:0">If the next song comes in late, move this right. If it comes in early, move it left. Thumka also adjusts its own timing after each transition.</p>
-    <div class="row"><label for="setLen">Songs per set: <b id="setV">20</b></label><input type="range" id="setLen" min="8" max="40" step="1" value="20"></div>
+    <div class="row" hidden><label for="setLen">Songs per set: <b id="setV">20</b></label><input type="range" id="setLen" min="8" max="40" step="1" value="20"></div>
     <h2 class="lbl">Save changes for every device (optional)</h2>
     <p class="muted" style="margin:0">Without this, songs you add, custom playlists and saved orders stay on this device only. With it, they're saved into your GitHub repo, so every phone and laptop sees them, and new songs get their start time worked out automatically. Paste a GitHub <b>fine-grained token</b> that can only touch the Thumka repo (Repository permissions → Contents: Read and write). It's stored only in this browser.</p>
     <div class="row"><label for="ghRepo">GitHub repo</label><input id="ghRepo" class="field" style="flex:1 1 240px" placeholder="owner/repo"></div>
@@ -433,7 +443,8 @@ function fit(s,room){let f=0;s.v.forEach(t=>f+=room.w[t]||0);return f>0?f+(room.
 function buildSet(room,n,skip=new Set()){
   if(room.pl){                                   // ready-made playlist: exact order, all languages
     const byT=new Map(LIB.map(s=>[s.t.toLowerCase(),s]));
-    return room.pl.songs.map(t=>byT.get(t.toLowerCase())).filter(s=>s&&!skip.has(s.t));
+    const seen=new Set();
+    return room.pl.songs.map(t=>byT.get(t.toLowerCase())).filter(s=>s&&!skip.has(s.t)&&!seen.has(s.t)&&seen.add(s.t));
   }
   n=Math.max(n,LIB.length);                      // "All" = every song in the catalogue
   const pool=LIB.filter(s=>(!room.langs.size||room.langs.has(s.lang))&&!skip.has(s.t)&&!(room.clean&&s.v.includes("drinks"))).map(s=>{
@@ -490,10 +501,8 @@ function onErr(i,code){
 }
 async function cue(from){
   nxt=null;armed=false;const d=1-live;
-  if(from>=set.length-1&&cur){                    // never run dry: append a fresh set, skipping songs already played
-    const more=buildSet(getRoom(),cfg.len,new Set([...played,...set.map(s=>s.t)]));
-    set.push(...(more.length>=4?more:buildSet(getRoom(),cfg.len)));renderSet()}   // small themed pools loop around
-  for(let j=from;j<set.length;j++){if(await resolve(set[j])){
+  // each song is listed once; after the last song, play continues from the top of the same list
+  for(let k=0;k<set.length;k++){const j=(from+k)%set.length;if(j===idx&&set.length>1)continue;if(await resolve(set[j])){
     const s=set[j],p=plan(s);nxt={j,s,p,deck:d,state:"buffering"};
     decks[d].mute();decks[d].setVolume(0);decks[d].loadVideoById({videoId:ytId(s.yt),startSeconds:Math.max(0,p.start-1)});
     renderSet();return}}
@@ -586,7 +595,8 @@ function renderSet(){
   $("setSub").textContent=`${describe(room)} · ${cur?"playing":"preview, press Start"}`;
   $("set").innerHTML=set.length?set.map((s,i)=>{const prev=set[i-1],d=synced(s)&&synced(prev)?Math.round((normB(s.bpm)-normB(prev.bpm))/normB(prev.bpm)*1000)/10:null;
     const movable=i>idx;
-    return`<li class="${i===idx?"on":i<idx?"done":""}"><span class="n">${i+1}</span><span>${esc(s.t)}<br><span class="muted"><span class="tag">${esc(LANG[s.lang]||s.lang)}</span>${esc(s.a)}${nxt&&nxt.j===i?" · cued":""}</span></span><span class="bpm">${s.bpm?esc(Math.round(s.bpm))+" bpm":"–"}${d!=null&&i>0?`<em>${d>0?"+":""}${d}%</em>`:""}</span><span class="mv">${movable?`<button type="button" class="ghost" data-mv="${i}" data-d="-1" aria-label="Move ${esc(s.t)} up" ${i-1<=idx?"disabled":""}>▲</button><button type="button" class="ghost" data-mv="${i}" data-d="1" aria-label="Move ${esc(s.t)} down" ${i+1>=set.length?"disabled":""}>▼</button>`:""}</span></li>`}).join("")
+    return`<li class="${i===idx?"on":i<idx?"done":""}"><span class="n">${i+1}</span><span>${esc(s.t)}<br><span class="muted"><span class="tag">${esc(LANG[s.lang]||s.lang)}</span>${esc(s.a)}${nxt&&nxt.j===i?" · up next":""}</span>
+      <span class="rowbtn">${i!==idx?`<button type="button" class="ghost" data-play="${i}" aria-label="Play ${esc(s.t)} now">▶ Play</button>`:`<span class="muted">Playing now</span>`}<button type="button" class="ghost" data-lists="${esc(s.t)}" aria-label="Choose playlists for ${esc(s.t)}">Playlists</button></span></span><span class="bpm">${s.bpm?esc(Math.round(s.bpm))+" bpm":"–"}${d!=null&&i>0?`<em>${d>0?"+":""}${d}%</em>`:""}</span><span class="mv">${movable?`<button type="button" class="ghost" data-mv="${i}" data-d="-1" aria-label="Move ${esc(s.t)} up" ${i-1<=idx?"disabled":""}>▲</button><button type="button" class="ghost" data-mv="${i}" data-d="1" aria-label="Move ${esc(s.t)} down" ${i+1>=set.length?"disabled":""}>▼</button>`:""}</span></li>`}).join("")
     :`<li class="muted" style="display:block">No songs match. Pick more languages.</li>`;
   if(!keepScroll)$("set").querySelector(".on")?.scrollIntoView({block:"nearest"});
   keepScroll=false;
@@ -635,12 +645,12 @@ $("stopBtn").addEventListener("click",()=>{
 $("nextBtn").addEventListener("click",()=>{
   if(!cur)return;
   if(nxt&&nxt.state==="ready"&&!fading){cur.p.trig=decks[live].getCurrentTime();fire(false);return}   // smooth fade if the next song is ready
-  jump(idx+1);
+  jump((idx+1)%set.length);                         // after the last song, back to the top
 });
 $("prevBtn").addEventListener("click",()=>{
   if(!cur)return;
   const t=decks[live].getCurrentTime?decks[live].getCurrentTime():0;
-  if(t-cur.p.start>5)jump(idx);else jump(idx-1,-1);   // like any music player: restart, or go back if just started
+  if(t-cur.p.start>5)jump(idx);else jump(idx>0?idx-1:set.length-1,-1);   // like any music player: restart, or go back if just started
 });
 
 // ---------- Your additions: added songs, custom playlists, saved orders ----------
@@ -664,6 +674,40 @@ function allPlaylists(){
   const keep=p=>({...p,songs:p.songs.filter(t=>!deleted.has(t.toLowerCase()))});
   return[...repo,...customs.map(c=>({...c,d:"",mine:true}))].map(keep);
 }
+// Play any song in the list right now
+$("set").addEventListener("click",e=>{const b=e.target.closest("button[data-play]");if(!b)return;
+  const i=+b.dataset.play;
+  if(!decks[0]||ready<2){say("Loading the YouTube players… try again in a moment.");return}
+  if(!cur&&!played.size)played=new Set();
+  jump(i);
+});
+// Choose which playlists a song is in (host: every category; visitors: their own playlists)
+let plEditSong=null;
+$("set").addEventListener("click",e=>{const b=e.target.closest("button[data-lists]");if(!b)return;
+  plEditSong=b.dataset.lists;const lists=allPlaylists().filter(p=>isAdmin()||p.mine);
+  $("plEditT").textContent=plEditSong;$("plEditMsg").textContent="";
+  $("plEditHint").textContent=isAdmin()?"Tick every playlist this song should be in.":lists.length?"Tick your playlists this song should be in. Shared categories are managed by the host.":"You have no playlists yet. Make one under Custom playlists below.";
+  $("plEditCats").innerHTML=lists.map(p=>`<label><input type="checkbox" value="${esc(p.id)}" ${p.songs.includes(plEditSong)?"checked":""}>${esc(p.n)}${p.mine?" (yours)":""}</label>`).join("");
+  $("plEdit").hidden=false;$("plEdit").scrollIntoView({block:"nearest",behavior:"smooth"});
+});
+$("plEditCancel").addEventListener("click",()=>{$("plEdit").hidden=true;plEditSong=null});
+$("plEditSave").addEventListener("click",async()=>{if(!plEditSong)return;const t=plEditSong;
+  const picked=[...$("plEditCats").querySelectorAll("input:checked")].map(i=>i.value);
+  const PLS=allPlaylists().filter(p=>isAdmin()||p.mine),changed=[];
+  PLS.forEach(p=>{const want=picked.includes(p.id),has=p.songs.includes(t);if(want===has)return;changed.push(p);
+    const c=customs.find(x=>x.id===p.id);
+    if(c){c.songs=want?[...c.songs,t]:c.songs.filter(x=>x!==t)}else setOrder(p,want?[...p.songs,t]:p.songs.filter(x=>x!==t))});
+  store.set("thumka.custom",customs);renderPickers();renderCustoms();
+  if(!changed.length){$("plEditMsg").textContent="No changes.";return}
+  $("plEditMsg").innerHTML=`<span class="ok">Saved.</span> `+(isAdmin()?"Saving for every device…":"");
+  if(!isAdmin()){setTimeout(()=>{$("plEdit").hidden=true},900);return}
+  try{await gh.edit("playlists.txt",txt=>{changed.forEach(p=>{const want=picked.includes(p.id);const c=customs.find(x=>x.id===p.id);
+      if(c){txt=setSection(txt,c.n,"My playlist",c.songs);return}
+      const g=getSection(txt,p.n);const has=g&&g.titles.some(x=>x.toLowerCase()===t.toLowerCase());
+      if(want&&!has)txt=addToSection(txt,p.n,t);if(!want&&has)txt=setSection(txt,p.n,g.desc,g.titles.filter(x=>x.toLowerCase()!==t.toLowerCase()))});return txt},`Playlists for ${t}`);
+    $("plEditMsg").innerHTML=`<span class="ok">Saved for every device.</span>`;setTimeout(()=>{$("plEdit").hidden=true},1200)}
+  catch(err){$("plEditMsg").textContent="Saved on this device, but saving to GitHub failed: "+err.message}
+});
 // Move a song up/down in the set (only songs still to come)
 $("set").addEventListener("click",e=>{const b=e.target.closest("button[data-mv]");if(!b||b.disabled)return;
   const i=+b.dataset.mv,j=i+(+b.dataset.d);if(j<=idx||j<0||j>=set.length)return;
