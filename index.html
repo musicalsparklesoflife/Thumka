@@ -346,6 +346,7 @@ async function loadLibrary(){
   mergeAdded();applyEdits(store.get("thumka.lib",{}));
   $("libNote").textContent=`${LIB.length} songs in ${new Set(LIB.map(s=>s.lang)).size} languages. ${analysed} analysed automatically, ${LIB.filter(synced).length} beat-mapped.`;
   renderPickers();renderLib();preview();
+  if(gh.on())syncPending($("ghMsg"));
 }
 
 // ---------- Settings ----------
@@ -669,7 +670,29 @@ const gh={
     ghQueue=job.catch(()=>{});return job}
 };
 $("ghTest").addEventListener("click",async()=>{if(!gh.on()){$("ghMsg").textContent="Fill in both the repo and the token.";return}
-  $("ghMsg").textContent="Checking…";try{await gh.call("playlists.txt?ref=main");$("ghMsg").textContent="Connected. Changes will be saved for every device."}catch(e){$("ghMsg").textContent="Not connected: "+e.message}});
+  $("ghMsg").textContent="Checking…";try{await gh.call("playlists.txt?ref=main");$("ghMsg").textContent="Connected. Changes will be saved for every device.";syncPending($("ghMsg"))}catch(e){$("ghMsg").textContent="Not connected: "+e.message}});
+// Changes made on this device before GitHub was connected: send them now
+async function syncPending(msgEl){
+  if(!gh.on())return;
+  try{
+    const titlesIn=t=>new Set(t.split("\n").filter(l=>l.split("|").length>=6&&!l.trim().startsWith("#")).map(l=>l.split("|")[1].trim().toLowerCase()));
+    const repoCat=b64d((await gh.call("catalogue.txt?ref=main")).content),have=titlesIn(repoCat);
+    const dels=[...deleted].filter(t=>have.has(t)),adds=added.filter(x=>!have.has(x.t.toLowerCase())&&!deleted.has(x.t.toLowerCase()));
+    const repoPl=b64d((await gh.call("playlists.txt?ref=main")).content);
+    const plWork=PLAYLISTS.filter(p=>orders[p.id]&&orders[p.id].t).map(p=>{const g=getSection(repoPl,p.n);const want=orders[p.id].t;return{p,g,want}})
+      .filter(x=>x.g&&(x.want.join("\n")!==x.g.titles.filter(t=>!deleted.has(t.toLowerCase())).join("\n")));
+    const custWork=customs.filter(c=>{const g=getSection(repoPl,c.n);return!g||g.titles.join("\n")!==c.songs.join("\n")});
+    if(!dels.length&&!adds.length&&!plWork.length&&!custWork.length)return;
+    msgEl.textContent=`Connected. Sending your earlier changes to GitHub (${dels.length} deleted, ${adds.length} added, ${plWork.length+custWork.length} lists)…`;
+    if(dels.length||adds.length)await gh.edit("catalogue.txt",t=>{let L=t.split("\n").filter(l=>!(l.split("|").length>=6&&!l.trim().startsWith("#")&&dels.includes(l.split("|")[1].trim().toLowerCase())));
+      t=L.join("\n").replace(/\n*$/,"\n");adds.forEach(x=>{t+=`${x.lang} | ${x.t} | ${x.a||"?"} | 4 | 20s | added | yt=${x.yt}\n`});return t},`Sync changes from the Thumka site`);
+    await gh.edit("playlists.txt",t=>{
+      t=t.split("\n").filter(l=>l.startsWith("#")||!dels.includes(l.trim().toLowerCase())).join("\n");
+      plWork.forEach(({p,want})=>{const g=getSection(t,p.n);if(g)t=setSection(t,p.n,g.desc,want)});
+      custWork.forEach(c=>{t=setSection(t,c.n,"My playlist",c.songs)});return t},`Sync categories from the Thumka site`);
+    msgEl.textContent="Connected, and your earlier changes are now saved for every device.";
+  }catch(err){msgEl.textContent="Connected, but sending earlier changes failed: "+err.message}
+}
 // playlists.txt section helpers
 function getSection(text,name){const L=text.split("\n");const s=L.findIndex(l=>l.startsWith("##")&&l.slice(2).split("|")[0].trim().toLowerCase()===name.toLowerCase());
   if(s<0)return null;let e=s+1;while(e<L.length&&!L[e].startsWith("##"))e++;
