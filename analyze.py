@@ -254,9 +254,16 @@ def song_start(song, vid):
     return 0.0, "from the beginning"
 
 
-AUDIO_VER = 2      # bump to look for official audio uploads again
+AUDIO_VER = 3      # bump to look for official audio uploads again
 BAD = ("8d", "slowed", "reverb", "remix", "lofi", "lo-fi", "cover", "karaoke", "instrumental", "reaction", "mashup", "dj ", "status", "#shorts", "live", "sped up",
        "3d", "8d", "16d", "female", "male version", "version", "jukebox", "reprise", "unplugged", "bass boosted", "nonstop", "non stop")
+
+
+LABELS = ("t-series", "tseries", "speed records", "saregama", "sony music", "zee music", "tips", "white hill", "desi melodies",
+          "geet mp3", "humble music", "brown boys", "rehaan", "times music", "venus", "yrf", "eros", "saga", "jass records",
+          "panj-aab", "panjaab", "vip records", "sky digital", "gem tunes", "coin digital", "famous studios", "amar audio",
+          "lokdhun", "sonotek", "wave music", "moviebox", "malwa", "5abi", "ishtar", "nupur", "universal music", "warner music",
+          "believe", "aditya music", "lahari", "think music", "sony music south", "shemaroo", "ultra", "rhythm boyz", "t-series apna punjab")
 
 
 def _words(t):
@@ -293,12 +300,19 @@ def find_audio(song, vid):
                 continue
             if not all(w in _words(title) for w in want):       # every word of the song title must be there
                 continue
+            extra_nums = set(re.findall(r"\b\d+\b", title)) - set(re.findall(r"\b\d+\b", song["title"]))
+            if extra_nums:                                       # "Kali Activa 2" is a different song
+                continue
+            c = chan.lower()
+            first = (who.split(",")[0].strip().lower() if who else "")
+            if not (is_topic or any(l in c for l in LABELS) or (first and first in c)):
+                continue                                         # only the label's or the artist's own upload
             artist_words = [w for w in _words(who.split(",")[0]) if len(w) > 2] if who else []
             if artist_words and not any(w in _words(title + " " + chan) for w in artist_words):
                 continue
             if vdur and not (vdur - 95 <= dur <= vdur + 8):     # music videos are often longer, rarely shorter
                 continue
-            return h["id"], ("Topic track" if is_topic else "official audio") + f": {title[:60]}"
+            return h["id"], ("Topic track" if is_topic else "official audio") + f": {title[:50]} [{chan}]"
     return None, "no official audio found"
 
 

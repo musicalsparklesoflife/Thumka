@@ -5,7 +5,7 @@
 # The site's categories and their order live in playlists.txt. "All" plays everything in this file.
 
 # ---- Old Punjabi
-pa | Tunak Tunak Tun | Daler Mehndi | 5 | 90s | oldpunjabi
+pa | Tunak Tunak Tun | Daler Mehndi | 5 | 90s | oldpunjabi | audio=no
 pa | Bolo Ta Ra Ra | Daler Mehndi | 5 | 90s | oldpunjabi
 pa | Ho Jayegi Balle Balle | Daler Mehndi | 5 | 00s | oldpunjabi
 pa | Na Na Na Na Na Re | Daler Mehndi | 5 | 90s | oldpunjabi
