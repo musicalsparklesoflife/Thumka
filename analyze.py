@@ -252,6 +252,50 @@ def song_start(song, vid):
     return 0.0, "from the beginning"
 
 
+AUDIO_VER = 1      # bump to look for official audio uploads again
+BAD = ("8d", "slowed", "reverb", "remix", "lofi", "lo-fi", "cover", "karaoke", "instrumental", "reaction", "mashup", "dj ", "status", "#shorts", "live", "sped up")
+
+
+def _words(t):
+    t = re.sub(r"\(.*?\)|\[.*?\]", " ", t.lower())
+    t = re.sub(r"[^a-z0-9 ]", " ", re.sub(r"(.)\1+", r"\1", t))
+    return [w for w in t.split() if len(w) > 1]
+
+
+def find_audio(song, vid):
+    """Official audio version of a song: an 'Official Audio' upload or a label's '- Topic' track.
+    Returns (video_id, note) or (None, reason)."""
+    import yt_dlp
+    who = song["artist"] if song.get("artist") not in (None, "", "?", "-") else ""
+    want = _words(song["title"])
+    if not want:
+        return None, "no title words"
+    vdur = yt_duration(song, vid) if vid else None
+    seen = []
+    for q in (f"ytsearch10:{song['title']} {who} official audio", f"ytsearch10:{song['title']} {who} topic"):
+        try:
+            with yt_dlp.YoutubeDL(_ydl_opts({"extract_flat": True, "skip_download": True})) as ydl:
+                hits = ydl.extract_info(q, download=False).get("entries", []) or []
+        except Exception as e:
+            return None, f"search failed: {e}"
+        for h in hits:
+            if not h or h.get("id") in seen:
+                continue
+            seen.append(h.get("id"))
+            title, chan, dur = (h.get("title") or ""), (h.get("channel") or h.get("uploader") or ""), h.get("duration") or 0
+            low = title.lower()
+            is_topic = chan.endswith(" - Topic")
+            is_audio = "audio" in low and "video" not in low
+            if not (is_topic or is_audio) or any(b in low for b in BAD) or not (90 <= dur <= 480):
+                continue
+            if not all(w in _words(title) for w in want):       # every word of the song title must be there
+                continue
+            if vdur and not (vdur - 95 <= dur <= vdur + 8):     # music videos are often longer, rarely shorter
+                continue
+            return h["id"], ("Topic track" if is_topic else "official audio") + f": {title[:60]}"
+    return None, "no official audio found"
+
+
 # ---------------------------------------------------------------- analysis
 def _z(x):
     x = np.asarray(x, float)
@@ -425,6 +469,29 @@ def main():
                 e["hook"], e["hookSource"] = h, "start: " + note; found += h > 0
             print(f"♪ {t}: {note}", flush=True)
         print(f"start points: {found} songs skip an intro this run")
+    # Third pass: switch to official audio uploads (better sound than music videos). Songs with a start time
+    # you set in catalogue.txt keep their video, because that time belongs to the video.
+    if not a.no_lyrics:
+        switched = 0
+        for song in songs:
+            e = lib.get(song["title"])
+            if not e or not e.get("yt") or song.get("hook") is not None or e.get("audioVer") == AUDIO_VER:
+                continue
+            if a.max_minutes and time.time() - t0 > a.max_minutes * 60:
+                break
+            vid = song.get("yt") or e["yt"]
+            aid, note = find_audio(song, vid)
+            if aid is None and note.startswith("search failed"):
+                print(f"♫ {song['title']}: {note}", flush=True); continue
+            e["audioVer"] = AUDIO_VER
+            if aid and aid != vid:
+                h, n2 = song_start(song, aid)
+                e["ytAudio"], e["hookAudio"], e["audioNote"] = aid, (h or 0.0), note
+                switched += 1
+            else:
+                e.pop("ytAudio", None); e.pop("hookAudio", None); e["audioNote"] = note
+            print(f"♫ {song['title']}: {note}", flush=True)
+        print(f"audio: {switched} songs switched to official audio this run")
     json.dump([lib[s["title"]] for s in songs if s["title"] in lib], open(LIBRARY, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     left = sum(1 for s in songs if not lib.get(s["title"], {}).get("analysedAt"))
     print(f"done · {len(songs) - left} analysed · {left} still to do{' (time limit reached, next run continues)' if stopped else ''} · {failures} failed this run")
