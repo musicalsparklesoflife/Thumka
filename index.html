@@ -765,7 +765,7 @@ $("setSave").addEventListener("click",async()=>{
   SITE={form:m?m[1]+"/formResponse":SITE.form,entry:m?m[2]:SITE.entry,csv:csv||SITE.csv,key};
   $("setMsg").textContent="Saving…";
   try{await gh.edit("settings.json",()=>JSON.stringify({form:SITE.form,entry:SITE.entry,csv:SITE.csv,k:enb(SITE.key)},null,1)+"\n","Update site settings",true);$("setMsg").textContent="Saved. Visitors can now send requests.";loadRequests()}
-  catch(err){$("setMsg").textContent="Saving failed: "+err.message}});
+  catch(err){$("setMsg").textContent="Saving failed: "+(/fetch/i.test(err.message)?"couldn't reach GitHub. Check your internet (and turn off any ad blocker for this site), then refresh and try again.":err.message)}});
 
 // Visitors → Google Form (no account needed). Admin reads the linked Sheet.
 async function sendRequest(req){
