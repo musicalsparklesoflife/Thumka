@@ -62,8 +62,8 @@ pa | Morni Banke | Guru Randhawa, Neha Kakkar | 4 | 10s | currentpunjabi
 pa | Panjaban | Panjabi MC | 5 | 00s | currentpunjabi bhangra
 pa | Casa Tupka | Yo Yo Honey Singh | 5 | 20s | currentpunjabi | yt=vRjaGgDsWSo
 pa | Azul | Guru Randhawa | 4 | 20s | currentpunjabi
-hi | Shaadi Hone Wali Hai | Abhinav S, Ishaan K | 4 | 20s | currentpunjabi
 
 # ---- Bhangra
 pa | Punjabi Mashup | DJ Hans | 5 | 20s | bhangra
 pa | 3 Peg | Sharry Mann | 4 | 10s | bhangra
+pa | Pokito Desi Mix Diljit Dosanjh Daddy Yankee Dj Max | DJ MAX | 4 | 20s | added | yt=gh9qo1BFE70
