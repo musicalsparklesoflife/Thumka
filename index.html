@@ -693,12 +693,15 @@ const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,""))
 let ghQueue=Promise.resolve();
 const gh={
   on:()=>!!(ghCfg.token&&/^[\w.-]+\/[\w.-]+$/.test(ghCfg.repo)),
-  async call(path,opt={}){const r=await fetch(`https://api.github.com/repos/${ghCfg.repo}/contents/${path}`,{...opt,headers:{Authorization:"Bearer "+ghCfg.token,Accept:"application/vnd.github+json",...(opt.headers||{})}});
-    if(!r.ok)throw new Error(r.status===401?"the token was rejected":r.status===403||r.status===404?"the token can't write to "+ghCfg.repo:"GitHub error "+r.status);return r.json()},
+  async call(path,opt={}){
+    if(!opt.method)path+=(path.includes("?")?"&":"?")+"_="+Date.now();      // never use a browser-cached copy
+    const r=await fetch(`https://api.github.com/repos/${ghCfg.repo}/contents/${path}`,{cache:"no-store",...opt,headers:{Authorization:"Bearer "+ghCfg.token,Accept:"application/vnd.github+json",...(opt.headers||{})}});
+    if(!r.ok)throw Object.assign(new Error(r.status===409?"someone else saved at the same moment":r.status===401?"the token was rejected":r.status===403||r.status===404?"the token can't write to "+ghCfg.repo:"GitHub error "+r.status),{status:r.status});return r.json()},
   edit(path,fn,msg,create){                        // read → change → write, one at a time
-    const job=ghQueue.then(async()=>{let f=null;try{f=await gh.call(path+"?ref=main")}catch(e){if(!create)throw e}
+    const once=async()=>{let f=null;try{f=await gh.call(path+"?ref=main")}catch(e){if(!create||e.status!==404)throw e}
       const next=fn(f?b64d(f.content):"");
-      await gh.call(path,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:msg+" (from the Thumka site)",content:b64e(next),...(f?{sha:f.sha}:{}),branch:"main"})})});
+      await gh.call(path,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:msg+" (from the Thumka site)",content:b64e(next),...(f?{sha:f.sha}:{}),branch:"main"})})};
+    const job=ghQueue.then(async()=>{for(let n=0;;n++){try{return await once()}catch(e){if((e.status===409||e.status===422)&&n<2){await new Promise(r=>setTimeout(r,1500));continue}throw e}}});
     ghQueue=job.catch(()=>{});return job}
 };
 $("ghTest").addEventListener("click",async()=>{if(!gh.on()){$("ghMsg").textContent="Fill in both the repo and the token.";return}
