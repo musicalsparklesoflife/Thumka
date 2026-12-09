@@ -67,3 +67,4 @@ pa | Azul | Guru Randhawa | 4 | 20s | currentpunjabi
 pa | Punjabi Mashup | DJ Hans | 5 | 20s | bhangra
 pa | 3 Peg | Sharry Mann | 4 | 10s | bhangra
 pa | Pokito Desi Mix Diljit Dosanjh Daddy Yankee Dj Max | DJ MAX | 4 | 20s | added | yt=gh9qo1BFE70
+hi | SHAADI HONE WALI HAI | BLive Music | 4 | 20s | added | yt=2XNPCojxP0w
