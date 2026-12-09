@@ -15,9 +15,8 @@
   "hookSource": "start: from the beginning",
   "lyricsVer": 3,
   "audioVer": 2,
-  "ytAudio": "uRtfnkiGl-E",
-  "hookAudio": 0.0,
-  "audioNote": "official audio: Billo | Tunak Tunak Tun | Full Audio Song | Daler Mehndi"
+  "audioNote": "kept the video (set in catalogue.txt)",
+  "audio": "no"
  },
  {
   "lang": "pa",
@@ -34,7 +33,7 @@
   "hook": 0.0,
   "hookSource": "start: from the beginning",
   "lyricsVer": 3,
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -52,7 +51,7 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -70,7 +69,7 @@
   "lyricsVer": 3,
   "hook": 38.0,
   "hookSource": "start: skips 38s intro (video 342s vs song 304s)",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -88,7 +87,7 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -106,7 +105,7 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning (no track length to compare)",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -124,7 +123,7 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -161,7 +160,7 @@
   "hook": 0.0,
   "hookSource": "start: from the beginning",
   "lyricsVer": 3,
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -179,7 +178,7 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning (no track length to compare)",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -197,7 +196,7 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -215,7 +214,7 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -234,7 +233,7 @@
   "lyricsVer": 3,
   "hook": 24.0,
   "hookSource": "start: skips 24s intro (video 198s vs song 174s)",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -252,7 +251,7 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -270,7 +269,7 @@
   "hook": 0.0,
   "hookSource": "start: from the beginning",
   "lyricsVer": 3,
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -288,7 +287,7 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -307,7 +306,7 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -342,10 +341,10 @@
   "hook": 10.0,
   "hookSource": "start: skips 10s intro (video 190s vs song 180s)",
   "lyricsVer": 3,
-  "audioVer": 2,
+  "audioVer": 3,
   "ytAudio": "2GMAmutnVPw",
   "hookAudio": 14.0,
-  "audioNote": "official audio: Abhi Toh Party Shuru Hui Hai Full Audio Song | Khoobsurat | "
+  "audioNote": "official audio: Abhi Toh Party Shuru Hui Hai Full Audio Song | Kho [T-Series]"
  },
  {
   "lang": "hi",
@@ -362,10 +361,8 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning",
-  "audioVer": 2,
-  "ytAudio": "jTX7lRCg04Y",
-  "hookAudio": 0.0,
-  "audioNote": "official audio: Chittiyaan Kalaiyaan' (Audio) | Roy | Meet Bros Anjjan, Kani"
+  "audioVer": 3,
+  "audioNote": "no official audio found"
  },
  {
   "lang": "hi",
@@ -382,7 +379,7 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning (no track length to compare)",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -400,7 +397,7 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning (no track length to compare)",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -418,7 +415,7 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning (no track length to compare)",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -436,7 +433,7 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning (no track length to compare)",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -454,7 +451,7 @@
   "hook": 7.0,
   "hookSource": "start: skips 7s intro (video 270s vs song 263s)",
   "lyricsVer": 3,
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -472,7 +469,7 @@
   "lyricsVer": 3,
   "hook": 24.0,
   "hookSource": "start: skips 24s intro (video 232s vs song 208s)",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -490,10 +487,10 @@
   "hook": 0.0,
   "hookSource": "start: from the beginning",
   "lyricsVer": 3,
-  "audioVer": 2,
+  "audioVer": 3,
   "ytAudio": "Ou3C8HcPgHw",
   "hookAudio": 0.0,
-  "audioNote": "official audio: Audio | Ainvayi Ainvayi | Full Song | Band Baaja Baaraat | S"
+  "audioNote": "official audio: Audio | Ainvayi Ainvayi | Full Song | Band Baaja B [YRF]"
  },
  {
   "lang": "pa",
@@ -510,10 +507,8 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning",
-  "audioVer": 2,
-  "ytAudio": "VupkZ5mgAoM",
-  "hookAudio": 0.0,
-  "audioNote": "official audio: Patiala Peg (Full Audio) | Diljit Dosanjh | Diljott | Latest"
+  "audioVer": 3,
+  "audioNote": "no official audio found"
  },
  {
   "lang": "pa",
@@ -530,10 +525,8 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning",
-  "audioVer": 2,
-  "ytAudio": "w7QubqA-v8Q",
-  "hookAudio": 0.0,
-  "audioNote": "official audio: Lak 28 Kudi Da - Diljit Dosanjh Feat. Honey Singh - Full Aud"
+  "audioVer": 3,
+  "audioNote": "no official audio found"
  },
  {
   "lang": "pa",
@@ -550,10 +543,8 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning",
-  "audioVer": 2,
-  "ytAudio": "HMIb05Gocqo",
-  "hookAudio": 6.4,
-  "audioNote": "official audio: 5 Taara (Audio Lyrical) | Diljit Dosanjh | Latest Punjabi So"
+  "audioVer": 3,
+  "audioNote": "no official audio found"
  },
  {
   "lang": "pa",
@@ -570,7 +561,7 @@
   "hook": 0.0,
   "hookSource": "start: from the beginning",
   "lyricsVer": 3,
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -588,7 +579,7 @@
   "hook": 0.0,
   "hookSource": "start: from the beginning",
   "lyricsVer": 3,
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -606,10 +597,8 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning",
-  "audioVer": 2,
-  "ytAudio": "ubRL9SvcpXw",
-  "hookAudio": 0.0,
-  "audioNote": "official audio: VIBE: Diljit Dosanjh (Official Audio) Intense | Raj Ranjodh "
+  "audioVer": 3,
+  "audioNote": "no official audio found"
  },
  {
   "lang": "pa",
@@ -626,7 +615,7 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning (no track length to compare)",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -644,10 +633,10 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning",
-  "audioVer": 2,
+  "audioVer": 3,
   "ytAudio": "x8f1U9MNfhk",
   "hookAudio": 0.0,
-  "audioNote": "official audio: Diljit Dosanjh: Lalkaara (Official Audio)  Feat. Sultaan | G"
+  "audioNote": "official audio: Diljit Dosanjh: Lalkaara (Official Audio)  Feat. S [Diljit Dosanjh]"
  },
  {
   "lang": "pa",
@@ -664,7 +653,7 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning (no track length to compare)",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -682,7 +671,7 @@
   "hook": 0.0,
   "hookSource": "start: from the beginning",
   "lyricsVer": 3,
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -700,10 +689,8 @@
   "lyricsVer": 3,
   "hook": 19.0,
   "hookSource": "start: skips 19s intro (video 170s vs song 151s)",
-  "audioVer": 2,
-  "ytAudio": "JwFBjNB5L2c",
-  "hookAudio": 16.0,
-  "audioNote": "official audio: Diljit Dosanjh | Koka - Full Audio | Sargun Mehta | Babe Bha"
+  "audioVer": 3,
+  "audioNote": "no official audio found"
  },
  {
   "lang": "pa",
@@ -720,10 +707,10 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning",
-  "audioVer": 2,
+  "audioVer": 3,
   "ytAudio": "eF5rXiHMUMU",
   "hookAudio": 7.0,
-  "audioNote": "official audio: Bapu Zimidar ( Audio Song) | Jassi Gill | Replay ( Return Of"
+  "audioNote": "official audio: Bapu Zimidar ( Audio Song) | Jassi Gill | Replay ( [Speed Records]"
  },
  {
   "lang": "pa",
@@ -740,7 +727,7 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -758,10 +745,8 @@
   "hook": 0.0,
   "hookSource": "start: from the beginning",
   "lyricsVer": 3,
-  "audioVer": 2,
-  "ytAudio": "0lUMSqoj_Wo",
-  "hookAudio": 0.0,
-  "audioNote": "official audio: Softly – Karan Aujla | Punjabi Song | Official Audio | Credi"
+  "audioVer": 3,
+  "audioNote": "no official audio found"
  },
  {
   "lang": "pa",
@@ -778,10 +763,8 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning",
-  "audioVer": 2,
-  "ytAudio": "JmyYRWurWhM",
-  "hookAudio": 0.0,
-  "audioNote": "official audio: Badshah X Karan Aujla - Players (audio) || Music World"
+  "audioVer": 3,
+  "audioNote": "no official audio found"
  },
  {
   "lang": "pa",
@@ -798,10 +781,8 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning",
-  "audioVer": 2,
-  "ytAudio": "OdocFG-L7_M",
-  "hookAudio": 0.0,
-  "audioNote": "official audio: Jhanjar : KARAN AUJLA ( full audio song ) |new punjabi song|"
+  "audioVer": 3,
+  "audioNote": "no official audio found"
  },
  {
   "lang": "pa",
@@ -818,7 +799,7 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -836,10 +817,8 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning (no track length to compare)",
-  "audioVer": 2,
-  "ytAudio": "CioxeT1QXzI",
-  "hookAudio": 0.0,
-  "audioNote": "Topic track: Kali Activa 2"
+  "audioVer": 3,
+  "audioNote": "no official audio found"
  },
  {
   "lang": "pa",
@@ -856,7 +835,7 @@
   "hook": 0.0,
   "hookSource": "start: from the beginning",
   "lyricsVer": 3,
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -875,7 +854,7 @@
   "lyricsVer": 3,
   "hook": 6.0,
   "hookSource": "start: skips 6s intro (video 208s vs song 202s)",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -893,7 +872,7 @@
   "hook": 0.0,
   "hookSource": "start: from the beginning",
   "lyricsVer": 3,
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -911,10 +890,8 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning",
-  "audioVer": 2,
-  "ytAudio": "tztrNuJRrbM",
-  "hookAudio": 0.0,
-  "audioNote": "official audio: AZUL – Guru Randhawa | Official Audio | NOVA RECORDS 🎵"
+  "audioVer": 3,
+  "audioNote": "no official audio found"
  },
  {
   "lang": "pa",
@@ -931,7 +908,7 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -949,10 +926,8 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning (no track length to compare)",
-  "audioVer": 2,
-  "ytAudio": "fS2RIAMlKwA",
-  "hookAudio": 0.0,
-  "audioNote": "official audio: Sharry Mann: 3 Peg (Full Audio) | Mista Baaz | Latest Punjab"
+  "audioVer": 3,
+  "audioNote": "no official audio found"
  },
  {
   "lang": "pa",
@@ -969,7 +944,7 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning (no track length to compare)",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -987,7 +962,7 @@
   "lyricsVer": 3,
   "hook": 38.0,
   "hookSource": "start: skips 38s intro (video 279s vs song 241s)",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  },
  {
@@ -1005,8 +980,8 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning (no track length to compare)",
-  "audioVer": 2,
-  "audioNote": "official audio: Shararat - Eclipsa Audio | Dhurandhar | Ranveer, Shashwat, J"
+  "audioVer": 3,
+  "audioNote": "official audio: Shararat - Eclipsa Audio | Dhurandhar | Ranveer, S [Saregama Music]"
  },
  {
   "lang": "hi",
@@ -1023,7 +998,7 @@
   "lyricsVer": 3,
   "hook": 0.0,
   "hookSource": "start: from the beginning",
-  "audioVer": 2,
+  "audioVer": 3,
   "audioNote": "no official audio found"
  }
 ]
