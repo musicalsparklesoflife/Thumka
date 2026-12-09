@@ -50,6 +50,8 @@ def load_catalogue(path=SONGS):
                 except ValueError: pass
             elif k == "yt":
                 s[k] = v
+            elif k == "audio":
+                s["audio"] = v.lower()
         songs.append(s)
     return songs
 LIBRARY = os.path.join(HERE, "library.json")
@@ -252,8 +254,9 @@ def song_start(song, vid):
     return 0.0, "from the beginning"
 
 
-AUDIO_VER = 1      # bump to look for official audio uploads again
-BAD = ("8d", "slowed", "reverb", "remix", "lofi", "lo-fi", "cover", "karaoke", "instrumental", "reaction", "mashup", "dj ", "status", "#shorts", "live", "sped up")
+AUDIO_VER = 2      # bump to look for official audio uploads again
+BAD = ("8d", "slowed", "reverb", "remix", "lofi", "lo-fi", "cover", "karaoke", "instrumental", "reaction", "mashup", "dj ", "status", "#shorts", "live", "sped up",
+       "3d", "8d", "16d", "female", "male version", "version", "jukebox", "reprise", "unplugged", "bass boosted", "nonstop", "non stop")
 
 
 def _words(t):
@@ -289,6 +292,9 @@ def find_audio(song, vid):
             if not (is_topic or is_audio) or any(b in low for b in BAD) or not (90 <= dur <= 480):
                 continue
             if not all(w in _words(title) for w in want):       # every word of the song title must be there
+                continue
+            artist_words = [w for w in _words(who.split(",")[0]) if len(w) > 2] if who else []
+            if artist_words and not any(w in _words(title + " " + chan) for w in artist_words):
                 continue
             if vdur and not (vdur - 95 <= dur <= vdur + 8):     # music videos are often longer, rarely shorter
                 continue
@@ -475,7 +481,9 @@ def main():
         switched = 0
         for song in songs:
             e = lib.get(song["title"])
-            if not e or not e.get("yt") or song.get("hook") is not None or e.get("audioVer") == AUDIO_VER:
+            if e and (song.get("hook") is not None or song.get("audio") == "no"):
+                e.pop("ytAudio", None); e.pop("hookAudio", None); e["audioNote"] = "kept the video (set in catalogue.txt)"; continue
+            if not e or not e.get("yt") or e.get("audioVer") == AUDIO_VER:
                 continue
             if a.max_minutes and time.time() - t0 > a.max_minutes * 60:
                 break

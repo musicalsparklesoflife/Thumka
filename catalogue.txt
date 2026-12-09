@@ -12,7 +12,7 @@ pa | Na Na Na Na Na Re | Daler Mehndi | 5 | 90s | oldpunjabi
 pa | Mitran Di Chhatri | Babbu Maan | 4 | 00s | oldpunjabi
 pa | Mehfil Mitran Di | Babbu Maan | 4 | 00s | oldpunjabi
 pa | Gal Ban Gayi | Sukhbir | 5 | 90s | oldpunjabi
-pa | Sauda Khara Khara | Sukhbir | 5 | 90s | oldpunjabi
+pa | Sauda Khara Khara | Sukhbir | 5 | 90s | oldpunjabi | audio=no
 pa | Oh Ho Ho Ho (Ishq Tera Tadpave) | Sukhbir | 5 | 90s | oldpunjabi
 pa | Jine Mera Dil Luteya | Jazzy B | 5 | 00s | oldpunjabi
 hi | Sona Sona | Major Saab | 4 | 90s | oldpunjabi
