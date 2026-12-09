@@ -695,7 +695,7 @@ const gh={
   on:()=>!!(ghCfg.token&&/^[\w.-]+\/[\w.-]+$/.test(ghCfg.repo)),
   async call(path,opt={}){
     if(!opt.method)path+=(path.includes("?")?"&":"?")+"_="+Date.now();      // never use a browser-cached copy
-    const r=await fetch(`https://api.github.com/repos/${ghCfg.repo}/contents/${path}`,{cache:"no-store",...opt,headers:{Authorization:"Bearer "+ghCfg.token,Accept:"application/vnd.github+json",...(opt.headers||{})}});
+    const r=await fetch(`https://api.github.com/repos/${ghCfg.repo}/contents/${path}`,{...opt,headers:{Authorization:"Bearer "+ghCfg.token,Accept:"application/vnd.github+json",...(opt.headers||{})}});
     if(!r.ok)throw Object.assign(new Error(r.status===409?"someone else saved at the same moment":r.status===401?"the token was rejected":r.status===403||r.status===404?"the token can't write to "+ghCfg.repo:"GitHub error "+r.status),{status:r.status});return r.json()},
   edit(path,fn,msg,create){                        // read → change → write, one at a time
     const once=async()=>{let f=null;try{f=await gh.call(path+"?ref=main")}catch(e){if(!create||e.status!==404)throw e}
@@ -812,9 +812,13 @@ $("reqList").addEventListener("click",async e=>{const b=e.target.closest("button
       await markDone(x,"approved")}
     else{const s=LIB.find(y=>y.t.toLowerCase()===x.t.toLowerCase());if(s)await deleteSong(s.t,$("reqMsg"));await markDone(x,"approved");if(!s)$("reqMsg").textContent=`${x.t} was already gone.`}
     REQS=REQS.filter(y=>y!==x);renderRequests();
-  }catch(err){$("reqMsg").textContent="That didn't go through: "+err.message;b.closest(".req").querySelectorAll("button").forEach(z=>z.disabled=false)}
+  }catch(err){$("reqMsg").textContent="That didn't go through: "+(/fetch/i.test(err.message)?"couldn't reach GitHub from this browser. Try again, or approve from your phone.":err.message);b.closest(".req").querySelectorAll("button").forEach(z=>z.disabled=false)}
 });
 $("reqRefresh").addEventListener("click",loadRequests);
+// check for new requests by itself: when the Admin section is opened, and every 60 s while the page is visible
+$("adminBox").addEventListener("toggle",()=>{if($("adminBox").open)loadRequests()});
+setInterval(()=>{if(isAdmin()&&document.visibilityState==="visible"&&!document.querySelector("#reqList button:disabled"))loadRequests()},60000);
+document.addEventListener("visibilitychange",()=>{if(isAdmin()&&document.visibilityState==="visible")loadRequests()});
 // Add a brand-new song for everyone (used by the host's Add and by Approve)
 async function adminAdd({title,artist,lang,yt,catNames}){
   deleted.delete(title.toLowerCase());store.set("thumka.deleted",[...deleted]);
