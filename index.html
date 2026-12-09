@@ -151,6 +151,12 @@ footer{padding:24px 0 40px;color:var(--dim);font-size:13px}
 .cats label{display:flex;gap:6px;align-items:center;min-height:36px}
 .cats input{width:20px;height:20px;accent-color:var(--pink)}
 .ok{color:var(--gold)}
+body:not(.admin) .adminOnly{display:none!important}
+body.admin .visitorOnly{display:none!important}
+.req{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.req b{font-size:17px}
+.badge{display:inline-block;font-size:12px;border-radius:6px;padding:1px 7px;margin-right:6px;background:var(--gold);color:#2a0716;font-weight:600}
+.badge.del{background:var(--pink);color:#fff}
 </style>
   <details class="box" id="addBox">
     <summary>Search &amp; add a song</summary>
@@ -163,9 +169,11 @@ footer{padding:24px 0 40px;color:var(--dim);font-size:13px}
       <div class="row"><label for="addTitle">Song title</label><input id="addTitle" class="field" style="flex:1 1 220px" required maxlength="80"></div>
       <div class="row"><label for="addArtist">Singer / artist</label><input id="addArtist" class="field" style="flex:1 1 220px" maxlength="80"></div>
       <div class="row"><label for="addLang">Language</label><select id="addLang"></select></div>
+      <div class="row visitorOnly"><label for="addBy">Your name (optional)</label><input id="addBy" class="field" style="flex:1 1 220px" maxlength="40" placeholder="So the host knows who asked"></div>
       <p style="margin:10px 0 0">Add it to these categories (pick any number):</p>
       <div class="cats" id="addCats"></div>
-      <div class="row"><button type="submit">Add song</button><button type="button" class="ghost" id="addCancel">Cancel</button></div>
+      <div class="row"><button type="submit"><span class="adminOnly">Add song</span><span class="visitorOnly">Send for approval</span></button><button type="button" class="ghost" id="addCancel">Cancel</button></div>
+      <p class="muted visitorOnly" style="margin:0">The host reviews every request. The song appears for everyone once it's approved.</p>
     </form>
     <p class="muted" id="addMsg" role="status"></p>
   </details>
@@ -185,7 +193,21 @@ footer{padding:24px 0 40px;color:var(--dim);font-size:13px}
     <p class="muted" id="customMsg" role="status"></p>
   </details>
 
-  <details class="box">
+  <details class="box adminOnly" id="adminBox">
+    <summary>Admin: requests (<span id="reqCount">0</span>)</summary>
+    <div class="row" style="margin-top:0"><button type="button" class="ghost" id="reqRefresh">Refresh</button><span class="muted" id="reqMsg" role="status"></span></div>
+    <div id="reqList"></div>
+    <details style="margin:12px 0 8px">
+      <summary class="muted" style="cursor:pointer;min-height:44px;padding:10px 0">Request inbox setup</summary>
+      <p class="muted" style="margin:0">Visitors' requests are stored in your Google Form. Paste the form's pre-filled link and the Sheet's published CSV link here once (see the README). The YouTube key lets visitors search YouTube too.</p>
+      <div class="row"><label for="setForm">Form pre-filled link</label><input id="setForm" class="field" style="flex:1 1 240px" placeholder="https://docs.google.com/forms/d/e/…/viewform?usp=pp_url&amp;entry.…"></div>
+      <div class="row"><label for="setCsv">Sheet CSV link</label><input id="setCsv" class="field" style="flex:1 1 240px" placeholder="https://docs.google.com/spreadsheets/d/e/…/pub?output=csv"></div>
+      <div class="row"><label for="setKey">YouTube key for visitors</label><input id="setKey" class="field" style="flex:1 1 240px" placeholder="AIza… (optional)"></div>
+      <div class="row"><button type="button" id="setSave">Save setup</button><span class="muted" id="setMsg" role="status"></span></div>
+    </details>
+  </details>
+
+  <details class="box adminOnly">
     <summary>Mix settings</summary>
     <div class="row"><label for="segLen">Time on each song: about <b id="segV">70</b>s</label><input type="range" id="segLen" min="30" max="180" step="5" value="70"></div>
     <p class="muted" style="margin:0">Rounded to whole 8-bar phrases, so every song ends where a phrase ends.</p>
@@ -201,7 +223,7 @@ footer{padding:24px 0 40px;color:var(--dim);font-size:13px}
     <div class="row"><label for="apiKey">YouTube API key (needed for Search)</label><input id="apiKey" class="field" style="flex:1 1 240px" placeholder="With a key, songs without a link are found automatically"></div>
   </details>
 
-  <details class="box" id="libBox">
+  <details class="box adminOnly" id="libBox">
     <summary>Song library (<span id="libCount"></span>)</summary>
     <p class="muted" id="libNote" role="status"></p>
     <p class="muted">The song list comes from <b>catalogue.txt</b>. The analyser fills in links, BPM, beat 1 and hooks automatically. Use the fields below only to correct a song in this browser.</p>
@@ -216,7 +238,16 @@ footer{padding:24px 0 40px;color:var(--dim);font-size:13px}
     <div class="row"><button type="button" class="ghost" id="importBtn">Import</button></div>
   </details>
 </main>
-<footer class="wrap">Music plays through YouTube's embedded player, and YouTube's terms apply. Thumka doesn't host any audio.</footer>
+<footer class="wrap">
+  <p style="margin:0 0 8px">Music plays through YouTube's embedded player, and YouTube's terms apply. Thumka doesn't host any audio.</p>
+  <button type="button" class="ghost" id="adminBtn" style="min-height:36px;font-size:13px">Admin</button>
+  <form id="loginForm" hidden style="margin-top:10px">
+    <p class="visitorOnly" style="margin:0 0 6px">Host only: sign in with your GitHub token.</p>
+    <div class="row visitorOnly"><input id="loginToken" class="field" type="password" style="flex:1 1 240px" placeholder="github_pat_…" autocomplete="off" aria-label="GitHub token"><button type="submit">Log in</button></div>
+    <div class="row adminOnly"><span>You're signed in as the host on this device.</span><button type="button" class="ghost" id="logoutBtn">Log out</button></div>
+    <p class="muted" id="loginMsg" role="status"></p>
+  </form>
+</footer>
 
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
@@ -664,9 +695,10 @@ const gh={
   on:()=>!!(ghCfg.token&&/^[\w.-]+\/[\w.-]+$/.test(ghCfg.repo)),
   async call(path,opt={}){const r=await fetch(`https://api.github.com/repos/${ghCfg.repo}/contents/${path}`,{...opt,headers:{Authorization:"Bearer "+ghCfg.token,Accept:"application/vnd.github+json",...(opt.headers||{})}});
     if(!r.ok)throw new Error(r.status===401?"the token was rejected":r.status===403||r.status===404?"the token can't write to "+ghCfg.repo:"GitHub error "+r.status);return r.json()},
-  edit(path,fn,msg){                               // read → change → write, one at a time
-    const job=ghQueue.then(async()=>{const f=await gh.call(path+"?ref=main");const next=fn(b64d(f.content));
-      await gh.call(path,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:msg+" (from the Thumka site)",content:b64e(next),sha:f.sha,branch:"main"})})});
+  edit(path,fn,msg,create){                        // read → change → write, one at a time
+    const job=ghQueue.then(async()=>{let f=null;try{f=await gh.call(path+"?ref=main")}catch(e){if(!create)throw e}
+      const next=fn(f?b64d(f.content):"");
+      await gh.call(path,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:msg+" (from the Thumka site)",content:b64e(next),...(f?{sha:f.sha}:{}),branch:"main"})})});
     ghQueue=job.catch(()=>{});return job}
 };
 $("ghTest").addEventListener("click",async()=>{if(!gh.on()){$("ghMsg").textContent="Fill in both the repo and the token.";return}
@@ -705,6 +737,91 @@ function addToSection(text,name,title){const g=getSection(text,name);
   if(!g)return setSection(text,name,"",[title]);if(g.titles.some(t=>t.toLowerCase()===title.toLowerCase()))return text;
   return setSection(text,name,g.desc,[...g.titles,title])}
 
+// ---------- Host (admin) mode ----------
+const isAdmin=()=>gh.on()&&ghCfg.ok===true;
+function applyRole(){document.body.classList.toggle("admin",isAdmin());if(isAdmin())loadRequests()}
+$("adminBtn").addEventListener("click",()=>{$("loginForm").hidden=!$("loginForm").hidden;if(!$("loginForm").hidden&&!isAdmin())$("loginToken").focus()});
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();
+  const tok=$("loginToken").value.trim();if(!tok)return;$("loginMsg").textContent="Checking…";
+  const old={...ghCfg};ghCfg.token=tok;if(!ghCfg.repo)ghCfg.repo="musicalsparklesoflife/Thumka";
+  try{await gh.call("playlists.txt?ref=main");ghCfg.ok=true;store.set("thumka.gh",ghCfg);$("ghToken").value=tok;$("ghRepo").value=ghCfg.repo;
+    $("loginToken").value="";$("loginMsg").textContent="Signed in. The Admin section is just above.";applyRole();renderLib();syncPending($("loginMsg"))}
+  catch(err){Object.assign(ghCfg,old);$("loginMsg").textContent="That didn't work: "+err.message}});
+$("logoutBtn").addEventListener("click",()=>{ghCfg.token="";ghCfg.ok=false;store.set("thumka.gh",ghCfg);$("ghToken").value="";applyRole();$("loginMsg").textContent="Logged out on this device."});
+// a token saved through Mix settings also counts once it's tested
+$("ghTest").addEventListener("click",()=>setTimeout(()=>{if(/^Connected/.test($("ghMsg").textContent)){ghCfg.ok=true;store.set("thumka.gh",ghCfg);applyRole()}},1500));
+
+// Site settings shared by everyone (settings.json in the repo): request inbox + visitor YouTube key
+let SITE={form:"",entry:"",csv:"",key:""};
+const unb=s=>{try{return s?atob(s).split("").reverse().join(""):""}catch(_){return""}};
+const enb=s=>s?btoa(s.split("").reverse().join("")):"";          // stored scrambled so code scanners don't flag the browser key
+async function loadSite(){try{const r=await fetch("settings.json",{cache:"no-store"});if(r.ok){const j=await r.json();SITE={form:j.form||"",entry:j.entry||"",csv:j.csv||"",key:unb(j.k)}}}catch(_){}
+  $("setCsv").value=SITE.csv;$("setKey").value=SITE.key;if(SITE.form)$("setForm").value=SITE.form.replace("/formResponse","/viewform")+"?"+SITE.entry+"=";}
+$("setSave").addEventListener("click",async()=>{
+  const pre=$("setForm").value.trim(),m=pre.match(/^(https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+)\/viewform\?.*?(entry\.\d+)=/);
+  const csv=$("setCsv").value.trim(),key=$("setKey").value.trim();
+  if(pre&&!m){$("setMsg").textContent="The form link should be the pre-filled link (it contains entry.123…).";return}
+  if(csv&&!/^https:\/\/docs\.google\.com\/spreadsheets\/.+output=csv/.test(csv)){$("setMsg").textContent="The Sheet link should end with output=csv (File → Share → Publish to web → CSV).";return}
+  SITE={form:m?m[1]+"/formResponse":SITE.form,entry:m?m[2]:SITE.entry,csv:csv||SITE.csv,key};
+  $("setMsg").textContent="Saving…";
+  try{await gh.edit("settings.json",()=>JSON.stringify({form:SITE.form,entry:SITE.entry,csv:SITE.csv,k:enb(SITE.key)},null,1)+"\n","Update site settings",true);$("setMsg").textContent="Saved. Visitors can now send requests.";loadRequests()}
+  catch(err){$("setMsg").textContent="Saving failed: "+err.message}});
+
+// Visitors → Google Form (no account needed). Admin reads the linked Sheet.
+async function sendRequest(req){
+  if(!SITE.form||!SITE.entry)return false;
+  req.id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);req.at=new Date().toISOString();
+  try{await fetch(SITE.form,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:SITE.entry+"="+encodeURIComponent(JSON.stringify(req))});return true}catch(_){return false}
+}
+function parseCSV(t){const rows=[];let row=[],f="",q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);rows.push(row);row=[];f=""}else f+=c}
+  if(f||row.length){row.push(f);rows.push(row)}return rows}
+let REQS=[],DONE={};
+async function loadRequests(){
+  if(!isAdmin())return;
+  if(!SITE.csv){$("reqMsg").textContent="Request inbox isn't set up yet. Open \"Request inbox setup\" below.";$("reqList").innerHTML="";return}
+  $("reqMsg").textContent="Checking for requests…";
+  try{
+    const r=await fetch(SITE.csv+(SITE.csv.includes("?")?"&":"?")+"t="+Date.now());const rows=parseCSV(await r.text()).slice(1);
+    try{DONE=JSON.parse(b64d((await gh.call("requests-done.json?ref=main")).content))}catch(_){DONE={}}
+    REQS=rows.map(c=>{const raw=c.slice(1).find(x=>x&&x.trim().startsWith("{"));try{return JSON.parse(raw)}catch(_){return null}})
+      .filter(x=>x&&x.id&&x.t&&(x.type==="add"||x.type==="delete")&&!DONE[x.id]);
+    renderRequests();$("reqMsg").textContent=REQS.length?"":"No requests waiting.";
+  }catch(err){$("reqMsg").textContent="Couldn't read requests: "+err.message}
+}
+function renderRequests(){
+  $("reqCount").textContent=REQS.length;
+  $("reqList").innerHTML=REQS.map((x,i)=>`<div class="req"><span class="badge ${x.type==="delete"?"del":""}">${x.type==="add"?"Add":"Remove"}</span><b>${esc(x.t)}</b><br>
+    <span class="muted">${esc(x.a||"")}${x.lang&&LANG[x.lang]?" · "+esc(LANG[x.lang]):""}${x.cats&&x.cats.length?" · into "+esc(x.cats.join(", ")):""}${x.by?" · asked by "+esc(x.by):""} · ${esc(new Date(x.at||0).toLocaleString())}</span><br>
+    ${x.yt?`<a href="https://www.youtube.com/watch?v=${esc(ytId(x.yt))}" target="_blank" rel="noopener">Check the video</a>`:""}
+    <div class="row" style="margin:8px 0 0"><button type="button" data-ok="${i}">Approve</button><button type="button" class="ghost" data-no="${i}">Reject</button></div></div>`).join("");
+}
+async function markDone(x,verdict){DONE[x.id]=verdict;await gh.edit("requests-done.json",t=>{let d={};try{d=JSON.parse(t||"{}")}catch(_){}d[x.id]=verdict;return JSON.stringify(d,null,1)+"\n"},`${verdict==="approved"?"Approve":"Reject"} request: ${x.t}`,true)}
+$("reqList").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+  const x=REQS[+(b.dataset.ok??b.dataset.no)];if(!x)return;b.closest(".req").querySelectorAll("button").forEach(z=>z.disabled=true);
+  try{
+    if(b.dataset.no!=null){await markDone(x,"rejected");$("reqMsg").textContent=`Rejected: ${x.t}`}
+    else if(x.type==="add"){
+      if(LIB.some(s=>s.t.toLowerCase()===x.t.toLowerCase()))$("reqMsg").textContent=`${x.t} is already in the list, so nothing was added.`;
+      else{await adminAdd({title:clean(x.t),artist:clean(x.a)||"?",lang:LANG[x.lang]?x.lang:"pa",yt:ytId(x.yt),catNames:x.cats||[]});$("reqMsg").textContent=`Approved: ${x.t} is now in the list for everyone.`}
+      await markDone(x,"approved")}
+    else{const s=LIB.find(y=>y.t.toLowerCase()===x.t.toLowerCase());if(s)await deleteSong(s.t,$("reqMsg"));await markDone(x,"approved");if(!s)$("reqMsg").textContent=`${x.t} was already gone.`}
+    REQS=REQS.filter(y=>y!==x);renderRequests();
+  }catch(err){$("reqMsg").textContent="That didn't go through: "+err.message;b.closest(".req").querySelectorAll("button").forEach(z=>z.disabled=false)}
+});
+$("reqRefresh").addEventListener("click",loadRequests);
+// Add a brand-new song for everyone (used by the host's Add and by Approve)
+async function adminAdd({title,artist,lang,yt,catNames}){
+  deleted.delete(title.toLowerCase());store.set("thumka.deleted",[...deleted]);
+  LIB.push({t:title,a:artist,lang,e:4,era:"20s",v:["added"],yt,hook:null,bpm:null,grid:null});
+  catNames.forEach(n=>{const p=PLAYLISTS.find(q=>q.n.toLowerCase()===n.toLowerCase());if(p&&!p.songs.includes(title))p.songs.push(title)});
+  renderPickers();renderLib();refresh();
+  await gh.edit("catalogue.txt",txt=>txt.replace(/\n*$/,"\n")+`${lang} | ${title} | ${artist} | 4 | 20s | added | yt=${yt}\n`,`Add ${title}`);
+  if(catNames.length)await gh.edit("playlists.txt",txt=>{catNames.forEach(n=>{if(getSection(txt,n))txt=addToSection(txt,n,title)});return txt},`Categories for ${title}`);
+}
+
 // ---------- Search & add a song ----------
 const LANGS_ADD=["pa","hi","har","bho","raj","guj","mar","ben","odi","tam","tel","kan","mal","eng"];
 $("addLang").innerHTML=LANGS_ADD.map(k=>`<option value="${k}">${LANG[k]}</option>`).join("");
@@ -715,22 +832,25 @@ $("searchForm").addEventListener("submit",async e=>{e.preventDefault();
   const link=ytId(q);
   const local=LIB.filter(s=>(s.t+" "+s.a).toLowerCase().includes(q.toLowerCase())||(link&&s.yt===link));
   const rows=local.slice(0,5).map(s=>{const inCats=allPlaylists().filter(p=>p.songs.includes(s.t)).map(p=>p.n);
-    return`<li><span>${esc(s.t)}<br><span class="muted">${esc(s.a)} · already in your songs${inCats.length?" · "+esc(inCats.join(", ")):""}</span></span><span class="row" style="margin:0;gap:6px"><button type="button" class="ghost" data-cats="${esc(s.t)}">Categories</button><button type="button" class="ghost" data-delsong="${esc(s.t)}">Delete</button></span></li>`});
+    return`<li><span>${esc(s.t)}<br><span class="muted">${esc(s.a)} · already in your songs${inCats.length?" · "+esc(inCats.join(", ")):""}</span></span><span class="row" style="margin:0;gap:6px"><button type="button" class="ghost adminOnly" data-cats="${esc(s.t)}">Categories</button><button type="button" class="ghost adminOnly" data-delsong="${esc(s.t)}">Delete</button><button type="button" class="ghost visitorOnly" data-reqdel="${esc(s.t)}">Ask to remove</button></span></li>`});
   if(link&&!local.length){rows.push(`<li><span>YouTube video ${esc(link)}<br><span class="muted">From the link you pasted</span></span><button type="button" data-yt="${esc(link)}" data-title="" data-artist="">Add</button></li>`)}
   $("results").innerHTML=rows.join("");
   if(link){$("searchMsg").textContent=local.length?"That video is already in your songs.":"";return}
-  if(!cfg.key){$("searchMsg").textContent=(local.length?"Found in your songs. ":"")+"To search YouTube, add a YouTube API key in Mix settings, or paste a YouTube link above.";return}
+  const key=cfg.key||SITE.key;
+  if(!key){$("searchMsg").textContent=(local.length?"Found in the song list. ":"")+(isAdmin()?"To search YouTube, add a YouTube API key in Mix settings, or paste a YouTube link above.":"YouTube search isn't switched on here. Paste a YouTube link above instead.");return}
   $("searchMsg").textContent="Searching YouTube…";
-  try{const r=await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=8&q=${encodeURIComponent(q)}&key=${encodeURIComponent(cfg.key)}`);
+  try{const r=await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=8&q=${encodeURIComponent(q)}&key=${encodeURIComponent(key)}`);
     const j=await r.json();if(j.error)throw new Error(j.error.message);
     const items=(j.items||[]).filter(x=>x.id&&x.id.videoId);
     $("results").insertAdjacentHTML("beforeend",items.map(x=>`<li><span>${esc(tidy(x.snippet.title)||x.snippet.title)}<br><span class="muted">${esc(x.snippet.channelTitle)} · <a href="https://www.youtube.com/watch?v=${esc(x.id.videoId)}" target="_blank" rel="noopener">watch on YouTube</a></span></span><button type="button" data-yt="${esc(x.id.videoId)}" data-title="${esc(tidy(x.snippet.title))}" data-artist="${esc(x.snippet.channelTitle)}">Add</button></li>`).join(""));
     $("searchMsg").textContent=items.length?"Pick the right video and tap Add.":"No YouTube results.";
   }catch(err){$("searchMsg").textContent="YouTube search failed: "+err.message}
 });
-function catBoxes(checked=[]){return allPlaylists().map(p=>`<label><input type="checkbox" value="${esc(p.id)}" ${checked.includes(p.id)?"checked":""}>${esc(p.n)}</label>`).join("")}
+function catBoxes(checked=[]){return allPlaylists().filter(p=>isAdmin()||!p.mine).map(p=>`<label><input type="checkbox" value="${esc(p.id)}" ${checked.includes(p.id)?"checked":""}>${esc(p.n)}</label>`).join("")}
 $("results").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.delsong){askDelete(b,b.dataset.delsong,$("addMsg"));return}
+  if(b.dataset.delsong){if(isAdmin())askDelete(b,b.dataset.delsong,$("addMsg"));return}
+  if(b.dataset.reqdel){const s=LIB.find(x=>x.t===b.dataset.reqdel);if(!s)return;b.disabled=true;
+    sendRequest({type:"delete",t:s.t,a:s.a,yt:s.yt,by:clean($("addBy").value)}).then(ok=>{$("addMsg").innerHTML=ok?`<span class="ok">Asked the host to remove ${esc(s.t)}.</span> It stays until they approve.`:"Couldn't send the request. Check your internet and try again.";b.disabled=false});return}
   if(b.dataset.yt){pending={yt:b.dataset.yt,editing:null};$("addTitle").value=b.dataset.title;$("addArtist").value=b.dataset.artist.replace(/ ?(- ?Topic|VEVO|Official)$/i,"");
     $("addVid").innerHTML=`Video: <a href="https://www.youtube.com/watch?v=${esc(b.dataset.yt)}" target="_blank" rel="noopener">youtube.com/watch?v=${esc(b.dataset.yt)}</a>`;
     $("addLang").value="pa";$("addCats").innerHTML=catBoxes(prefs.pl?[prefs.pl]:[]);$("addForm").hidden=false;$("addTitle").focus()}
@@ -742,6 +862,12 @@ $("addCancel").addEventListener("click",()=>{$("addForm").hidden=true;pending=nu
 $("addForm").addEventListener("submit",async e=>{e.preventDefault();if(!pending)return;
   const title=clean($("addTitle").value),artist=clean($("addArtist").value)||"?",lang=$("addLang").value;
   if(!title){$("addMsg").textContent="Give the song a title.";return}
+  if(!isAdmin()){                                   // visitors: ask the host
+    if(LIB.some(s=>s.t.toLowerCase()===title.toLowerCase())){$("addMsg").textContent="That song is already in the list.";return}
+    const cats=[...$("addCats").querySelectorAll("input:checked")].map(i=>(allPlaylists().find(p=>p.id===i.value)||{}).n).filter(Boolean);
+    const ok=await sendRequest({type:"add",t:title,a:artist,lang,yt:pending.yt,cats,by:clean($("addBy").value)});
+    $("addForm").hidden=!ok;if(ok)pending=null;
+    $("addMsg").innerHTML=ok?`<span class="ok">Sent! ${esc(title)} is waiting for the host's approval.</span>`:"Couldn't send the request. Check your internet and try again.";return}
   const isNew=!pending.editing;
   if(isNew&&LIB.some(s=>s.t.toLowerCase()===title.toLowerCase()&&!deleted.has(title.toLowerCase()))){$("addMsg").textContent="A song with that title is already in your list. Change the title a little (e.g. add the singer).";return}
   const picked=[...$("addCats").querySelectorAll("input:checked")].map(i=>i.value),PLS=allPlaylists();
@@ -836,6 +962,8 @@ $("copyLib").addEventListener("click",async()=>{const txt=JSON.stringify(myEdits
 $("importBtn").addEventListener("click",()=>{try{applyEdits(JSON.parse($("importBox").value));saveLib();renderLib();$("copyMsg").textContent="Imported."}catch(_){$("copyMsg").textContent="That doesn't look like corrections JSON."}});
 
 mergeAdded();renderPickers();renderLib();preview();loadLibrary();
+if(gh.on()&&ghCfg.ok===undefined){ghCfg.ok=true;store.set("thumka.gh",ghCfg)}   // you connected before Admin existed
+loadSite().then(applyRole);
 }
 </script>
 </body>

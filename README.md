@@ -32,6 +32,11 @@ To add a song: add a line to `catalogue.txt`, then add its title under a categor
 - **Delete a song:** search for it in "Search & add a song" (or find it in the Song library) and tap Delete twice. It's removed from the song list and every category.
 - **For every device:** by default these changes are saved in that browser only. Add a GitHub fine-grained token (only this repo, Contents: Read and write) under Mix settings, and the site writes them into `catalogue.txt` and `playlists.txt` here. New songs then get their start time worked out automatically.
 
+## Host (admin) and visitors
+- **Visitors** see the player, categories, custom playlists (kept on their own device) and **Search & add a song**. When they add a song or tap **Ask to remove**, a request is sent. Nothing changes until the host approves it.
+- **The host** taps **Admin** at the bottom of the page and signs in with the GitHub token. Mix settings, the Song library, Delete buttons and the **Admin: requests** section then appear on that device. Approve or Reject each request there.
+- **Request inbox (one-time setup):** create a Google Form with one *Paragraph* question named "Request", link it to a Google Sheet, and publish the Sheet as CSV (File → Share → Publish to web → CSV). In **Admin → Request inbox setup**, paste the form's pre-filled link and the CSV link. The CSV link is public, so requests (song names and any name a visitor types) can be read by anyone who has it.
+
 ## Files
 - `index.html`: the website
 - `catalogue.txt`: the song list. Each line is `language | title | artist | energy 1–5 | era | tags`. **This is the only file you ever edit.** It starts with 191 songs.
