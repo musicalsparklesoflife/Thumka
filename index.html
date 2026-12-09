@@ -79,6 +79,9 @@ form.room input{flex:1 1 280px;min-height:52px;border-radius:14px;border:1.5px s
 .bars i{flex:1;height:8px;border-radius:2px;background:var(--line)}
 .bars i.p{background:var(--gold)}.bars i.x{background:var(--pink)}
 .ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.vol{display:flex;gap:10px;align-items:center;margin-top:10px}
+.vol input{flex:1 1 auto;accent-color:var(--gold);min-height:44px}
+.vol b{min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
 .vibe{font-size:14px;color:var(--gold);margin-top:8px;min-height:1.5em}
 .setlist{background:var(--panel);border-radius:20px;padding:16px;border:1px solid var(--line);max-height:600px;overflow:auto}
 .setlist h2{font-size:22px}
@@ -116,6 +119,12 @@ form.room input{flex:1 1 280px;min-height:52px;border-radius:14px;border:1.5px s
         <button id="pauseBtn" class="ghost" type="button">Pause</button>
         <button id="stopBtn" class="ghost" type="button">Stop</button>
         <button id="nextBtn" class="ghost" type="button">Next</button>
+      </div>
+      <div class="vol">
+        <button id="muteBtn" class="ghost" type="button" aria-pressed="false">Mute</button>
+        <label for="volume" class="muted">Volume</label>
+        <input type="range" id="volume" min="0" max="100" step="1" value="100">
+        <b id="volV">100%</b>
       </div>
       <div class="vibe" id="vibe" role="status"></div>
     </div>
@@ -547,7 +556,7 @@ function fire(beat){
   (function ramp(){
     if(my!==fadeId)return;                          // cancelled by Stop / Next / Previous
     const p=Math.min(1,(performance.now()-t0)/(blend*1000));
-    I.setVolume(Math.round(100*Math.sin(p*Math.PI/2)));o.setVolume(Math.round(100*Math.cos(p*Math.PI/2)));
+    I.setVolume(vol(100*Math.sin(p*Math.PI/2)));o.setVolume(vol(100*Math.cos(p*Math.PI/2)));
     if(p>.5)show(inn);
     if(p<1)requestAnimationFrame(ramp);else{o.stopVideo();live=inn;fading=false;renderNow();cue(idx+1)}
   })();
@@ -572,7 +581,7 @@ async function start(){
   live=0;let j=0;while(j<set.length&&!(await resolve(set[j])))j++;
   if(j>=set.length)return;
   const s=set[j],p=plan(s);cur={s,p,j};idx=j;played.add(s.t);
-  decks[0].unMute();decks[0].setVolume(100);decks[0].loadVideoById({videoId:ytId(s.yt),startSeconds:p.start});show(0);
+  decks[0].unMute();decks[0].setVolume(vol(100));decks[0].loadVideoById({videoId:ytId(s.yt),startSeconds:p.start});show(0);
   $("vibe").textContent=`${describe(room)} · ${set.filter(synced).length}/${set.length} songs beat-synced`;
   renderNow();renderSet();cue(j+1);
 }
@@ -620,6 +629,15 @@ $("libBody").addEventListener("change",e=>{const x=e.target,s=LIB[+x.dataset.i];
   if(f==="yt"){s.yt=ytId(x.value);x.value=s.yt}else if(f==="bpm"){s.bpm=num(x.value)}else{s[f]=parseT(x.value);x.value=fmt(s[f],f==="grid"?2:0)}
   saveLib()});
 
+// ---------- Master volume (applies to both players, through every crossfade) ----------
+let master=Math.min(100,Math.max(0,+(store.get("thumka.vol",100))));let muted=false;
+const vol=x=>Math.round((muted?0:master)*x/100);
+function showVol(){$("volume").value=master;$("volV").textContent=muted?"Muted":master+"%";$("muteBtn").textContent=muted?"Unmute":"Mute";$("muteBtn").setAttribute("aria-pressed",muted)}
+function applyVol(){showVol();if(cur&&!fading&&decks[live]&&decks[live].setVolume)decks[live].setVolume(vol(100))}
+$("volume").addEventListener("input",()=>{master=+$("volume").value;muted=false;store.set("thumka.vol",master);applyVol()});
+$("muteBtn").addEventListener("click",()=>{muted=!muted;applyVol()});
+showVol();
+
 // ---------- Transport: Previous / Play / Pause / Stop / Next ----------
 async function jump(j,dir=1){                       // switch straight to song j of the set
   if(!decks[0]||!set.length)return;
@@ -629,7 +647,7 @@ async function jump(j,dir=1){                       // switch straight to song j
   decks.forEach(d=>d.stopVideo&&d.stopVideo());
   live=0;const s=set[j],p=plan(s);cur={s,p,j};idx=j;played.add(s.t);paused=false;
   $("idle").style.display="none";
-  decks[0].unMute();decks[0].setVolume(100);decks[0].loadVideoById({videoId:ytId(s.yt),startSeconds:p.start});show(0);
+  decks[0].unMute();decks[0].setVolume(vol(100));decks[0].loadVideoById({videoId:ytId(s.yt),startSeconds:p.start});show(0);
   say("");renderNow();renderSet();cue(j+1);
 }
 $("playBtn").addEventListener("click",()=>{
