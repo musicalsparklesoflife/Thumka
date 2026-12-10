@@ -982,5 +982,43 @@
   "hookSource": "start: from the beginning",
   "audioVer": 3,
   "audioNote": "no official audio found"
+ },
+ {
+  "lang": "hi",
+  "title": "Vaari Jaavan",
+  "artist": "T-Series",
+  "energy": 4,
+  "era": "20s",
+  "tags": [
+   "added"
+  ],
+  "yt": "dN7dHSQoavg",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-10",
+  "lyricsVer": 3,
+  "hook": 20.0,
+  "hookSource": "start: skips 20s intro (video 270s vs song 250s)",
+  "audioVer": 3,
+  "ytAudio": "ldLSmUwyL34",
+  "hookAudio": 0.0,
+  "audioNote": "official audio: Vaari Jaavan (Audio) | Dhurandhar The Revenge | Ra [T-Series]"
+ },
+ {
+  "lang": "hi",
+  "title": "FA9LA",
+  "artist": "Jibon Krishna Das",
+  "energy": 4,
+  "era": "20s",
+  "tags": [
+   "added"
+  ],
+  "yt": "Q_mWs5nnqb0",
+  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "lyricsCheckedAt": "2026-12-10",
+  "lyricsVer": 3,
+  "hook": 18.0,
+  "hookSource": "start: skips 18s intro (video 159s vs song 141s)",
+  "audioVer": 3,
+  "audioNote": "no official audio found"
  }
 ]
