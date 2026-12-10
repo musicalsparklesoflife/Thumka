@@ -243,6 +243,8 @@ body.admin .visitorOnly{display:none!important}
     <div class="row"><label for="ghRepo">GitHub repo</label><input id="ghRepo" class="field" style="flex:1 1 240px" placeholder="owner/repo"></div>
     <div class="row"><label for="ghToken">GitHub token</label><input id="ghToken" class="field" type="password" style="flex:1 1 240px" placeholder="github_pat_…" autocomplete="off"><button type="button" class="ghost" id="ghTest">Test</button></div>
     <p class="muted" id="ghMsg" role="status"></p>
+    <div class="row"><button type="button" class="ghost" id="exportAdded">Copy songs added on this device</button><span class="muted" id="exportMsg" role="status"></span></div>
+    <textarea id="exportBox" hidden readonly aria-label="Songs added on this device"></textarea>
     <div class="row"><label for="apiKey">YouTube API key (needed for Search)</label><input id="apiKey" class="field" style="flex:1 1 240px" placeholder="With a key, songs without a link are found automatically"></div>
   </details>
 
@@ -773,6 +775,13 @@ const gh={
 };
 $("ghTest").addEventListener("click",async()=>{if(!gh.on()){$("ghMsg").textContent="Fill in both the repo and the token.";return}
   $("ghMsg").textContent="Checking…";try{await gh.call("playlists.txt?ref=main");$("ghMsg").textContent="Connected. Changes will be saved for every device.";syncPending($("ghMsg"))}catch(e){$("ghMsg").textContent="Not connected: "+e.message}});
+$("exportAdded").addEventListener("click",async()=>{
+  const lines=added.filter(x=>!deleted.has(x.t.toLowerCase())).map(x=>`${x.lang} | ${x.t} | ${x.a||"?"} | 4 | 20s | added | yt=${x.yt}`+
+    (()=>{const cats=allPlaylists().filter(p=>p.songs.includes(x.t)).map(p=>p.n);return cats.length?`   (in: ${cats.join(", ")})`:""})());
+  const txt=lines.join("\n")||"No songs added on this device.";
+  $("exportBox").value=txt;$("exportBox").hidden=false;
+  try{await navigator.clipboard.writeText(txt);$("exportMsg").textContent=`Copied ${lines.length} song(s). Paste them to Claude.`}catch(_){$("exportMsg").textContent="Select the text below and copy it."}
+});
 // Changes made on this device before GitHub was connected: send them now
 async function syncPending(msgEl){
   if(!gh.on())return;
