@@ -95,6 +95,9 @@ form.room input{flex:1 1 280px;min-height:52px;border-radius:14px;border:1.5px s
 .setlist li{display:grid;grid-template-columns:28px minmax(0,1fr) auto 40px;gap:8px;padding:8px 4px;border-bottom:1px solid var(--line);align-items:center}
 .setlist li.on{color:var(--gold)}
 .rowbtn{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.ytl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px;font-size:13px}
+.ytl a{color:var(--dim);overflow-wrap:anywhere}
+.ytl button{min-height:30px;padding:0 10px;font-size:12px}
 .rowbtn button{min-height:34px;padding:0 12px;font-size:13px}
 #plEdit{margin:0 0 10px}
 .setlist li.done{opacity:.45}
@@ -612,6 +615,7 @@ function renderSet(){
   $("set").innerHTML=set.length?set.map((s,i)=>{const prev=set[i-1],d=synced(s)&&synced(prev)?Math.round((normB(s.bpm)-normB(prev.bpm))/normB(prev.bpm)*1000)/10:null;
     const movable=i>idx;
     return`<li class="${i===idx?"on":i<idx?"done":""}"><span class="n">${i+1}</span><span>${esc(s.t)}<br><span class="muted"><span class="tag">${esc(LANG[s.lang]||s.lang)}</span>${esc(s.a)}${nxt&&nxt.j===i?" · up next":""}</span>
+      ${s.yt?`<span class="ytl"><a href="https://www.youtube.com/watch?v=${esc(ytId(s.yt))}" target="_blank" rel="noopener">youtube.com/watch?v=${esc(ytId(s.yt))}</a><button type="button" class="ghost" data-copy="https://www.youtube.com/watch?v=${esc(ytId(s.yt))}" aria-label="Copy the YouTube link for ${esc(s.t)}">Copy link</button></span>`:""}
       <span class="rowbtn">${i!==idx?`<button type="button" class="ghost" data-play="${i}" aria-label="Play ${esc(s.t)} now">▶ Play</button>`:`<span class="muted">Playing now</span>`}<button type="button" class="ghost" data-lists="${esc(s.t)}" aria-label="Choose playlists for ${esc(s.t)}">Playlists</button></span></span><span class="bpm">${s.bpm?esc(Math.round(s.bpm))+" bpm":"–"}${d!=null&&i>0?`<em>${d>0?"+":""}${d}%</em>`:""}</span><span class="mv">${movable?`<button type="button" class="ghost" data-mv="${i}" data-d="-1" aria-label="Move ${esc(s.t)} up" ${i-1<=idx?"disabled":""}>▲</button><button type="button" class="ghost" data-mv="${i}" data-d="1" aria-label="Move ${esc(s.t)} down" ${i+1>=set.length?"disabled":""}>▼</button>`:""}</span></li>`}).join("")
     :`<li class="muted" style="display:block">No songs match. Pick more languages.</li>`;
   if(!keepScroll)$("set").querySelector(".on")?.scrollIntoView({block:"nearest"});
@@ -699,6 +703,11 @@ function allPlaylists(){
   const keep=p=>({...p,songs:p.songs.filter(t=>!deleted.has(t.toLowerCase()))});
   return[...repo,...customs.map(c=>({...c,d:"",mine:true}))].map(keep);
 }
+// Copy a song's YouTube link
+$("set").addEventListener("click",async e=>{const b=e.target.closest("button[data-copy]");if(!b)return;
+  try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copied ✓"}catch(_){window.getSelection().selectAllChildren(b.previousElementSibling);b.textContent="Press Ctrl+C"}
+  setTimeout(()=>{if(b.isConnected)b.textContent="Copy link"},1800);
+});
 // Play any song in the list right now
 $("set").addEventListener("click",e=>{const b=e.target.closest("button[data-play]");if(!b)return;
   const i=+b.dataset.play;
