@@ -31,7 +31,6 @@ hi | Ek Kunwara Phir Gaya Maara | Masti | 4 | 00s | bollywood
 
 # ---- Haryanvi
 har | Haldi Lagegi Kangna Bandhega | Namkeen Chocolate | 4 | 20s | haryanvi
-har | Mhare Bhabhi Aavegi 2 | Rajesh Singhpuria | 4 | 20s | haryanvi
 har | Ladle Ka Byah | Rajesh Singhpuria, Taniya Nagar, Saloni Neelam | 4 | 20s | haryanvi | yt=x_jyoD8RWSI
 har | Teri Aakhya Ka Yo Kajal | Sapna Choudhary | 5 | 10s | haryanvi
 
