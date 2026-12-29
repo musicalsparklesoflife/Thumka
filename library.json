@@ -9,7 +9,7 @@
    "oldpunjabi"
   ],
   "yt": "92ydUdqWE1g",
-  "error": "link saved; YouTube blocked the audio download here, beats pending",
+  "error": "ERROR: [youtube] 92ydUdqWE1g: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a",
   "lyricsCheckedAt": "2026-12-08",
   "hook": 0.0,
   "hookSource": "start: from the beginning",
